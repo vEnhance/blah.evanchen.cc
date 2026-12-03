@@ -51,7 +51,7 @@ Here's the full definition:
   + $(r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)$
     and $r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2$.
   + $1 dot bf(v) = bf(v)$.
-]
+] <vspace-official>
 
 What this means is that if someone is telling you about a _specific_ vector space $V$,
 and you want a full description, it's technically their job to tell you how to add and scale.
