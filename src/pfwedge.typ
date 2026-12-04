@@ -39,7 +39,7 @@ even though it's because we secretly know the Leibniz formula already.
 Because our definition of $Lam^2 V$ involves decreeing lots of things like $bf(v) and bf(v) = 0$
 or $(bf(v)_1 + bf(v)_2) and bf(w) = bf(v)_1 and bf(w) + bf(v)_2 and bf(w)$,
 we need to verify a _lot_ of things to make sure that @def-wedge-dot-2 both makes sense
-and also satisfies the axioms for inner product space.
+and also satisfies the axioms for inner product.
 #todo[did we decide if we are going to do inner product space here?]
 For the sake of not boring the reader to tears, I'm not going to actually write that out.
 The point is that every property we need to verify turns into some formula,

@@ -160,7 +160,7 @@ we can just choose an arbitrary convenient basis and check that matrix $M$ inste
 we only care whether or not $det(M)$ happens to be zero.
 
 #cor[
-  Let $V$ and $W$ be finite dimensional vector spaces with $n = dim V = dim W$,
+  Let $V$ and $W$ be finite-dimensional vector spaces with $n = dim V = dim W$,
   and let $T : V -> W$ be a linear map.
   Pick any basis for $V$ and $W$, and encode $T$ as a matrix $M$ in that basis.
   Then $T$ is an isomorphism if and only if $det(M) != 0$.

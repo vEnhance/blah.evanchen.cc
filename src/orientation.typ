@@ -86,7 +86,7 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
 )
 
 If you follow what you learned in high school algebra
-(or just ask a computer) it can tell you the answers.
+(or just ask a computer), you can find the answers.
 However, even before reaching for paper and pencil,
 you may already know what you _expect_ to happen:
 
@@ -225,7 +225,7 @@ For variable names:
 
 === Notations
 
-The sets $RR$, $QQ$, $CC$ denote the sets of real numbers, rational numbers, and complex numbers, respectively.
+The symbols $RR$, $QQ$, $CC$ denote the sets of real numbers, rational numbers, and complex numbers, respectively.
 
 The symbol $:=$, borrowed from computer science, means "is defined as".
 
