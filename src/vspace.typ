@@ -218,50 +218,69 @@ There are words corresponding to each of these two halves.
     way to express $bf(0)$ in this form.)
 ]
 
+Spanning corresponds to at least one way by definition, and linear
+independence is equivalent to at most one.  We can prove this:
+
+#lemma[Linear independence and uniqueness of linear combinations][
+  There is at most one way to represent any vector $bf(v)$
+  as the linear combination of a set of spanning vectors
+  $bf(v)_1$, ..., $bf(v)_n$ if and only if they are linearly independent.
+]
+#proof[
+  Intuitively, snice the definition of linear independence relies on $bf(0)$,
+  we could add the linear combination of $bf(0)$ to both sides of
+  $bf(v) = r_1 bf(v)_1 + ... + r_n bf(v)_n$ without changing the left,
+  and factor out $bf(v)_i$ on the right. Since the linear combination of
+  $bf(0)$ must be trivial, the coefficients on the right will not change,
+  and thus, there should only be one representation of $bf(v)$.
+
+  Formally, for the "if" part, suppose that a vector $bf(v)$ has more than one
+  representation as a linear combination; pick any two of them as
+  $ bf(v) = r_11 bf(v)_1 + ... + r_1n bf(v)_n $
+  and
+  $ bf(v) = r_21 bf(v)_1 + ... + r_2n bf(v)_n $
+  where $r_1i != r_2i$ for at least one $i$.
+  Subtracting the second equation from the first and factoring, we get
+  $ bf(0) = (r_21-r_11) bf(v)_1 + ... + (r_2n-r_1n) bf(v)_n. $
+  By definition, $r_1i-r_2i=0$ for all $i$, and thus, all $r_11$ and $r_21$
+  are equal, creating a contradition.
+
+  For the "only if" part, suppose that every $bf(v)$ only has one
+  representation as a linear combination, namely,
+  $ bf(v) = r_1 bf(v)_1 + ... + r_n bf(v)_n, $
+  and that $bf(v)_1$, ..., $bf(v)_n$ are not linearly independent.
+  Then there must, by definition, exist a representation of $bf(0)$,
+  $ bf(0)=d_1 bf(v)_1 + ... + d_n bf(v)_n$
+  where at least one $d_1 != 0$.  Adding the two equations together gives
+  $ bf(v) = bf(v) + bf(0) = (r_1 + d_1) bf(v)_1 + ... + (r_n + d_n) bf(v)_n, $
+  and since at least one $d_n != 0$, the coefficients of this representation
+  are different from the original that we assumed is unique, creating
+  a contradiction.
+]
+
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
   They form a basis if and only they are both spanning and linearly independent.
 ] <propn-basis-iff>
-
-#proof[
-  Consider the "if" and "only if" parts separately.
-  + For "if":
-    Spanning ensures that every vector $bf(v)$ has at least one representation by
-    definition; let such a representation be
-    $ bf(v) = r_1 bf(v)_1 + dots.c + r_n bf(v)_n. $
-    To prove uniqueness using linear independence, suppose that there is another way
-    to represent $bf(v)$, written as
-    $ bf(v) = (r_1+d_1) bf(v)_1 + dots.c + (r_n+d_n) bf(v)_n $
-    where $d_i != 0$ for at least one $i$.  Rearranging and subtracting the original
-    representation from both sides (formally, all the algebraic manipulation in this
-    proof uses @vspace-official (iii, iv, vi), introduced later):
-    $ bf(v) + bf(0) = r_1 bf(v)_1 + dots.c + r_n bf(v)_n + d_1 bf(v)_1 + dots.c + d_n bf(v)_n $
-    $ bf(0) = d_1 bf(v)_1 + dots.c + d_n bf(v)_n. $
-    From here, the requirement to be linearly independent prohibits the existence
-    of a sequence $d$ such that at least one $d_i != 0$, so there is a contradiction;
-    there could only be one way to represent $bf(v)$ with $bf(v)_1 dots.c bf(v)_n$.
-    Thus, if a set of vectors is spanning and linearly independent, they form a basis.
-
-  + For "only if":
-    If a set of vectors is not spanning,
-    then there exist vectors that cannot be represented by the set at all, and thus
-    the set does not form a basis.  Otherwise, if they are spanning but not linearly
-    independent, then for any $bf(v)$, let it be
-    $ bf(v) = r_1 bf(v)_1 + dots.c + r_n bf(v)_n. $
-    It is possible to add $bf(0) = d_1 bf(v)_1 + dots.c + d_n bf(v)_n$ to both sides,
-    where there will be at least one $d_i != 0$ and get
-    $ bf(v) = (r_1+d_1) bf(v)_1 + dots.c + (r_n+d_n) bf(v)_n. $
-    The coefficients of this representation are different from $r_1 dots.c r_n$ since
-    at least one $d_i != 0$; thus, there is now more than one representation of any vector
-    $v$, which means the set does not form a basis either.
-    Thus, a set can be a basis only if they are both spanning and linearly independent.
-]
 
 To reiterate, you should internalize this as:
 #align(center)[
   #math.underbrace([exactly one way], [basis]) =
   #math.underbrace([at least one way], [spanning]) +
   #math.underbrace([at most one way], [linearly independent])
+]
+and the proposition will make sense; a formal proof is below for reference.
+
+#proof[
+  Consider the "if" and "only if" parts separately.
+  For "if", spanning ensures that every vector $bf(v)$ has at least one representation by
+  definition; and we know that since they are linearly independent, there must be
+  at most one, and thus, there is exactly one representation and it is a basis.
+
+  For "only if", if the vector set is not spanning, then there will be no representation
+  of some vector; if it is spanning but not linearly independent, there will be multiple
+  representations of a vector (as shown in the "only if" part of the lemma).  Thus, vectors
+  that do not span or is not linearly independent cannot form a basis.  
 ]
 
 == The many possible bases of each vector space
