@@ -1,12 +1,4 @@
 #import "@local/evan:1.0.0":*
-#let epigraph(quote_text, attribution: none) = {
-  set text(size: 10pt)
-  pad(left: 35%)[
-    #emph(quote_text)
-    #line(length: 100%)
-    #if attribution != none { align(right)[--- #attribution] }
-  ]
-}
 
 #show: evan.with(
   title: [Basic Linear Algebra Handbook],
@@ -69,13 +61,22 @@
 #include "src/rank.typ"
 #pagebreak()
 
+#include "src/endo.typ"
+#pagebreak()
+
 #include "src/dets.typ"
 #pagebreak()
 
 #include "src/compdet.typ"
 #pagebreak()
 
+#include "src/trace.typ"
+#pagebreak()
+
 #part[Phase III --- Systems of equations]
+#include "src/systems.typ"
+#pagebreak()
+
 #include "src/echelon.typ"
 #pagebreak()
 
@@ -97,7 +98,7 @@
 #pagebreak()
 
 #part[Appendix]
-#include "src/pfwedge.typ"
+#include "src/pfdot.typ"
 #pagebreak()
 
-#include "src/pfdot.typ"
+#include "src/pfwedge.typ"

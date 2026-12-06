@@ -21,7 +21,7 @@ I say this is a white lie because I haven't actually defined "addition"
 $bf(v)+bf(w)$ or "scaling" yet.
 I will do this in @sec-full-def-vspace (and you may skip ahead to there if you like).
 However, practically speaking in every example of a vector space we encounter,
-it will be obvious what addition or scaling are intended to be.
+it will be obvious what addition and scaling are intended to be.
 
 #warning(title: [Warning: Multiplication of vectors is banned until Phase V])[
   In contrast, we do _not_ talk about multiplying two vectors yet.
@@ -30,7 +30,7 @@ it will be obvious what addition or scaling are intended to be.
   $bf(v) dot bf(w)$ will always be considered a
   #link("https://web.evanchen.cc/upload/1802/tsafe-1802.pdf")[type error].
 
-  The first time we allow any sort of "product" is the wedge products, defined in @ch-wedge.
+  The first time we allow any sort of "product" is the wedge product, defined in @ch-wedge.
   Later on in Phase V we then define a "dot product".
 ]
 
@@ -68,7 +68,7 @@ From the way $PP_2$ is written, you probably already have a hunch this vector sp
 has "dimension $3$", in the sense "it takes three real numbers to specify an element of $PP_2$".
 That's right.
 In general, the correct instinct is
-"the dimension the number of real parameters".
+"the dimension is the number of real parameters".
 By the end of this chapter, we'll make this into a real definition.
 
 #exer[
@@ -143,12 +143,12 @@ To do this we need to introduce the notion of a *basis*.
 
 Let's go back to the favorite example
 $ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
-The basic idea is that we "$PP_2$ has ${1,x,x^2}$ as a basis".
+The basic idea is that we say "$PP_2$ has ${1,x,x^2}$ as a basis".
 And we can quickly write a definition that makes this precise.
 
 #defn[Linear combination][
   Suppose $S = {bf(v)_1, ..., bf(v)_n}$ is a finite set of vectors.
-  A *linear combination* of some vectors is a sum of the form
+  A *linear combination* of $S$ is a sum of the form
   $ r_1 bf(v)_1 + dots.c + r_n bf(v)_n, $
   where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
@@ -164,7 +164,7 @@ We defer that discussion to @sec-inf-lincomb.
 #defn[Basis][
   A *basis* for a vector space $V$ is a set of elements
   $bf(v)_1$, ..., $bf(v)_n$ such that
-  every element of $V$ is a linear combination of $bf(v)_i$ in _exactly one way_.
+  every element of $V$ is a linear combination of the $bf(v)_i$ in _exactly one way_.
 ]
 
 Let's give a few examples.
@@ -208,10 +208,10 @@ There are words corresponding to each of these two halves.
 #defn[Linear independence and spanning][
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
 
-  - It is called *spanning* if every $bf(v) in V$ can be written as
+  - They are called *spanning* if every $bf(v) in V$ can be written as
     a linear combination of the $bf(v)_i$.
 
-  - It is called *linearly independent* if there
+  - They are called *linearly independent* if there
     is no nontrivial linear combination with value $bf(0)$.
     (Observe that $bf(0) = 0 dot bf(v)_1 + 0 dot bf(v)_2 + dots.c + 0 dot bf(v)_n$
     is always true --- the assertion is that there is no other
@@ -260,7 +260,7 @@ independence is equivalent to at most one.  We can prove this:
 
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
-  They form a basis if and only they are both spanning and linearly independent.
+  They form a basis if and only if they are both spanning and linearly independent.
 ] <propn-basis-iff>
 
 To reiterate, you should internalize this as:
@@ -312,7 +312,7 @@ We could also replace $1$, $2$, $3$, $4$ with four variables,
 to get a six-variable algebra calculation.
 Although this exercise is starred, it requires only careful bookkeeping.
 As long as you aren't afraid of six variables, there's no "trick" to it.
-From start to finish, there is only thing you can do.
+From start to finish, there is only one thing you can do.
 #exerstar[
   Let $a$, $b$, $c$, $d$ be real numbers.
   Prove that $vec(a,b)$ and $vec(c,d)$ form a basis of $RR^2$ if and only if
@@ -411,7 +411,7 @@ We can thus finally define "dimension".
   To draw an analogy, suppose your aunt or uncle walks up to you and asks
   if you'd be willing to help tutor your cousin in school math.
   The first question you might ask is, "what grade is the student in?",
-  because tutoring a 5th grader versus a 11th grader is totally different.
+  because tutoring a 5th grader versus an 11th grader is totally different.
   The dimension of a vector space should be treated with that same level of interest.
 ]
 

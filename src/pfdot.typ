@@ -29,7 +29,7 @@ Hence $bf(v) - bf(u)$ is a vector pointing from $A$ to $B$.
 ) <fig-appendix-dotpf-loc>
 
 We now use @eqn-dot-sq three times as follows:
-$ A B^2 &= (bf(v) - bf(u))(bf(v) - bf(u)) \
+$ A B^2 &= (bf(v) - bf(u)) dot (bf(v) - bf(u)) \
   &= bf(v) dot bf(v) + bf(u) dot bf(u) - 2 bf(u) dot bf(v) \
   &= C A^2 + C B^2 - 2 bf(u) dot bf(v). $
 However, the law of cosines on triangle $A B C$ also tells us that
@@ -66,7 +66,7 @@ As a warmup, try to show that if $bf(u) = vec(a,b)$ is any vector, then $bf(u) d
 === Main proof
 
 For concreteness, specialize to $RR^2$ and consider $bf(u) dot bf(v)$
-where $bf(u) =  vec(a,b)$ is a unit vector (i.e. $bf(u) = 1$),
+where $bf(u) = vec(a,b)$ is a unit vector (i.e. $|bf(u)| = 1$),
 and $bf(v) = vec(x,y)$ is any vector in $RR^2$.
 Then we want to show that the projection of $bf(v)$ onto $bf(u)$ has length $x a + y b$.
 See @fig-appendix-dotpf-proj.
@@ -77,17 +77,17 @@ See @fig-appendix-dotpf-proj.
 ) <fig-appendix-dotpf-proj>
 
 The basic idea is to decompose $bf(v) = x ee_1 + y ee_2$.
-The length of projection of $bf(v)$ onto $bf(u)$
-can be decomposed then into the lengths of projections of $x ee_1$ and $y ee_2$.
+The length of the projection of $bf(v)$ onto $bf(u)$
+can then be decomposed into the lengths of the projections of $x ee_1$ and $y ee_2$.
 (To see this, tilt your head so the green line is horizontal;
-recall that the black quadrilateral is a rectangle, hence also a parallelogram).
+recall that the black quadrilateral is a rectangle, hence also a parallelogram.)
 In other words,
 $ bf(u) dot bf(v) = bf(u) dot (x ee_1 + y ee_2)
   = x (bf(u) dot ee_1) + y (bf(u) dot ee_2). $
 But we already did the special cases before:
 $ bf(u) dot ee_1 &= a \
   bf(u) dot ee_2 &= b. $
-Hence, we get the right-hand side is
+Hence, we get
 $ bf(u) dot bf(v) = x a + y b, $
 as advertised.
 In summary, by using the black parallelogram, we were able to split $bf(u) dot bf(v)$

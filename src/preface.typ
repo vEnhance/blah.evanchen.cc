@@ -64,7 +64,7 @@ won an expository writing award for a paper#footnote[See
 on why determinants should be postponed as long as possible when teaching linear algebra.
 
 This book ignores Axler's advice and introduces determinants almost as early as possible,
-by means of the wedge product, in @ch-wedge.
+in @ch-dets, by means of the wedge product (introduced in @ch-wedge).
 In fact, the wedge product is defined _before_ we even get to linear maps
 (in part because it's good practice with a vector space that isn't $RR^n$).
 This is an unusual decision and I'm not aware of many other books that do this.
@@ -81,7 +81,9 @@ I think students are convinced that @thm-wedge-basis _has_ to be true,
 even though they cannot prove it.
 In fact, it seems so obvious that some students don't even realize it _needs_ to be proved.
 
-=== Orthogonality is late
+=== Nouns before verbs: somewhat postponing the linear map
+
+=== Linear before quadratic: really postponing dot products
 
 We don't start taking the dot product until Phase V.
 I intentionally want to stretch out the part of the class that doesn't depend on it,

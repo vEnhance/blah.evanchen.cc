@@ -14,7 +14,7 @@ For typical undergraduates this material may be too confusing; skipping this cha
 
 == The official definition of vector space <sec-full-def-vspace>
 
-One of the important philosophies I tried to drive home with this chapter
+One of the important philosophies I tried to drive home in the preceding chapter
 is that anything is a vector space as long as it satisfies the axioms
 we listed in @sec-example-vspace.
 But I told you that was a white lie, because I never explained how to add or scale.
@@ -70,7 +70,7 @@ $ vec(x_1, dots.v, x_n) + vec(y_1, dots.v, y_n) :=
   c dot vec(x_1, dots.v, x_n) := vec(c x_1, dots.v, c x_n). $
 
 Strictly speaking, to then officially certify $RR^n$ is a vector space,
-I would then have to manually verify seven axioms (i)-(vii) above are true.
+I would have to manually verify the seven axioms (i)--(vii) above are true.
 This is almost tautological; they follow from the corresponding axioms about real numbers.
 For example, because addition of real numbers is commutative,
 it follows directly (by looking at each component)
@@ -101,7 +101,7 @@ Here's the official definition:
   A linear combination of $S$ is a sum of the form
   $ r_1 bf(v)_1 + dots.c + r_k bf(v)_k $
   where $k$ is a finite nonnegative integer,
-  $r_1, ..., r_k in RR$ and $bf(v)_1, ..., bf(v)_k in S$.
+  $r_1, ..., r_k in RR$, and $bf(v)_1, ..., bf(v)_k$ are distinct elements of $S$.
 ]
 The difference here is that we are only sampling $k$ of the vectors from $S$.
 
@@ -115,7 +115,7 @@ The difference here is that we are only sampling $k$ of the vectors from $S$.
   you are using just a finite subset at any moment.
 
 Anyway, the good news is most of the time we are going to only work with finite sets $S$
-when we take about things like linear combinations or choosing a basis.
+when we talk about things like linear combinations or choosing a basis.
 Thus this distinction can usually be ignored.
 
 == $star.filled$ Infinite-dimensional vector spaces <sec-inf-dim>
@@ -143,13 +143,13 @@ because it gives us results like @propn-50-off-basis that don't work otherwise.
 #exer[
   Let $V$ denote the vector space of infinite sequences $(a_1, a_2, a_3, ...)$ of real numbers.
   (Addition and scaling are done componentwise.)
-  Let $s_k$ denote the sequence where the $k$'th term is $1$ and the others are $0$, that is,
-  $ s_1 &= (1,0,0,0,0,...) \
-    s_2 &= (0,1,0,0,0,...) \
-    s_3 &= (0,0,1,0,0,...) \
+  Let $bf(s)_k$ denote the sequence where the $k$th term is $1$ and the others are $0$, that is,
+  $ bf(s)_1 &= (1,0,0,0,0,...) \
+    bf(s)_2 &= (0,1,0,0,0,...) \
+    bf(s)_3 &= (0,0,1,0,0,...) \
     &dots.v $
-  Show that the $(s_k)$ are linearly independent but not spanning.
-  Thus, in contrast to the example for $RR[x]$, the $s_i$ do _not_ form a basis.
+  Show that the $bf(s)_k$ are linearly independent but not spanning.
+  Thus, in contrast to the example for $RR[x]$, the $bf(s)_k$ do _not_ form a basis.
 ]
 
 #todo[maybe an exercise about some exotic vector space with + and dot defined weirdly]
