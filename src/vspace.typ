@@ -221,7 +221,7 @@ There are words corresponding to each of these two halves.
 Spanning corresponds to at least one way by definition, and linear
 independence is equivalent to at most one.  We can prove this:
 
-#lemma[Linear independence and uniqueness of linear combinations][
+#lem[Linear independence and uniqueness of linear combinations][
   There is at most one way to represent any vector $bf(v)$
   as the linear combination of a set of spanning vectors
   $bf(v)_1$, ..., $bf(v)_n$ if and only if they are linearly independent.
