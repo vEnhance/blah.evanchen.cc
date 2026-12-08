@@ -218,45 +218,38 @@ There are words corresponding to each of these two halves.
     way to express $bf(0)$ in this form.)
 ]
 
-Spanning corresponds to at least one way by definition, and linear
-independence is equivalent to at most one.  We can prove this:
+It's clear that "spanning" means "at least one way",
+but the definition of "linearly independent" is a bit more opaque.
+Here we spell out the correspondence:
 
-#lem[Linear independence and uniqueness of linear combinations][
-  There is at most one way to represent any vector $bf(v)$
-  as the linear combination of a set of spanning vectors
-  $bf(v)_1$, ..., $bf(v)_n$ if and only if they are linearly independent.
-]
+#lem[Linear independence corresponds to uniqueness of linear combinations][
+  The vectors $bf(v)_1$, ..., $bf(v)_k$ are linearly independent if and only if
+  the following condition holds:
+
+  For each vector $bf(w) in V$, there is at most one way to write $bf(w)$
+  as a linear combination of the $bf(v)_i$.
+] <lem-lin-indp-iff-at-most-one>
 #proof[
-  Intuitively, snice the definition of linear independence relies on $bf(0)$,
-  we could add the linear combination of $bf(0)$ to both sides of
-  $bf(v) = r_1 bf(v)_1 + ... + r_n bf(v)_n$ without changing the left,
-  and factor out $bf(v)_i$ on the right. Since the linear combination of
-  $bf(0)$ must be trivial, the coefficients on the right will not change,
-  and thus, there should only be one representation of $bf(v)$.
+  ($==>$) Consider any two equations of the form
+  $ bf(w) &= a_1 bf(v)_1 + a_2 bf(v)_2 + ... + a_k bf(v)_k \
+    &= b_1 bf(v)_1 + b_2 bf(v)_2 + ... + b_k bf(v)_k. $
+  Subtracting the two gives
+  $ bf(0) = (a_1 - b_1) bf(v)_1 + (a_2 - b_2) bf(v)_2 + ... + (a_k - b_k) bf(v)_k. $
+  Since $bf(v)_i$ were linearly independent, it follows $a_i - b_i = 0$ for all $i$,
+  so $a_i = b_i$.
+  This shows there is at most one combination of the $bf(v)_i$ that can make $bf(w)$.
 
-  Formally, for the "if" part, suppose that a vector $bf(v)$ has more than one
-  representation as a linear combination; pick any two of them as
-  $ bf(v) = r_11 bf(v)_1 + ... + r_1n bf(v)_n $
-  and
-  $ bf(v) = r_21 bf(v)_1 + ... + r_2n bf(v)_n $
-  where $r_1i != r_2i$ for at least one $i$.
-  Subtracting the second equation from the first and factoring, we get
-  $ bf(0) = (r_21-r_11) bf(v)_1 + ... + (r_2n-r_1n) bf(v)_n. $
-  By definition, $r_1i-r_2i=0$ for all $i$, and thus, all $r_11$ and $r_21$
-  are equal, creating a contradition.
-
-  For the "only if" part, suppose that every $bf(v)$ only has one
-  representation as a linear combination, namely,
-  $ bf(v) = r_1 bf(v)_1 + ... + r_n bf(v)_n, $
-  and that $bf(v)_1$, ..., $bf(v)_n$ are not linearly independent.
-  Then there must, by definition, exist a representation of $bf(0)$,
-  $ bf(0)=d_1 bf(v)_1 + ... + d_n bf(v)_n$
-  where at least one $d_1 != 0$.  Adding the two equations together gives
-  $ bf(v) = bf(v) + bf(0) = (r_1 + d_1) bf(v)_1 + ... + (r_n + d_n) bf(v)_n, $
-  and since at least one $d_n != 0$, the coefficients of this representation
-  are different from the original that we assumed is unique, creating
-  a contradiction.
+  ($<==$) Immediate from $bf(w) = bf(0)$.
 ]
+
+#rmk[
+  The idea in the proof of @lem-lin-indp-iff-at-most-one will appear again many times,
+  where given two ways of writing the same vector,
+  we can subtract them to get some way to write the vector $bf(0)$.
+]
+
+By viewing linear independence from @lem-lin-indp-iff-at-most-one,
+we immediately deduce the following proposition:
 
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
@@ -267,21 +260,9 @@ To reiterate, you should internalize this as:
 #align(center)[
   #math.underbrace([exactly one way], [basis]) =
   #math.underbrace([at least one way], [spanning]) +
-  #math.underbrace([at most one way], [linearly independent])
+  #math.underbrace([at most one way], [linearly independent]).
 ]
-and the proposition will make sense; a formal proof is below for reference.
 
-#proof[
-  Consider the "if" and "only if" parts separately.
-  For "if", spanning ensures that every vector $bf(v)$ has at least one representation by
-  definition; and we know that since they are linearly independent, there must be
-  at most one, and thus, there is exactly one representation and it is a basis.
-
-  For "only if", if the vector set is not spanning, then there will be no representation
-  of some vector; if it is spanning but not linearly independent, there will be multiple
-  representations of a vector (as shown in the "only if" part of the lemma).  Thus, vectors
-  that do not span or is not linearly independent cannot form a basis.  
-]
 
 == The many possible bases of each vector space
 
