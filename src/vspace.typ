@@ -218,6 +218,39 @@ There are words corresponding to each of these two halves.
     way to express $bf(0)$ in this form.)
 ]
 
+It's clear that "spanning" means "at least one way",
+but the definition of "linearly independent" is a bit more opaque.
+Here we spell out the correspondence:
+
+#lem[Linear independence corresponds to uniqueness of linear combinations][
+  The vectors $bf(v)_1$, ..., $bf(v)_k$ are linearly independent if and only if
+  the following condition holds:
+
+  For each vector $bf(w) in V$, there is at most one way to write $bf(w)$
+  as a linear combination of the $bf(v)_i$.
+] <lem-lin-indp-iff-at-most-one>
+#proof[
+  ($==>$) Consider any two equations of the form
+  $ bf(w) &= a_1 bf(v)_1 + a_2 bf(v)_2 + ... + a_k bf(v)_k \
+    &= b_1 bf(v)_1 + b_2 bf(v)_2 + ... + b_k bf(v)_k. $
+  Subtracting the two gives
+  $ bf(0) = (a_1 - b_1) bf(v)_1 + (a_2 - b_2) bf(v)_2 + ... + (a_k - b_k) bf(v)_k. $
+  Since $bf(v)_i$ were linearly independent, it follows $a_i - b_i = 0$ for all $i$,
+  so $a_i = b_i$.
+  This shows there is at most one combination of the $bf(v)_i$ that can make $bf(w)$.
+
+  ($<==$) Immediate from $bf(w) = bf(0)$.
+]
+
+#rmk[
+  The idea in the proof of @lem-lin-indp-iff-at-most-one will appear again many times,
+  where given two ways of writing the same vector,
+  we can subtract them to get some way to write the vector $bf(0)$.
+]
+
+By viewing linear independence from @lem-lin-indp-iff-at-most-one,
+we immediately deduce the following proposition:
+
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
   They form a basis if and only if they are both spanning and linearly independent.
@@ -227,9 +260,9 @@ To reiterate, you should internalize this as:
 #align(center)[
   #math.underbrace([exactly one way], [basis]) =
   #math.underbrace([at least one way], [spanning]) +
-  #math.underbrace([at most one way], [linearly independent])
+  #math.underbrace([at most one way], [linearly independent]).
 ]
-#todo[write proof]
+
 
 == The many possible bases of each vector space
 
