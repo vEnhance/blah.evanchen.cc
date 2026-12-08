@@ -114,6 +114,7 @@ what you often already unconsciously know.#footnote[Linguistics
     Even though I'm sure your parents or teachers never taught you how to do this,
     you still know the correct insertion is "Massa-fucking-chusetts",
     rather than, say, "Ma-fucking-ssachusetts" or "Massachu-fucking-setts".
+    Similarly for "un-fucking-believable".
     (This example is taken from MIT's _Introduction to Linguistics_ course, 24.900.)
 
   - Another example from #url("https://zompist.com/kitlong.html") on phonetic restrictions:
