@@ -160,7 +160,7 @@ What does this have to do with rank? Because of this:
 
 In a lot of situations, you might already _know_ that $dim V = dim W$.
 In that case, @thm-inj-surj-full-rank plays a similar role to
-@propn-50-off-basis as a "50% off" result:
+@thm-50-off-basis as a "50% off" result:
 if you want $T$ to be an isomorphism, you only need _one_ of injective or surjective.
 
 Here's an example application of this situation that might look at first

@@ -241,7 +241,7 @@ Our goal is to prove:
 ] <propn-lights-out-3-unique>
 
 The basic strategy of the proof is to show that $bf(m)_i$ are _spanning_ in $FF_2^9$.
-Then we can apply @propn-50-off-basis to conclude $bf(m)_i$ are a _basis_,
+Then we can apply @thm-50-off-basis to conclude $bf(m)_i$ are a _basis_,
 and then we're done.
 
 #exer[

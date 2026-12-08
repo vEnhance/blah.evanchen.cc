@@ -63,7 +63,7 @@ The general answer you'll get from a mathematician is this:
     you'll find places where the lack of division will break the proof of the theorem.
     For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has fractions in it
     (the exchange step fails over $ZZ$),
-    and results like @propn-50-off-basis and @thm-basis-completion are just false with $ZZ$ instead of $RR$.
+    and results like @thm-50-off-basis and @thm-basis-completion are just false with $ZZ$ instead of $RR$.
 
   - However, $QQ$, the _rational numbers_, do form a field.
 ]

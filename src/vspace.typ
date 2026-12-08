@@ -251,10 +251,10 @@ Here we spell out the correspondence:
 By viewing linear independence from @lem-lin-indp-iff-at-most-one,
 we immediately deduce the following proposition:
 
-#propn[
+#thm[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
   They form a basis if and only if they are both spanning and linearly independent.
-] <propn-basis-iff>
+] <thm-basis-iff>
 
 To reiterate, you should internalize this as:
 #align(center)[
@@ -414,25 +414,25 @@ However, now that we have the concept of dimension,
 we can state some convenience propositions that make @exer-R2-abcd much easier.
 For example, if you're trying to prove something is a basis,
 and you already know the dimension of the space,
-then @propn-50-off-basis lets you skip half of the work:
-you only have to prove one of the two requirements in @propn-basis-iff.
+then @thm-50-off-basis lets you skip half of the work:
+you only have to prove one of the two requirements in @thm-basis-iff.
 
-#propn[50% off all bases if you know the dimension][
+#thm[50% off all bases if you know the dimension][
   Let $V$ be an $n$-dimensional vector space.
 
   - If $bf(v)_1$, ..., $bf(v)_n$ are spanning, they form a basis.
   - If $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, they form a basis.
-] <propn-50-off-basis>
+] <thm-50-off-basis>
 
 #todo[Write proof]
 
 This makes @exer-R2-abcd much easier.
 
-#proof(supplement: [Solution to @exer-R2-abcd using @propn-50-off-basis])[
+#proof(supplement: [Solution to @exer-R2-abcd using @thm-50-off-basis])[
   Note that:
 
   - $RR^2$ is a $2$-dimensional vector space, because $vec(1,0)$ and $vec(0,1)$ form a basis.
-  - Hence by @propn-50-off-basis, $vec(a,b)$ and $vec(c,d)$ are a basis if and only if
+  - Hence by @thm-50-off-basis, $vec(a,b)$ and $vec(c,d)$ are a basis if and only if
     they are linearly independent; the "spanning" condition comes for free now.
   - When would $vec(a,b)$ and $vec(c,d)$ _not_ be linearly independent?
     Well, a dependence is equivalent to saying there are constants $k_1$ and $k_2$,

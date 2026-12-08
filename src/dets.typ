@@ -142,7 +142,7 @@ We immediately have the following:
   $ T "is an isomorphism" &<==> T(bf(v)_1), ..., T(bf(v)_n) "are also a basis of" V \
     &<==> T(bf(v)_1), ..., T(bf(v)_n) "are linearly independent" \
     &<==> T(bf(v)_1) and T(bf(v)_2) and ... and T(bf(v)_n) != 0 $
-  where the second implication is by @propn-50-off-basis
+  where the second implication is by @thm-50-off-basis
   and the third implication is by @thm-wedge-lin-indp.
   However, since
   $ T(bf(v)_1) and T(bf(v)_2) and ... and T(bf(v)_n) = det(T) (bf(v)_1 and ... and bf(v)_n) $

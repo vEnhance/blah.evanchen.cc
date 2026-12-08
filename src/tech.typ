@@ -128,11 +128,11 @@ or "linearly independent and spanning".
 However, with infinite-dimensional vector spaces,
 many of the previous theorems we stated no longer apply.
 Roughly speaking, if the theorem has "$n$" in its statement, it is not legal to just set $n = oo$ and pray.
-For example, it's not even clear how one would interpret @propn-50-off-basis.
+For example, it's not even clear how one would interpret @thm-50-off-basis.
 (In an infinite-dimensional vector space,
 an infinite set can be linearly independent or spanning without being a basis.)
 So the finiteness of the dimension is actually doing something substantial,
-because it gives us results like @propn-50-off-basis that don't work otherwise.
+because it gives us results like @thm-50-off-basis that don't work otherwise.
 
 == Exercises
 
