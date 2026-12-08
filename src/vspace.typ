@@ -216,13 +216,13 @@ There are words corresponding to each of these two halves.
     (Observe that $bf(0) = 0 dot bf(v)_1 + 0 dot bf(v)_2 + dots.c + 0 dot bf(v)_n$
     is always true --- the assertion is that there is no other
     way to express $bf(0)$ in this form.)
-]
+] <defn-lin-indp-span>
 
 It's clear that "spanning" means "at least one way",
 but the definition of "linearly independent" is a bit more opaque.
 Here we spell out the correspondence:
 
-#lem[Linear independence corresponds to uniqueness of linear combinations][
+#lem[Linear independence $<==>$ every combination is unique][
   The vectors $bf(v)_1$, ..., $bf(v)_k$ are linearly independent if and only if
   the following condition holds:
 
@@ -263,6 +263,25 @@ To reiterate, you should internalize this as:
   #math.underbrace([at most one way], [linearly independent]).
 ]
 
+Here is a third way to think about linear independence that may be helpful:
+#lem[Linearly independent $<==>$ no redundancy][
+  The vectors $bf(v)_1$, ..., $bf(v)_k$ are linearly independent
+  if and only if the following condition holds:
+
+  For each $i=1,...,k$, $bf(v)_i$ cannot be
+  written as a linear combination of the other $n-1$ vectors.
+] <lem-lin-indp-iff-no-redundant>
+#exer[
+  Prove @lem-lin-indp-iff-no-redundant.
+]
+
+Thus, @defn-lin-indp-span, @lem-lin-indp-iff-at-most-one and @lem-lin-indp-iff-no-redundant
+collectively give you three different possible definitions of "linearly independent".
+However, you won't think of it as three bullet items for long.
+Eventually, your instincts will just get used to the _feeling_ of independence,
+and you won't even consciously notice which one you're officially reaching for.
+They will all just melt into the same word "linearly independent" in your head,
+and you'll automatically use whichever definition is correct for the given context without effort.
 
 == The many possible bases of each vector space
 
@@ -349,7 +368,8 @@ That means spanning sets are always at least as large as linearly independent se
   deleting some (other) $bf(v)_i$.
   This gives a new set $A_2$; we then repeat to get $A_3$, $A_4$, ..., $A_m$.
   The condition that the $bf(w)_j$ are linearly independent
-  ensures that some $bf(v)_i$ coefficient must always not be zero.
+  ensures that some $bf(v)_i$ coefficient must always not be zero
+  (officially, this is @lem-lin-indp-iff-no-redundant).
 
   The total number of vectors in the set never changes,
   so $A_m$ is still a set of $n$ vectors.
