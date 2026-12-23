@@ -107,7 +107,7 @@ Let's make sure you understand this principle well.
 #todo[write this]
 
 #propn[
-  If $T : V -> W$ and $S : W -> X$ are linear maps, then $S compose T : V -> X$ is a linear map.
+  If $S : V -> W$ and $T : W -> X$ are linear maps, then $T compose S : V -> X$ is a linear map.
 ]
 
 == Example: repeatedly applying a map $T$

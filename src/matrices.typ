@@ -159,48 +159,48 @@ The function $T$ accepts vectors in $RR^3$ as input.
 But $vec(7,8)$ is a vector in $RR^2$.
 So the student's expression can't be interpreted in a meaningful way.
 
-== Shorthand for $S compose T$: multiplying two matrices
+== Shorthand for $T compose S$: multiplying two matrices
 
 Next suppose we have two linear maps:
-$ T : RR^n -> RR^m #h(2em) " and " #h(2em) S : RR^m -> RR^p. $
+$ S : RR^n -> RR^m #h(2em) " and " #h(2em) T : RR^m -> RR^p. $
 Then, as in @sec-lin-compose, we ought to be able to compose them.
 Here's an example with $m=n=2$ and $p=3$ to show you what I'm talking about.
 #ques[
-  Let $T : RR^2 -> RR^2$ be a linear transform such that
-  $ T( vec(1,0) ) = vec(1, 3) " and " T( vec(0,1) ) = vec(2, 4). $
-  Then let $S : RR^2 -> RR^3$ be the linear transform such that
-  $ S( vec(1,0) ) = vec(5, 7, 9) " and " S( vec(0,1) ) = vec(6, 8, 10). $
-  Evaluate $S(T(vec(1, 0)))$ and $S(T(vec(0, 1)))$.
+  Let $S : RR^2 -> RR^2$ be a linear transform such that
+  $ S( vec(1,0) ) = vec(1, 3) " and " S( vec(0,1) ) = vec(2, 4). $
+  Then let $T : RR^2 -> RR^3$ be the linear transform such that
+  $ T( vec(1,0) ) = vec(5, 7, 9) " and " T( vec(0,1) ) = vec(6, 8, 10). $
+  Evaluate $T(S(vec(1, 0)))$ and $T(S(vec(0, 1)))$.
 ] <ques-mult-1234-5678>
 #soln[
   $
-  S(T(vec(1, 0))) = S(vec(1, 3)) = 1 vec(5,7,9) + 3 vec(6, 8, 10) = vec(23, 31, 39) \
-  S(T(vec(0, 1))) = S(vec(2, 4)) = 2 vec(5,7,9) + 4 vec(6, 8, 10) = vec(34, 46, 58). #qedhere
+  T(S(vec(1, 0))) = T(vec(1, 3)) = 1 vec(5,7,9) + 3 vec(6, 8, 10) = vec(23, 31, 39) \
+  T(S(vec(0, 1))) = T(vec(2, 4)) = 2 vec(5,7,9) + 4 vec(6, 8, 10) = vec(34, 46, 58). #qedhere
   $
 ]
 
-This of course means we can now compute $S(T(vec(a,b)))$ for any $a$ and $b$.
+This of course means we can now compute $T(S(vec(a,b)))$ for any $a$ and $b$.
 
-However, as we saw in @sec-lin-compose, $S compose T$ is itself a linear map;
+However, as we saw in @sec-lin-compose, $T compose S$ is itself a linear map;
 hence, we can encode it too.
-In any case, due to @ques-mult-1234-5678, we know what $S compose T$ is on basis elements:
+In any case, due to @ques-mult-1234-5678, we know what $T compose S$ is on basis elements:
 $
-  S(T(vec(1, 0))) = vec(23, 31, 39) " and "
-  S(T(vec(0, 1))) = vec(34, 46, 58)
+  T(S(vec(1, 0))) = vec(23, 31, 39) " and "
+  T(S(vec(0, 1))) = vec(34, 46, 58)
   <==>
-  S compose T " encoded as " mat(23, 34; 31, 46; 39, 58).
+  T compose S " encoded as " mat(23, 34; 31, 46; 39, 58).
 $
 
 Now the idea is that if we are working with just encodings,
-in order to express $S compose T$,
-we just write the matrices for $S$ and $T$ next to each other, and call it a day.
+in order to express $T compose S$,
+we just write the matrices for $T$ and $S$ next to each other, and call it a day.
 Here is the official shorthand rule:
 
-#defn[The shorthand $M N$][
+#defn[The shorthand $N M$][
   Suppose that
-  - $T : RR^n -> RR^m$ is a linear map, encoded as the matrix $N$;
-  - $S : RR^m -> RR^p$ is a linear map, encoded as the matrix $M$.
-  Then $M N$ is shorthand for the matrix corresponding to the composed map $S compose T$.
+  - $S : RR^n -> RR^m$ is a linear map, encoded as the matrix $M$;
+  - $T : RR^m -> RR^p$ is a linear map, encoded as the matrix $N$.
+  Then $N M$ is shorthand for the matrix corresponding to the composed map $T compose S$.
 ]
 
 This one really needs to be spelled out.
@@ -211,11 +211,11 @@ To compare with @ques-mult-1234-5678:
   align: left,
   table.header([Full notation], [New shorthand]),
   [
-    Let $T : RR^2 -> RR^2$ be defined by
-    $ T(bf(e)_1) = vec(1,3), #h(1em) T(bf(e)_2) = vec(2,4). $
-    Let $S : RR^2 -> RR^3$ be defined by
-    $ S(bf(e)_1) = vec(5,7,9), #h(1em) S(bf(e)_2) = vec(6,8,10). $
-    Compute $S(T(bf(e)_1))$ and $S(T(bf(e)_2))$.
+    Let $S : RR^2 -> RR^2$ be defined by
+    $ S(bf(e)_1) = vec(1,3), #h(1em) S(bf(e)_2) = vec(2,4). $
+    Let $T : RR^2 -> RR^3$ be defined by
+    $ T(bf(e)_1) = vec(5,7,9), #h(1em) T(bf(e)_2) = vec(6,8,10). $
+    Compute $T(S(bf(e)_1))$ and $T(S(bf(e)_2))$.
   ],
   [
     Compute $ mat(5,6;7,8;9,10) mat(1,2;3,4). $
@@ -228,10 +228,10 @@ However, when written this way, you have to be _really_ careful.
 The shorthand is so compact it is _very common_ for beginners to accidentally screw it up.
 You have to pay attention to the following things:
 
-- The _codomain_ of $T$ must match the _domain_ of $S$ for $S compose T$ to make any sense.
-  Translated, this means the number of _columns_ of $S$ must equal the number of _rows_ of $T$.
-- The order is a little bit unnatural: in $S compose T$, you apply the map $T$ on the right _first_.
-  Accordingly, in the matrix shorthand $M N$, the matrix $N$ is the first to be used.
+- The _codomain_ of $S$ must match the _domain_ of $T$ for $T compose S$ to make any sense.
+  Translated, this means the number of _columns_ of $T$ must equal the number of _rows_ of $S$.
+- The order is a little bit unnatural: in $T compose S$, you apply the map $S$ on the right _first_.
+  Accordingly, in the matrix shorthand $N M$, the matrix $M$ is the first to be used.
 
 #todo[warning]
 
@@ -248,7 +248,7 @@ In many high schools, the recipe for matrix multiplication
 is provided as an unnatural definition:
 "here is this contrived rule about taking products of columns and rows, trust me bro".
 However, for us, the recipe is a _theorem_:
-we can _derive_ how to get the encoding of $S compose T$
+we can _derive_ how to get the encoding of $T compose S$
 given the encodings of $S$ and $T$.
 
 /*

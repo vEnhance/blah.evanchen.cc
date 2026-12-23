@@ -201,7 +201,7 @@ This book is divided into five phases.
   For example, we are able to define the determinant much earlier than other textbooks,
   by means of the wedge product.
   From our definition, the formula for a determinant,
-  and properties like $det(S T) = det(S) det(T)$, will appear for free.
+  and properties like $det(T S) = det(T) det(S)$, will appear for free.
 
 - #todo[still deciding how to structure III and IV]
 

@@ -92,7 +92,7 @@ and always get the same number no matter which one you pick.
 == The determinant is multiplicative
 
 In school, you might have learned that if $M$ and $N$ are $n times n$ square matrices,
-then $det(M N) = det(M) det(N)$.
+then $det(N M) = det(N) det(M)$.
 This is so mysterious from the matrix-based formulas for determinant
 ($a d - b c$ and @exer-3x3-bash) that it makes a good busy-work punishment
 for students in detention.
@@ -112,20 +112,20 @@ So the proof will only take a few lines.
 #thm[
   Let $V$ be a finite dimensional vector space.
   If $S : V -> V$ and $T : V -> V$ are endomorphisms of $V$ then
-  $ det(S compose T) = det(S) det(T). $
+  $ det(T compose S) = det(T) det(S). $
 ] <thm-det-mult>
 
 #proof[
   Let $n = dim V$.
   It is easy to see that
-  $ Lam^n (S compose T) = Lam^n S compose Lam^n T $
+  $ Lam^n (T compose S) = Lam^n T compose Lam^n S $
   by writing out the definitions involved (try it).
 
   However, $Lam^n V$ is a one-dimensional space.
-  On the left-hand side $Lam^n (S compose T)$ is multiplication by $det(S compose T)$.
-  On the right-hand side the map is multiplication by $det(T)$ followed
-  by multiplication by $det(S)$.
-  For these maps to be the same, it follows $det(S compose T) = det(S) det(T)$.
+  On the left-hand side $Lam^n (T compose S)$ is multiplication by $det(T compose S)$.
+  On the right-hand side the map is multiplication by $det(S)$ followed
+  by multiplication by $det(T)$.
+  For these maps to be the same, it follows $det(T compose S) = det(T) det(S)$.
 ]
 
 == The determinant detects isomorphism
