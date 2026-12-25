@@ -65,6 +65,7 @@
       _a(pdf-url, class: "button")[PDF]
       _a("toc.html", class: "button")[HTML]
       _a(source-url, class: "button")[Git]
+      _a("https://web.evanchen.cc/blah.html", class: "button")[About]
     })
     html.elem("img", attrs: (src: "cover.png", alt: "Cover art", class: "cover"))
   }),
