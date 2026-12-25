@@ -8,6 +8,10 @@
 
 == Practical determinants using row and column operations
 
+== Example calculations
+
+#todo[add some symbolic ones, like you might see with bary/complex bash]
+
 == Exercises
 
 #exer[
