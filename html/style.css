@@ -333,6 +333,12 @@ main .buttons a.button:active {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transform: translateY(0);
 }
+main .buttons a.button.secondary {
+  background: #6c757d;
+}
+main .buttons a.button.secondary:hover {
+  background: #565e64;
+}
 .cover {
   display: block;
   width: 100%;

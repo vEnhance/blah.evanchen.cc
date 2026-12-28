@@ -62,10 +62,12 @@
       html.elem("p", attrs: (class: "author"))[Evan Chen]
     })
     html.elem("div", attrs: (class: "buttons"), {
-      _a(pdf-url, class: "button")[PDF]
-      _a("toc.html", class: "button")[HTML]
-      _a(source-url, class: "button")[Git]
-      _a("https://web.evanchen.cc/blah.html", class: "button")[About]
+      _a(pdf-url, class: "button")[PDF (recommended)]
+    })
+    html.elem("div", attrs: (class: "buttons"), {
+      _a("toc.html", class: "button secondary")[HTML]
+      _a(source-url, class: "button secondary")[Git]
+      _a("https://web.evanchen.cc/blah.html", class: "button secondary")[About]
     })
     html.elem("img", attrs: (src: "cover.png", alt: "Cover art", class: "cover"))
   }),
