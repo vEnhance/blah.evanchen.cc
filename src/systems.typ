@@ -46,64 +46,94 @@ you need to first have a mutual agreement on what constitutes a final answer.
 == An example of a system with lots of solutions
 
 To make things more concrete, let's consider the following example:
-$ x + 2 y + 4 z + 8 w &= 13 \
-  x + 4 y + 3 z + 4 w &= 37. $
+#ques[
+  Describe all solutions to
+  $ x + 2 y + 4 z + 8 w &= 13 \
+    x + 4 y + 3 z + 4 w &= 37. $
+] <ques-linsys-first-example>
 You can probably already tell there are going to be _lots_ of solutions.
 We're going to keep hacking away at this until we reach a state for which
 we can pretty confidently say, "yeah, there's no point going further".
+The guiding principle is this:
 
-#table(
-  columns: (60%, 40%),
-  align: left,
-  [Here's the starting problem statement.],
-  [$ x + 2 y + 4 z + 8 w &= 13 \
-    x + 4 y + 3 z + 4 w &= 37. $],
-  [To start, I'll subtract the first equation from the second equation
-  to clear the $x$ from the second equation.],
-  [
-    $ x + 2 y + 4 z + 8 w &= 13 \
-    2 y - z - 4 w &= 24. $
-  ],
-  [Then we can subtract off the second equation from the first,
-  to clear out the $2 y$ from the first equation.],
-  [
-    $ x + 5 z + 12 w &= -11 \
-    2 y - z - 4 w &= 24. $
-  ],
-  [Okay, but at this point, we could also just move the $z$ and $w$ over.],
-  [
-    $ x &= - 5 z - 12 w - 11 \
-    2 y &= z + 4 w + 24. $
-  ],
-  [And divide the second equation by $2$.],
-  [
-    $ x &= - 5 z - 12 w - 11 \
-    y &= 1/2 z + 2 w + 12. $
-  ]
-)
+#idea[
+  Pick a variable, then eliminate all but one appearance of that variable.
+  Repeat until satisfied.
+]
+
+@table-walkthrough-elim-x-y shows how we do this with an approach where we get rid of all $x$
+and then all $y$.
+
+#figure(
+  table(
+    columns: (50%, 30%),
+    align: left,
+    table.header([Walkthrough], [Equations]),
+    [Here's the starting problem statement.],
+    [
+      $ x + 2 y + 4 z + 8 w &= 13 \
+        x + 4 y + 3 z + 4 w &= 37 $
+    ],
+    [To start, I'll subtract the first equation from the second equation
+    to clear the $x$ from the second equation.],
+    [
+      $ x + 2 y + 4 z + 8 w &= 13 \
+        2 y - z - 4 w &= 24 $
+    ],
+    [Then we can subtract off the second equation from the first,
+    to clear out the $2 y$ from the first equation.],
+    [
+      $ x + 5 z + 12 w &= -11 \
+        2 y - z - 4 w &= 24 $
+    ],
+    [Okay, but at this point, we could also just move the $z$ and $w$ over.],
+    [
+      $ x &= - 5 z - 12 w - 11 \
+        2 y &= z + 4 w + 24 $
+    ],
+    [And divide the second equation by $2$.],
+    [
+      $ x &= - 5 z - 12 w - 11 \
+        y &= 1/2 z + 2 w + 12 $
+    ]
+  ),
+  caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
+  kind: table
+) <table-walkthrough-elim-x-y>
 
 At this point, I think we can comfortably say
-that the result we got is a pretty good stopping point.
+that the result we got is a pretty good stopping point:
+#conclusion[
+  The solutions to @ques-linsys-first-example are given exactly by
+  $ x &= - 5 z - 12 w - 11 \
+    y &= 1/2 z + 2 w + 12 $
+  for any choice of two real numbers $w$ and $z$.
+]
 There are two parameters, $z$ and $w$, that can do whatever they want.
 And then for each choice of ordered pair $(z,w)$,
 we have an explicit formula that tells you the unique $(x,y)$ that goes with them.
 It's hard to say we could be more "simplified" than that.
-
-If you prefer ordered tuples, we could say that the set of solutions is given by exactly
+If you prefer ordered tuples, we could also say that the set of solutions
+to @ques-linsys-first-example given by exactly
 $ (x,y,z,w) = (-5z-12w-11, 1/2 z+2w+12, z, w) $
 for any choice of $z$ and $w$.
 
 Now, of course, this is not the _only_ way to get something that is arguably simplest form.
 For example, our strategy was to eliminate $x$ and $y$
-but we could equally well have chosen to get rid of $z$ and $w$ instead.
+but we could equally well have chosen to get rid of $w$ and $z$ instead.
 #exer[
-  Show that another way to write the set of solutions would be
+  Redo @ques-linsys-first-example but where one eliminates $w$ then $z$ to get
   $ (x,y,z,w) = (x, y, (-x-6y+61)/2, (x+10y-109)/8). $
-]
-However, in the absence of more context, we will not yet take a position on
-whether some variables are "better" than others.
-For now, let's just agree that our goal when we have systems of equations is this.
+] <exer-linsys-reorder>
+However, in the absence of more context,
+there's no reason one of these is better than the other.
+If nobody cares, the arbitrary convention is that we prefer to
+eliminate variables from left to right, so that we prefer
+$ x &= - 5 z - 12 w - 11 \
+  y &= 1/2 z + 2 w + 12 $
+to the alternative given in @exer-linsys-reorder.
 
+In any case, we can summarize the overall goal as:
 #goal[
   When we have a system of equations, we want to either
 
@@ -113,10 +143,26 @@ For now, let's just agree that our goal when we have systems of equations is thi
     (The case of $0$ free variables corresponds to the system having a unique solution.)
 ]
 
-== Gaussian elimination
+If we generalize the idea used in @ques-linsys-first-example,
+we get a procedure called *Gaussian elimination*,
+where we just go from left to right and eliminate all the variables one by one.
+In the next section @sec-dragon-scroll,
+we explain everything else you need to know to do Gaussian elimination by yourself.
 
-#todo[describe the algorithm]
-
-#todo[bunch of examples (no sols, redundant equation)]
+== How to do Gaussian elimination <sec-dragon-scroll>
 
 == Exercises
+
+#exer[
+  Solve the system of equations
+  $ 6 x + 7 y + 7 z &= 6 \
+    7 x + 6 y + 7 z &= 7 \
+    7 x + 7 y + 6 z &= 67. $
+]
+
+#exer[
+  Solve the system of equations
+  $ x + 2 y + 3 z &= 42 \
+    4 x + 5 y + 6 z &= 69 \
+    7 x + 8 y + 9 z &= 96. $
+]
