@@ -5,7 +5,16 @@
 The most important thing to know about solving systems of equations is that
 _you probably already know how to do this_.
 
-#todo[i think there should be some meme here about like "you've always known the truth"]
+#figure(
+  image("/media/kung-fu-panda-gaussian.jpg", width: 60%),
+  caption: [
+    The #link("https://kungfupanda.fandom.com/wiki/Dragon_Scroll")[Dragon Scroll]
+    in _Kung Fu Panda_.
+    In the movie, the scroll supposedly holds the secret to limitless power,
+    but is actually blank (albeit shiny enough the reader sees their own reflection).
+],
+) <fig-kung-fu-panda-gaussian>
+
 
 For this chapter, we are intentionally _not_ going to use any of the notation
 we have seen in Phases I and II --- so no vector spaces or linear maps yet.
