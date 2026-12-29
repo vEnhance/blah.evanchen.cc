@@ -159,6 +159,9 @@ we explain everything else you need to know to do Gaussian elimination by yourse
 
 == Exercises
 
+In these exercises,
+please continue to follow the convention of eliminating $x$ first, then $y$, ...
+
 #exer[
   Solve the system of equations
   $ 6 x + 7 y + 7 z &= 6 \
@@ -168,7 +171,21 @@ we explain everything else you need to know to do Gaussian elimination by yourse
 
 #exer[
   Solve the system of equations
+  $ 6 x + 7 y + 7 z &= 6 w \
+    7 x + 6 y + 7 z &= 7 w \
+    7 x + 7 y + 6 z &= 67 w. $
+]
+
+#exer[
+  Solve the system of equations
   $ x + 2 y + 3 z &= 42 \
     4 x + 5 y + 6 z &= 69 \
     7 x + 8 y + 9 z &= 96. $
+]
+
+#exer[
+  Solve the system of equations
+  $ x + 2 y + 3 z - 42 w &= 0 \
+    4 x + 5 y + 6 z - 69 w &= 0 \
+    7 x + 8 y + 9 z - 96 w &= 0. $
 ]
