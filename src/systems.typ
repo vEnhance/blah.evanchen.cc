@@ -99,7 +99,7 @@ To make things more concrete, let's consider the following example:
       [And divide the second equation by $2$.],
       [
         $ x &= - 5 z - 12 w - 11 \
-          y &= 1/2 z + 2 w + 12 $
+          y &= inline(1/2) z + 2 w + 12 $
       ]
     ),
     caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
@@ -111,7 +111,7 @@ To make things more concrete, let's consider the following example:
   #conclusion[
     The solutions to @ques-linsys-first-example are given exactly by
     $ x &= - 5 z - 12 w - 11 \
-      y &= 1/2 z + 2 w + 12 $
+      y &= inline(1/2) z + 2 w + 12 $
     for any choice of two real numbers $w$ and $z$.
   ]
   There are two parameters, $z$ and $w$, that can do whatever they want.

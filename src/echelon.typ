@@ -68,7 +68,7 @@ With Gaussian elimination in hand, this is easy because:
       [And divide the second equation by $2$.],
       [
         $ x &= - 5 z - 12 w  \
-          y &= 1/2 z + 2 w $
+          y &= inline(1/2) z + 2 w $
       ]
     ),
     caption: [Solving @ques-calculate-rank,
@@ -125,7 +125,7 @@ Here's what that might look like.
     [Subtract second row from first row.],
     [
       $ x + 5 z + 12 w &= 0\
-        y - 1/2 z - 2 w &= 0 $
+        y - inline(1/2) z - 2 w &= 0 $
     ],
     [$ mat(bf(1),0,5,12;0,bf(1),-1/2,-2) $],
     [Multiply the second row by $1/2$.]
@@ -142,8 +142,86 @@ This is a small example, so let's see a slightly bigger one.
 #ques[
   Compute the rank and kernel of the matrix
   $ M = mat(0,8,4,9;1,7,2,9;2,6,0,9). $
-]
+] <ques-calculate-rank-bigger>
 
+#soln[
+  In system form, we got the following equations to solve:
+  $ 8 y + 4 z + 9 w &= 0 \
+    x + 7 y + 2 z + 9 w &= 0 \
+    2 x + 6 y #hide[0 + z] + 9 w &= 0 $
+  If we follow the recipe as written,
+  we got a minor annoyance where the first equation doesn't have $x$.
+  To make things easier to read from top-to-bottom,
+  we'll allow ourselves to reorder the equations as well.
+  In system form, this isn't even worth mentioning,
+  but in the matrix it does need to be listed as "swap two rows",
+  which is stupid, but it is what it is.
+  Anyway, plow through.
+
+  #figure(
+    table(
+      columns: (30%, 25%, 40%),
+      align: left,
+      table.header(
+        table.cell(align: center)[Equations],
+        table.cell(align: center)[Matrix shorthand],
+        table.cell(align: center)[Operation text],
+      ),
+      [
+        $ 8 y + 4 z + 9 w &= 0 \
+          x + 7 y + 2 z + 9 w &= 0 \
+          2 x + 6 y #hide[0 + z] + 9 w &= 0 $
+      ],
+      [$ mat(0,8,4,9;1,7,2,9;2,6,0,9) $],
+      [Starting matrix.],
+      [
+        $ x + 7 y + 2 z + 9 w &= 0 \
+          8 y + 4 z + 9 w &= 0 \
+          2 x + 6 y #hide[0 + z] + 9 w &= 0 $
+      ],
+      [$ mat(1,7,2,9;0,8,4,9;2,6,0,9) $],
+      [Swap the first and second rows (just to get $x$ in the top equation for cosmetic reasons).],
+      [
+        $ x + 7 y + 2 z + 9 w &= 0 \
+          8 y + 4 z + 9 w &= 0 \
+          - 8 y - 4 z - 9 w &= 0 $
+      ],
+      [$ mat(1,7,2,9;0,8,4,9;0,-8,-4,-9) $],
+      [Subtract twice the first row from the third row.],
+      [
+        $ x + 7 y + 2 z + 9 w &= 0 \
+          8 y + 4 z + 9 w &= 0 \
+          0 &= 0 $
+      ],
+      [$ mat(1,7,2,9;0,8,4,9;0,0,0,0) $],
+      [Add the second row to the third row.],
+      [
+        $ x + 7 y + 2 z + 9 w &= 0 \
+          y + inline(1/2) z + inline(9/8) w &= 0 \
+          0 &= 0 $
+      ],
+      [$ mat(1,7,2,9;0,1,1/2,9/8;0,0,0,0) $],
+      [Multiply the second row by $1/8$.],
+      [
+        $ x - inline(3/2) z + inline(9/8) w &= 0 \
+          y + inline(1/2) z + inline(9/8) w &= 0 \
+          0 &= 0 $
+      ],
+      [$ mat(bf(1),0,-3/2,9/8;0,bf(1),1/2,9/8;0,0,0,0) $],
+      [Subtract $7$ times the second row from the first row.],
+    ),
+    caption: [Matrix shorthands for @ques-calculate-rank-bigger.],
+    kind: table
+  ) <table-walkthrough-rank-bigger>
+
+  Moving $z$ and $w$ to the other side, we get
+  $ x &= 3/2 z - 9/8 w \
+    y &= -1/2 z - 9/8 w $
+  where $z$ and $w$ can be anything.
+  Written more intrinsically, we have
+  $ ker M = op("Span"){ vec(3/2, -1/2, 1, 0), vec(-9/8, -9/8, 0, 1)}. $
+  Anyway, $dim ker M = 2$ and $rank(M) = 4 - 2 = 2$ (not full rank this time).
+]
 
 == Reduced row echelon form and why you will never use it again after this week
 
