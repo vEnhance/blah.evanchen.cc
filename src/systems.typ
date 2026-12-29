@@ -51,72 +51,78 @@ To make things more concrete, let's consider the following example:
   $ x + 2 y + 4 z + 8 w &= 13 \
     x + 4 y + 3 z + 4 w &= 37. $
 ] <ques-linsys-first-example>
-You can probably already tell there are going to be _lots_ of solutions.
-We're going to keep hacking away at this until we reach a state for which
-we can pretty confidently say, "yeah, there's no point going further".
-The guiding principle is this:
 
-#idea[
-  Pick a variable, then eliminate all but one appearance of that variable.
-  Repeat until satisfied.
+#soln[
+  You can probably already tell there are going to be _lots_ of solutions.
+  We're going to keep hacking away at this until we reach a state for which
+  we can pretty confidently say, "yeah, there's no point going further".
+  The guiding principle is this:
+
+  #idea[
+    Pick a variable, then eliminate all but one appearance of that variable.
+    Repeat until satisfied.
+  ]
+
+  @table-walkthrough-elim-x-y shows how we do this with an approach where we get rid of all $x$
+  and then all $y$.
+
+  #figure(
+    table(
+      columns: (40%, 30%),
+      align: left,
+      table.header(
+        table.cell(align: center)[Walkthrough],
+        table.cell(align: center)[Equations],
+      ),
+      [Here's the starting problem statement.],
+      [
+        $ x + 2 y + 4 z + 8 w &= 13 \
+          x + 4 y + 3 z + 4 w &= 37 $
+      ],
+      [To start, I'll subtract the first equation from the second equation
+      to clear the $x$ from the second equation.],
+      [
+        $ x + 2 y + 4 z + 8 w &= 13 \
+          2 y - z - 4 w &= 24 $
+      ],
+      [Then we can subtract off the second equation from the first,
+      to clear out the $2 y$ from the first equation.],
+      [
+        $ x + 5 z + 12 w &= -11 \
+          2 y - z - 4 w &= 24 $
+      ],
+      [Okay, but at this point, we could also just move the $z$ and $w$ over.],
+      [
+        $ x &= - 5 z - 12 w - 11 \
+          2 y &= z + 4 w + 24 $
+      ],
+      [And divide the second equation by $2$.],
+      [
+        $ x &= - 5 z - 12 w - 11 \
+          y &= 1/2 z + 2 w + 12 $
+      ]
+    ),
+    caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
+    kind: table
+  ) <table-walkthrough-elim-x-y>
+
+  At this point, I think we can comfortably say
+  that the result we got is a pretty good stopping point:
+  #conclusion[
+    The solutions to @ques-linsys-first-example are given exactly by
+    $ x &= - 5 z - 12 w - 11 \
+      y &= 1/2 z + 2 w + 12 $
+    for any choice of two real numbers $w$ and $z$.
+  ]
+  There are two parameters, $z$ and $w$, that can do whatever they want.
+  And then for each choice of ordered pair $(z,w)$,
+  we have an explicit formula that tells you the unique $(x,y)$ that goes with them.
+  It's hard to say we could be more "simplified" than that.
+  If you prefer ordered tuples, we could also say that the set of solutions
+  to @ques-linsys-first-example given by exactly
+  $ (x,y,z,w) = (-5z-12w-11, 1/2 z+2w+12, z, w) $
+  for any choice of $z$ and $w$.
 ]
-
-@table-walkthrough-elim-x-y shows how we do this with an approach where we get rid of all $x$
-and then all $y$.
-
-#figure(
-  table(
-    columns: (50%, 30%),
-    align: left,
-    table.header([Walkthrough], [Equations]),
-    [Here's the starting problem statement.],
-    [
-      $ x + 2 y + 4 z + 8 w &= 13 \
-        x + 4 y + 3 z + 4 w &= 37 $
-    ],
-    [To start, I'll subtract the first equation from the second equation
-    to clear the $x$ from the second equation.],
-    [
-      $ x + 2 y + 4 z + 8 w &= 13 \
-        2 y - z - 4 w &= 24 $
-    ],
-    [Then we can subtract off the second equation from the first,
-    to clear out the $2 y$ from the first equation.],
-    [
-      $ x + 5 z + 12 w &= -11 \
-        2 y - z - 4 w &= 24 $
-    ],
-    [Okay, but at this point, we could also just move the $z$ and $w$ over.],
-    [
-      $ x &= - 5 z - 12 w - 11 \
-        2 y &= z + 4 w + 24 $
-    ],
-    [And divide the second equation by $2$.],
-    [
-      $ x &= - 5 z - 12 w - 11 \
-        y &= 1/2 z + 2 w + 12 $
-    ]
-  ),
-  caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
-  kind: table
-) <table-walkthrough-elim-x-y>
-
-At this point, I think we can comfortably say
-that the result we got is a pretty good stopping point:
-#conclusion[
-  The solutions to @ques-linsys-first-example are given exactly by
-  $ x &= - 5 z - 12 w - 11 \
-    y &= 1/2 z + 2 w + 12 $
-  for any choice of two real numbers $w$ and $z$.
-]
-There are two parameters, $z$ and $w$, that can do whatever they want.
-And then for each choice of ordered pair $(z,w)$,
-we have an explicit formula that tells you the unique $(x,y)$ that goes with them.
-It's hard to say we could be more "simplified" than that.
-If you prefer ordered tuples, we could also say that the set of solutions
-to @ques-linsys-first-example given by exactly
-$ (x,y,z,w) = (-5z-12w-11, 1/2 z+2w+12, z, w) $
-for any choice of $z$ and $w$.
 
 Now, of course, this is not the _only_ way to get something that is arguably simplest form.
 For example, our strategy was to eliminate $x$ and $y$
