@@ -33,7 +33,7 @@ With Gaussian elimination in hand, this is easy because:
   ... which is actually just @ques-linsys-first-example from last chapter,
   except the right-hand sides are just $0$.
   So this is even easier, and we can just do the same thing we did last chapter.
-  We show this in @table-walkthrough-rank-with-sys:
+  We show this in @table-walk-sys:
 
   #figure(
     table(
@@ -74,7 +74,7 @@ With Gaussian elimination in hand, this is easy because:
     caption: [Solving @ques-calculate-rank,
       basically the same as @ques-linsys-first-example without right-hand sides],
     kind: table
-  ) <table-walkthrough-rank-with-sys>
+  ) <table-walk-sys>
 
   In this way, we have determined $ker M$ completely.
   If you want to write an explicit basis for $ker M$, you could write
@@ -90,7 +90,7 @@ We could imagine that there are ways we can compress the amount of writing
 if we were doing @ques-calculate-rank;
 like, do we really need to write the variable names?
 
-Hence, we now present a new version of @table-walkthrough-rank-with-sys
+Hence, we now present a new version of @table-walk-sys
 showing the matrix shorthand that you'll see in other textbooks for this sort of exercise.
 The basic premise is that once you know what you're doing,
 you can just work directly with the $4 times 2$ matrix.
@@ -132,7 +132,7 @@ Here's what that might look like.
   ),
   caption: [Matrix shorthands for @ques-calculate-rank.],
   kind: table
-) <table-walkthrough-rank-with-matrices>
+) <table-walk-rank-2x4>
 
 (When doing matrix shorthand,
 we leave off the step of "moving" $z$ and $w$ over to the other side.)
@@ -212,7 +212,7 @@ This is a small example, so let's see a slightly bigger one.
     ),
     caption: [Matrix shorthands for @ques-calculate-rank-bigger.],
     kind: table
-  ) <table-walkthrough-rank-bigger>
+  ) <table-walk-rank-3x4>
 
   Moving $z$ and $w$ to the other side, we get
   $ x &= 3/2 z - 9/8 w \
@@ -223,8 +223,115 @@ This is a small example, so let's see a slightly bigger one.
   Anyway, $dim ker M = 2$ and $rank(M) = 4 - 2 = 2$ (not full rank this time).
 ]
 
-== Reduced row echelon form and why you will never use it again after this week
+== Reduced row echelon form, an exercise in conformity (and kindness to overwhelmed graders)
 
-== So-called "augmented matrices"
+Imagine you are overworked, underpaid math PhD student
+who is trying to teach a class of $n$ undergraduates
+how to solve systems of equations where the right-hand sides are all $0$.
+Now you are writing your class midterm, and you want to include questions like solving
+$ 8 y + 4 z + 9 w &= 0 \
+  x + 7 y + 2 z + 9 w &= 0 \
+  2 x + 6 y #hide[0 + z] + 9 w &= 0 $
 
-the solution to $T(bf(v)) = bf(w)$, if nonempty, should be $ker T + bf(v)_0$
+Here's the dilemma: suppose $n$ is large.
+_How are you going to grade this without ruining your weekend_?
+Even if you tell the students to adopt the arbitrary convention of removing variables
+from left to right, there are still many different ways the students could do operations:
+
+- What if some students write the answer as a span and others write it as a system?
+- What if some students use matrix shorthand and others use full systems?
+- What if some students reorder the equations in a different way from the official solution?
+- What if some students do the steps in a different order?
+- What if some students decide to subtract equations in ways that feel natural to them,
+  but are different from what the grader anticipated?
+
+And so on.
+Wouldn't it be nice if you could somehow enforce a set of conventions
+so that all the students have to write the same work?
+That would make grading _so much easier_.
+
+Fortunately, you're in luck!
+There are two special terms, widely accepted across universities all over the world,
+that you can impose to make sure that every student's output looks about the same.
+The two keywords are _elementary row operations_ and _reduced row echelon form_.
+
+- Elementary row operations enforce a consistent way for students to write intermediate steps.
+- Reduced row echelon form enforce a consistent way for students to show their final answer.
+
+Both of them use matrix shorthand. Let's discuss them each in turn.
+
+=== Elementary row operations
+
+Take a close look at @table-walk-rank-2x4 and @table-walk-rank-3x4.
+You will notice that we only did three kinds of operations:
+
+1. Multiply a row by a nonzero constant.
+2. Add or subtract a multiple of a row to another row.
+3. Swap two rows of the matrix. (Once in a blue moon, for cosmetic reasons.)
+
+To enforce conformity of our undergraduates' scratch work, we give these operations a name:
+#defn[
+  The three kinds of operations above are called *elementary row operations*.
+]
+
+(If you want to micromanage the students even further,
+you could in principle write a deterministic recipe saying which operation is used when,
+rather than letting the students pick which operations to use at each moment.
+In this textbook, we won't go into this level of rigidity, because of @thm-graders-dream).
+
+=== Reduced row echelon form
+
+Let's look back at the matrix
+$ mat(bf(1),0,-3/2,9/8;0,bf(1),1/2,9/8;0,0,0,0) $
+that we obtained at the end of @table-walk-rank-3x4,
+which we treat as synonymous with the final answer
+$ x &= 3/2 z - 9/8 w \
+  y &= -1/2 z - 9/8 w. $
+We'd like to write an exact criteria for what kind of matrices are accepted as "final answers".
+If one thinks about it for a moment, the following is good enough:
+#defn[
+  A matrix is said to be *reduced row echelon form*, or *RREF* for short,
+  if the following three criteria hold:
+
+  1. All rows having only zero entries are at the bottom.
+  2. The first nonzero entry in every row is a $1$; this is named a *pivot*.
+  3. If a column has a pivot in it, then all the other entries in that column are $0$.
+]
+So now you know why I've been writing the $1$'s in bold, those are called the pivots.
+According to Merriam-Webster, the English word "echelon" means
+"an arrangement of a body of troops with its units each somewhat to the left or right
+of the one in the rear like a series of steps".
+
+=== The grader's dream
+
+These two conventions answer the prayers of our poor hypothetical PhD student,
+by making two promises:
+elementary row operations are always good enough,
+and the final answer is independent of the operations used to get there.
+
+#thm[The grader's dream][
+  Let $M$ be a matrix. Then
+
+  - There always exists a sequence of elementary row operations that change $M$ into RREF form.
+  - The obtained RREF form is unique, and doesn't depend on how the row operations are performed.
+
+  The resulting RREF matrix is sometimes denoted $op("RREF")(M)$.
+] <thm-graders-dream>
+
+=== The worst definition of rank
+
+Some people like RREF so much that they go as far as to use pivots in order to _define_ rank.
+Indeed:
+
+#propn[
+  The rank of a matrix $M$ equals the number of pivots in $op("RREF")(M)$.
+]
+
+In the words of John Coleman, "that definition should be taken outside and shot".
+
+=== A worked example
+
+TODO
+
+
+== Exercises

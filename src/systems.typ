@@ -63,7 +63,7 @@ To make things more concrete, let's consider the following example:
     Repeat until satisfied.
   ]
 
-  @table-walkthrough-elim-x-y shows how we do this with an approach where we get rid of all $x$
+  @table-walk-elim shows how we do this with an approach where we get rid of all $x$
   and then all $y$.
 
   #figure(
@@ -104,7 +104,7 @@ To make things more concrete, let's consider the following example:
     ),
     caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
     kind: table
-  ) <table-walkthrough-elim-x-y>
+  ) <table-walk-elim>
 
   At this point, I think we can comfortably say
   that the result we got is a pretty good stopping point:
