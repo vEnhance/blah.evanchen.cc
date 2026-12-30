@@ -49,11 +49,12 @@ There are a few remarks I can make to address this:
 
 / Homogeneous systems are a bit nicer theoretically, though.:
   Their solution set is exactly the kernel of the matrix of coefficients.
-  In particular, it's always a nonempty, and a vector subspace.
+  In particular, it's always nonempty, and a vector subspace.
 
 / Homogeneous systems come up more often than you might expect.:
   For example, the systems you encountered last chapter
   (when trying to determine $rank(M)$) are all homogeneous ones.
+  We actually won't really see inhomogeneous systems at all in Phases IV or V.
 
 == What to expect from an inhomogeneous system
 
@@ -158,15 +159,14 @@ Abstracting away the specific numbers, here's the general principle:
   then the space of such solutions is almost like $ker M$, but *shifted by some offset*.
 ]
 
-Written in this nicer abstract format, the proof is short and simple.
+Written in this nicer abstract format, the proof is similarly compact.
 
 #proof[
   Suppose there is at least one solution, say $bf(v)_0$ with $T(bf(v)_0) = bf(b)$.
   Then
   $ T bf(v) = bf(b) & <==> T bf(v) = T bf(v)_0 \
     & <==> T(bf(v) - bf(v)_0) = bf(0) \
-    & <==> bf(v) - bf(v)_0 in ker T $
-  which is what we wanted.
+    & <==> bf(v) - bf(v)_0 in ker T. #qedhere $
 ]
 
 == Augmented matrices
@@ -316,3 +316,9 @@ Similarly, let's consider a bigger system of equations:
 #todo[write this]
 
 == Exercises
+
+#exer[
+  Suppose $A$ is the augmented matrix corresponding to a system of equations.
+  Show that the system has at least one solution
+  if and only if $op("rref")(A)$ does not have a pivot in the last column.
+]

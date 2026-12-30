@@ -217,3 +217,10 @@ In other words, $op("rref")(M)$ lets us read off an explicit basis for the kerne
 $ ker M = op("Span"){ vec(-2, -3, 1, 0, 0), vec(-4, -5, 0, 6, 1)}. $
 
 == Exercises
+
+#exer[
+  Fix positive integers $m$ and $n$.
+  Over all possible $m times n$ matrices $M$,
+  what's the maximum possible number of elementary row operations
+  that could be necessary to convert $M$ into RREF?
+]
