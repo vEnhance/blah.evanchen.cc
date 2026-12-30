@@ -18,7 +18,10 @@ come in two different flavors:
     columns: 2,
     align: center,
     stroke: none,
-    table.header([Homogeneous system:], [Inhomogeneous system:]),
+    table.header(
+      [Homogeneous system (all $0$'s):],
+      [Inhomogeneous system (any numbers):]
+    ),
     [
       $ x + 2 y + 4 z + 8 w = 0 \
         x + 4 y + 3 z + 4 w = 0 $
@@ -173,12 +176,13 @@ Can we do something like this for inhomogeneous systems too?
 
 Well, in principle, we could use the "dummy variable" trick to convert
 our inhomogeneous system to a homogeneous one, and then that would be good enough.
+That would definitely work.
+
 However, to avoid the extra variable,
-people have a developed a special notation called an *augmented matrix*
-that basically puts glitter on the last column and says "look, I'm special".
-Where by glitter I mean we draw a straight line to separate that column, like so:
+people have a special notation called an *augmented matrix*
+that basically puts glitter on the last column and says "look, I'm special", like this:
 $ mat(augment: #4, 1,2,4,8,13;1,4,3,4,37) $
-Then you ignore the glitter and do the RREF thing from last chapter,
+Then you can ignore the glitter and convert this to RREF as in the last chapter,
 and read off the result in the same way.
 
 Here's how an augmented matrix compression of @ques-1248-1434-1337 would look like.

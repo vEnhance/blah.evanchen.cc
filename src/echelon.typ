@@ -49,16 +49,16 @@ You will notice that we only did three kinds of operations:
 3. Swap two rows of the matrix. (Once in a blue moon, for cosmetic reasons.)
 
 To enforce conformity of our undergraduates' scratch work, we give these operations a name,
-and _declare that these are the only allowed operations_.
+and *declare that these are the only allowed operations*.
 
 #defn[
   The three kinds of operations above are called *elementary row operations*.
 ]
 
-(If you want to micromanage the students even further,
+If you _really_ want to micromanage the students even further,
 you could in principle write a deterministic recipe saying which operation is used when,
 rather than letting the students pick which operations to use at each moment.
-In this textbook, we won't go into this level of rigidity, because of @thm-graders-dream).
+In this textbook, we won't go into this level of rigidity, because of @thm-graders-dream.
 
 == Reduced row echelon form
 
@@ -184,7 +184,7 @@ Here's a $3 times 5$ example showing how this all works.
   The lack of a pivot in the third column doesn't violate anything.)
 ]
 
-== Using RREF
+== What RREF tells you
 
 I've made fun of $op("rref")(M)$ up to now for theatrical effect,
 but it is true that RREF lets us read off a lot of information about the matrix $M$.
