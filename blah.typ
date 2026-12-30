@@ -84,10 +84,14 @@
 #include "src/easiest.typ"
 #pagebreak()
 
+#include "src/homog.typ"
+#pagebreak()
+
 #include "src/echelon.typ"
 #pagebreak()
 
-#include "src/augment.typ"
+#include "src/inhomog.typ"
+#pagebreak()
 #pagebreak()
 
 #part[Phase IV --- Eigenvectors]

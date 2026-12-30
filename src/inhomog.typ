@@ -1,27 +1,59 @@
 #import "@local/evan:1.0.0":*
 
-= Augmented matrices
+= Tying systems back to linear maps
 
-Let's recap what we saw in the last two chapters:
+Let's now step back a bit and talk about systems of linear equations,
+tied back to our language of linear maps.
 
-- In @ch-easiest, we saw that solving linear systems of equations
-  is really easy, and can be done in lots of ways.
-  All we did was explain what we consider to be an acceptable final answer,
-  and handed the reader a Dragon Scroll in @sec-dragon-scroll.
+== Homogeneous systems vs inhomogeneous systems
 
-- In @ch-echelon, we saw how RREF can
-  standardize the process of solving $M bf(v) = bf(0)$ for $bf(v)$ given a matrix $M$.
-  (It also takes much less writing, because it suppresses all the variable names,
-  so it can be thought of standardized shorthand.)
+Classically, linear systems of equations like the ones in the previous chapter
+come in two different flavors:
 
-But in fact, RREF can be used to standardize solving systems
-where the right-hand side is given as well.
-This chapter will talk a bit about that.
+- In a *homogeneous* system, we require all the right-hand side constants to be zero.
+- In an *inhomogeneous* system, the right-hand side constants can be anything.
 
-== Before we touch matrices, what are we hoping for, on paper?
+#example[
+  #table(
+    columns: 2,
+    align: center,
+    stroke: none,
+    table.header([Homogeneous system:], [Inhomogeneous system:]),
+    [
+      $ x + 2 y + 4 z + 8 w = 0 \
+        x + 4 y + 3 z + 4 w = 0 $
+    ],
+    [
+      $ x + 2 y + 4 z + 8 w = 13 \
+        x + 4 y + 3 z + 4 w = 37 $
+    ]
+  )
+]
+If this is your first foray into linear algebra,
+you might wonder why anyone cares about this distinction.
+There are a few remarks I can make to address this:
 
-Before we get into those weeds,
-it's useful to first step back and ask what we're expecting to see.
+/ You can translate from one to the other easily.:
+  If you did the exercises in @ch-easiest, you might have realized a point
+  I was trying to make with the pairs of exercises
+  @exer-sys-1a/@exer-sys-1b and @exer-sys-2a/@exer-sys-2b.
+  In principle, if you have constants on the right hand side of your system,
+  all you actually have to do is add one extra dummy variable.
+  That is, if I have a recipe to solve the system of equations
+  $ x + 2 y + 4 z + 8 w + 13 t = 0 \
+    x + 4 y + 3 z + 4 w + 37 t = 0 $
+  then I can certainly solve the special case $t = -1$.
+
+/ Homogeneous systems are a bit nicer theoretically, though.:
+  Their solution set is exactly the kernel of the matrix of coefficients.
+  In particular, it's always a nonempty, and a vector subspace.
+
+/ Homogeneous systems come up more often than you might expect.:
+  For example, the systems you encountered last chapter
+  (when trying to determine $rank(M)$) are all homogeneous ones.
+
+== What to expect from an inhomogeneous system
+
 From @sec-invert, we already know that in our most well-behaved case,
 when $M$ is a invertible square matrix,
 the systems of equation $M bf(v) = bf(b)$ has a unique solution for every $bf(b)$
@@ -134,31 +166,22 @@ Written in this nicer abstract format, the proof is short and simple.
   which is what we wanted.
 ]
 
-
 == Augmented matrices
 
-Now, what about using RREF to standardize $M bf(v) = bf(b)$?
+Last chapter we saw RREF helped us standardize solving homogeneous systems.
+Can we do something like this for inhomogeneous systems too?
 
-If you did the exercises in @ch-easiest, you might have realized a point
-I was trying to make with the pairs of exercises
-@exer-sys-1a/@exer-sys-1b and @exer-sys-2a/@exer-sys-2b.
-In principle, if you have constants on the right hand side of your system,
-all you actually have to do is add one extra dummy variable.
-That is, if I have a recipe to solve the system of equations
-$ x + 2 y + 4 z + 8 w + 13 t = 0 \
-  x + 4 y + 3 z + 4 w + 37 t = 0 $
-then I can certainly solve the special case $t = -1$.
-
-In real life, the minus signs you have to think about are a little annoying,
-so people have a special notation called an *augmented matrix*
+Well, in principle, we could use the "dummy variable" trick to convert
+our inhomogeneous system to a homogeneous one, and then that would be good enough.
+However, to avoid the extra variable,
+people have a developed a special notation called an *augmented matrix*
 that basically puts glitter on the last column and says "look, I'm special".
 Where by glitter I mean we draw a straight line to separate that column, like so:
 $ mat(augment: #4, 1,2,4,8,13;1,4,3,4,37) $
 Then you ignore the glitter and do the RREF thing from last chapter,
 and read off the result in the same way.
 
-Let's see this with two examples.
-First, @table-walk-augment-2x4 is a rehash of @ques-1248-1434-1337.
+Here's how an augmented matrix compression of @ques-1248-1434-1337 would look like.
 
 #figure(
   table(
@@ -282,6 +305,7 @@ Similarly, let's consider a bigger system of equations:
   caption: [Standardizing @ques-rref-3x5 with an augmented matrix.],
   kind: table
 ) <table-walk-augment-3x4>
+
 
 == If you ever need to manually invert a matrix
 
