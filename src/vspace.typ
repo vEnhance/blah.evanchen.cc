@@ -366,21 +366,34 @@ That means spanning sets are always at least as large as linearly independent se
 
   For the second step, we do the same thing again: throw in $bf(w)_2$,
   deleting some (other) $bf(v)_i$.
-  This gives a new set $A_2$; we then repeat to get $A_3$, $A_4$, ..., $A_m$.
-  The condition that the $bf(w)_j$ are linearly independent
-  ensures that some $bf(v)_i$ coefficient must always not be zero
-  (officially, this is @lem-lin-indp-iff-no-redundant).
+  This gives a new set $A_2$; we then repeat to get $A_3$, $A_4$, ..., $A_m$,
+  doing a total of $m$ steps.
+  Since $bf(w)_j$ are linearly independent,
+  we're promised some $bf(v)_i$ coefficient is always nonzero
+  (by @lem-lin-indp-iff-no-redundant).
 
   The total number of vectors in the set never changes,
   so $A_m$ is still a set of $n$ vectors.
   But it contains every $bf(w)_j$ now, all $m$ of them, so $n >= m$.
 ]
 
-Here are some specific exercises/examples that can help you digest the above proof.
-#todo[
-  Design an example of the exchange lemma for $n=3$ and $m=2$, in $RR^2$.
-  Cherry-pick the numbers so that there's only one way to do it.
-]
+We give a concrete example of @thm-steinitz for you to work through.
+#exer[
+  In $RR^3$, let
+  $ bf(v)_1 = vec(1,0,0), quad bf(v)_2 = vec(2,3,0), quad bf(v)_3 = vec(4,5,6), quad
+    bf(w)_1 = vec(6,9,0), quad bf(w)_2 = vec(0,1,0). $
+
+  First, check that $bf(v)_i$ are spanning and $bf(w)_i$ are linearly independent.
+  Hence, we can run the proof of @thm-steinitz $n = 3$ and $m = 2$.
+  Since $m = 2$ there are only two steps:
+
+  1. Run the first step of the proof: choose one of the three $bf(v)_i$
+    to replace with $bf(w)_1 = ⟨6,9,0⟩$.
+    (There is only one possible option.)
+  2. Run the second step of the proof:
+    choose one of the two remaining $bf(v)_i$ to replace with $bf(w)_2 = ⟨0,1,0⟩$.
+    (There is only one possible option.)
+] <exer-steinitz-example>
 
 From this we can conclude:
 
