@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Bonus Chapter: _Lights Out_ <ch-lights-out>
+= Bonus chapter: _Lights Out_ <ch-lights-out>
 
 This chapter is an optional example application and can be safely skipped.
 
