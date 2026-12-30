@@ -134,6 +134,23 @@ an infinite set can be linearly independent or spanning without being a basis.)
 So the finiteness of the dimension is actually doing something substantial,
 because it gives us results like @thm-50-off-basis that don't work otherwise.
 
+Anyway, if you are being super diligent,
+often the first thing you will want to do when you meet a vector space
+is make sure it's finite-dimensional so you can stop worrying about this.
+The usual way to do this is:
+
+#lem[
+  If a vector space $V$ has a spanning set which is finite,
+  then $V$ is finite-dimensional.
+]
+#proof[
+  Immediate from @exer-span-subset.
+]
+
+So when you run into a new vector space, you quickly check you can cover it _somehow_;
+doesn't matter how many vectors you need as long as it's finite.
+Then you can forgot about all this scary infinite-dimensional stuff.
+
 == Exercises
 
 #exer[

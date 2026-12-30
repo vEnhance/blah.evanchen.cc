@@ -563,7 +563,7 @@ To summarize the ideas in this section, let $V$ be a vector space.
 #exer[
   Let $V$ be a vector space and suppose $bf(v)_1, ..., bf(v)_n$ are elements that span $V$.
   Prove that some subset of ${bf(v)_1, ..., bf(v)_n}$ is a basis for $V$.
-]
+] <exer-span-subset>
 
 #exer[LADW 2.6][
   Suppose that $bf(v)_1$, $bf(v)_2$, and $bf(v)_3$ are three linearly independent vectors
