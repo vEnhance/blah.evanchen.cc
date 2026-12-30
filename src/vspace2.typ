@@ -165,10 +165,6 @@ so we can actually write these more concretely.
   Prove @prop-2-to-the-dim.
 ]
 
-#exer[
-  Although $ZZ$ is not a field, we could still try to talk about "$ZZ$-vector spaces". For example, we could consider $ZZ$ as a one-dimensional "$ZZ$-vector space", just like how $RR$ is a one-dimensional $RR$-vector space. Give a counterexample to the second part of @thm-50-off-basis in this "$ZZ$-vector space".
-]
-
 == Exercises
 
 #exer[
