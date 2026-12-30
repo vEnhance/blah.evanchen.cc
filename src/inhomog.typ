@@ -53,7 +53,7 @@ There are a few remarks I can make to address this:
 
 / Homogeneous systems come up more often than you might expect.:
   For example, the systems you encountered last chapter
-  (when trying to determine $rank(M)$) are all homogeneous ones.
+  (when trying to determine $rank M$) are all homogeneous ones.
   We actually won't really see inhomogeneous systems at all in Phases IV or V.
 
 == What to expect from an inhomogeneous system
@@ -63,7 +63,7 @@ when $M$ is a invertible square matrix,
 the systems of equation $M bf(v) = bf(b)$ has a unique solution for every $bf(b)$
 (namely $bf(v) = M^(-1) bf(b)$).
 
-But what about the case where $det(M) = 0$, or worse, $M$ isn't square?
+But what about the case where $det M = 0$, or worse, $M$ isn't square?
 
 To make things concrete, let's go back to our old example
 $ x + 2 y + 4 z + 8 w &= 13 \

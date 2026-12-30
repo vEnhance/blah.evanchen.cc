@@ -123,8 +123,8 @@ So the proof will only take a few lines.
 
   However, $Lam^n V$ is a one-dimensional space.
   On the left-hand side $Lam^n (T compose S)$ is multiplication by $det(T compose S)$.
-  On the right-hand side the map is multiplication by $det(S)$ followed
-  by multiplication by $det(T)$.
+  On the right-hand side the map is multiplication by $det S$ followed
+  by multiplication by $det T$.
   For these maps to be the same, it follows $det(T compose S) = det(T) det(S)$.
 ]
 
@@ -134,7 +134,7 @@ We immediately have the following:
 
 #thm[
   Let $V$ be a finite dimensional vector space and $T : V -> V$ be an endomorphism.
-  Then $T$ is an isomorphism if and only if $det(T) != 0$.
+  Then $T$ is an isomorphism if and only if $det T != 0$.
 ] <thm-det-nonzero>
 #proof[
   Choose an arbitrary basis $bf(v)_1$, ..., $bf(v)_n$.
@@ -146,24 +146,24 @@ We immediately have the following:
   and the third implication is by @thm-wedge-lin-indp.
   However, since
   $ T(bf(v)_1) and T(bf(v)_2) and ... and T(bf(v)_n) = det(T) (bf(v)_1 and ... and bf(v)_n) $
-  the condition we want is exactly $det(T) != 0$ as desired.
+  the condition we want is exactly $det T != 0$ as desired.
 ]
 
 We can actually use this test in any situation where we have
 a map between vector spaces of the same dimension.
 Here the tricky part is that if we just have a map $T : V -> W$,
 where $dim V = dim W$,
-there is no good way to define $det(T)$ in an intrinsic way,
+there is no good way to define $det T$ in an intrinsic way,
 unless we commit to a choice of basis for $V$ and $W$.
 However, if all we care about is whether $T$ is an isomorphism,
 we can just choose an arbitrary convenient basis and check that matrix $M$ instead;
-we only care whether or not $det(M)$ happens to be zero.
+we only care whether or not $det M$ happens to be zero.
 
 #cor[
   Let $V$ and $W$ be finite-dimensional vector spaces with $n = dim V = dim W$,
   and let $T : V -> W$ be a linear map.
   Pick any basis for $V$ and $W$, and encode $T$ as a matrix $M$ in that basis.
-  Then $T$ is an isomorphism if and only if $det(M) != 0$.
+  Then $T$ is an isomorphism if and only if $det M != 0$.
 ] <cor-det-nonzero>
 
 #proof[
@@ -173,7 +173,7 @@ we only care whether or not $det(M)$ happens to be zero.
   Here the map $RR^n -> V$ is the silly map that renames $bf(e)_i |-> bf(v)_i$ for all $i$,
   and $W -> RR^n$ is the analogous map that renames $bf(w)_i |-> bf(e)_i$ for all $i$.
   Then $M$ is the encoding of $Phi$, so
-  $ T "is an isomorphism" <==> Phi "is an isomorphism" <==> det(M) != 0 $
+  $ T "is an isomorphism" <==> Phi "is an isomorphism" <==> det M != 0 $
   as desired.
 ]
 

@@ -89,7 +89,7 @@ The number $k$ in @thm-linear-map-basis and @fig-linmap-basis has a special name
 #defn[Rank][
   Let $T : V -> W$ be a linear map between finite-dimensional vector spaces.
   The *rank* of $T$ is defined as
-  $ rank(T) := dim im T. $
+  $ rank T := dim im T. $
 ]
 
 Using this term, we could rephrase the conclusion $dim ker T = n-k$ in @thm-linear-map-basis
@@ -97,7 +97,7 @@ as the following corollary:
 #cor[Rank-nullity theorem][
   Let $V$ and $W$ be finite-dimensional vector spaces.
   If $T : V -> W$, then
-  $ dim V = dim ker T + rank(T). $
+  $ dim V = dim ker T + rank T. $
 ] <thm-rank-nullity>
 (Some other textbooks use the word _nullity_ to refer to $dim ker T$, but we won't do so.)
 
@@ -105,11 +105,11 @@ as the following corollary:
 
 == Full rank
 
-From @thm-linear-map-basis, we know $ rank(T) <= min(dim V, dim W). $
+From @thm-linear-map-basis, we know $ rank T <= min(dim V, dim W). $
 We use the words "full rank" to mean "largest possible rank under @thm-linear-map-basis", that is:
 #defn[Full rank][
   Let $T : V -> W$ be a linear map between finite-dimensional vector spaces.
-  We say $T$ has *full rank* if $ rank(T) = min(dim V, dim W). $
+  We say $T$ has *full rank* if $ rank T = min(dim V, dim W). $
 ]
 
 There are special words for particular cases of "full rank".
@@ -143,9 +143,9 @@ What does this have to do with rank? Because of this:
   Let $T : V -> W$ be a linear map, with $V$ and $W$ finite-dimensional.
   Then:
 
-  1. $T$ is injective if and only if $rank(T) = dim V$.
-  2. $T$ is surjective if and only if $rank(T) = dim W$.
-  3. $T$ is an isomorphism if and only if $rank(T) = dim V = dim W$.
+  1. $T$ is injective if and only if $rank T = dim V$.
+  2. $T$ is surjective if and only if $rank T = dim W$.
+  3. $T$ is an isomorphism if and only if $rank T = dim V = dim W$.
 ] <thm-inj-surj-full-rank>
 
 #proof[

@@ -207,7 +207,7 @@ As an example, let's look back at what @ques-rref-3x5 does for us, where we comp
 $ M = mat(1,1,5,1,3;3,3,15,1,21;2,3,13,3,5)
   ==> op("rref")(M) = mat(bf(1),0,2,0,4;0,bf(1),3,0,5;0,0,0,bf(1),-6). $
 
-Because $op("rref")(M)$ has three pivots, we get $rank(M) = 3$, and $dim ker M = 2$.
+Because $op("rref")(M)$ has three pivots, we get $rank M = 3$, and $dim ker M = 2$.
 And we can read off the kernel of our original matrix: $ker M$ is described as
 $ x &= -2 z - 4 t \
   y &= -3 z - 5 t \

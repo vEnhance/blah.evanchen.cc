@@ -8,14 +8,14 @@ Having read the Dragon Scroll, the following goal is now in our sights:
 ]
 The strategy is this:
 #idea[
-  Find $ker M$ using Gaussian elimination, then $rank(M) = dim V - dim ker M$.
+  Find $ker M$ using Gaussian elimination, then $rank M = dim V - dim ker M$.
 ]
 
 == Using Gaussian elimination to compute $ker T$
 
 We can dive right in:
 #ques[
-  For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:
+  For the following matrix $M$, compute $rank M$ and give a basis for $ker M$:
   $ M = mat(1,2,4,8;1,4,3,4). $
 ] <ques-calculate-rank>
 
@@ -76,7 +76,7 @@ We can dive right in:
   If you want to write an explicit basis for $ker M$, you could write
   $ ker M = op("Span"){ vec(-5, 1/2, 1, 0), vec(-12, 2, 0, 1)} $
   but the message is clear: $ker M$ is $2$-dimensional.
-  Hence, $rank(M) = 4 - dim ker M = 2$, that is, $M$ has full rank.
+  Hence, $rank M = 4 - dim ker M = 2$, that is, $M$ has full rank.
 ]
 
 == Matrix shorthand
@@ -135,7 +135,7 @@ we leave off the final step of "moving $z$ and $w$ over to the other side".)
 Here's another example of matrix shorthand with more equations:
 
 #ques[
-  For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:
+  For the following matrix $M$, compute $rank M$ and give a basis for $ker M$:
   $ M = mat(0,8,4,9;1,7,2,9;2,6,0,9). $
 ] <ques-calculate-rank-bigger>
 
@@ -215,7 +215,7 @@ Here's another example of matrix shorthand with more equations:
   where $z$ and $w$ can be anything.
   Written more intrinsically, we have
   $ ker M = op("Span"){ vec(3/2, -1/2, 1, 0), vec(-9/8, -9/8, 0, 1)}. $
-  Anyway, $dim ker M = 2$ and $rank(M) = 4 - 2 = 2$ (not full rank this time).
+  Anyway, $dim ker M = 2$ and $rank M = 4 - 2 = 2$ (not full rank this time).
 ]
 
 == Exercises
