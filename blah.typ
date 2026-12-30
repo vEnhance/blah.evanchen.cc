@@ -92,7 +92,6 @@
 
 #include "src/inhomog.typ"
 #pagebreak()
-#pagebreak()
 
 #part[Phase IV --- Eigenvectors]
 #include "src/eigen.typ"
