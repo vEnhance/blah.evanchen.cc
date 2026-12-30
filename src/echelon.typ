@@ -2,8 +2,9 @@
 
 = Reduced row echelon form <ch-echelon>
 
-Now that we've remembered how to solve systems of equations,
-we can do the following practical application.
+== Using Gaussian elimination to calculate rank
+
+Having read the Dragon Scroll, we can now also do the following:
 
 #goal[
   If we're given $T : V -> W$ encoded as a matrix, how can we compute $rank(T)$?
@@ -14,8 +15,6 @@ With Gaussian elimination in hand, this is easy because:
   We can use Gaussian elimination to calculate $dim ker M$,
   then $rank(M) = dim V - dim ker M$.
 ]
-
-== Using Gaussian elimination to calculate rank
 
 #ques[
   For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:
@@ -83,18 +82,17 @@ With Gaussian elimination in hand, this is easy because:
   Hence, $rank(M) = 4 - dim ker M = 2$, that is, $M$ has full rank.
 ]
 
-== Shorthand when computing kernels
+== When computing $ker M$, matrices give you a succinct shorthand
 
-Matrices are sort of a shorthand.
 We could imagine that there are ways we can compress the amount of writing
 if we were doing @ques-calculate-rank;
 like, do we really need to write the variable names?
+Probably not. In general, it's possible to work with the matrices directly.
 
-Hence, we now present a new version of @table-walk-sys
-showing the matrix shorthand that you'll see in other textbooks for this sort of exercise.
-The basic premise is that once you know what you're doing,
-you can just work directly with the $4 times 2$ matrix.
-Here's what that might look like.
+To show you how, we give a new version of @table-walk-sys showing matrix shorthand
+for this sort of thing.
+(When doing matrix shorthand,
+we leave off the final step of "moving $z$ and $w$ over to the other side".)
 
 #figure(
   table(
@@ -130,14 +128,12 @@ Here's what that might look like.
     [$ mat(bf(1),0,5,12;0,bf(1),-1/2,-2) $],
     [Multiply the second row by $1/2$.]
   ),
-  caption: [Matrix shorthands for @ques-calculate-rank.],
+  caption: [Introducing matrix shorthand for @ques-calculate-rank.],
   kind: table
 ) <table-walk-rank-2x4>
 
-(When doing matrix shorthand,
-we leave off the step of "moving" $z$ and $w$ over to the other side.)
 
-This is a small example, so let's see a slightly bigger one.
+Here's another example of matrix shorthand with more equations:
 
 #ques[
   For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:

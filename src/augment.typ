@@ -110,20 +110,30 @@ We merge the tables in @table-walk-side-by-side.
 Abstracting away the specific numbers, here's the general principle:
 
 #propn[
-  Consider a system of equations of the form $M bf(v) = bf(b)$.
+  Suppose $T : V -> W$ is a linear map, and $bf(b) in W$ is given.
+  Consider trying to find $bf(v)$ such that $T(bf(v)) = bf(b)$.
   Then exactly one of these two cases occurs:
 
   - There are no solutions; or
   - If $bf(v)_0$ is any _particular_ solution,
     then the set of _all_ solutions is given exactly by the set
-    $ { bf(v)_0 + bf(w) | bf(w) in ker M } $
-    which is sometimes written as just $bf(v)_0 + ker M$.
+    $ { bf(v)_0 + bf(w) | bf(w) in ker T }. $
+
+  In other words, _if_ there are any solutions at all,
+  then the space of such solutions is almost like $ker M$, but *shifted by some offset*.
 ]
 
-So, _if_ there are any solutions at all,
-then the space of such solutions is almost like $ker M$, but shifted by some offset.
+Written in this nicer abstract format, the proof is short and simple.
 
-#todo[proof]
+#proof[
+  Suppose there is at least one solution, say $bf(v)_0$ with $T(bf(v)_0) = bf(b)$.
+  Then
+  $ T bf(v) = bf(b) & <==> T bf(v) = T bf(v)_0 \
+    & <==> T(bf(v) - bf(v)_0) = bf(0) \
+    & <==> bf(v) - bf(v)_0 in ker T $
+  which is what we wanted.
+]
+
 
 == Augmented matrices
 
@@ -142,13 +152,139 @@ then I can certainly solve the special case $t = -1$.
 In real life, the minus signs you have to think about are a little annoying,
 so people have a special notation called an *augmented matrix*
 that basically puts glitter on the last column and says "look, I'm special".
-Then you convert the augmented matrix to RREF by using your cookbook or intern or whatever
-and then read off the result in a similar way.
+Where by glitter I mean we draw a straight line to separate that column, like so:
+$ mat(augment: #4, 1,2,4,8,13;1,4,3,4,37) $
+Then you ignore the glitter and do the RREF thing from last chapter,
+and read off the result in the same way.
 
 Let's see this with two examples.
+First, @table-walk-augment-2x4 is a rehash of @ques-1248-1434-1337.
 
-TODO: table for $x + 2y + 4z + 8w = 13$ and $x + 4y + 3z + 4w = 37$
+#figure(
+  table(
+    columns: (32%, 28%, 35%),
+    align: left,
+    table.header(
+      table.cell(align: center)[Equations],
+      table.cell(align: center)[Augmented matrix],
+      table.cell(align: center)[Elementary row operation],
+    ),
+    [
+      $ x + 2 y + 4 z + 8 w &= 13 \
+        x + 4 y + 3 z + 4 w &= 37 $
+    ],
+    [$ mat(augment: #4, 1,2,4,8,13;1,4,3,4,37) $],
+    [Starting augmented matrix.],
+    [
+      $ x + 2 y + 4 z + 8 w &= 13 \
+        2 y - z - 4 w &= 24 $
+    ],
+    [$ mat(augment: #4, 1,2,4,8,13;0,2,-1,-4,24) $],
+    [Subtract the first row from the second row.],
+    [
+      $ x + 5 z + 12 w &= -11 \
+        2 y - z - 4 w &= 24 $
+    ],
+    [$ mat(augment: #4, 1,0,5,12,-11;0,2,-1,-4,24) $],
+    [Subtract the second row from the first row.],
+    [
+      $ x + 5 z + 12 w &= -11 \
+        y - inline(1/2) z - 2 w &= 12 $
+    ],
+    [$ mat(augment: #4, bf(1),0,5,12,-11;0,bf(1),-1/2,-2,12) $],
+    [Multiply the second row by $1/2$. Now it's in RREF.],
+  ),
+  caption: [Standardizing @ques-1248-1434-1337 with an augmented matrix.],
+  kind: table
+) <table-walk-augment-2x4>
 
-TODO: table for $x + y + 5z + w = 3$, etc.
+From @table-walk-augment-2x4 we can read off the same conclusion
+that we had before.
+
+Similarly, let's consider a bigger system of equations:
+#ques[
+  Solve the system of equations
+  $ x + y + 5 z + w &= 3 \
+    3 x + 3 y + 15 z + w &= 21 \
+    2 x + 3 y + 13 z + 3 w &= 5 $
+]
+
+#soln[
+  This has been cherry-picked to match the numbers in
+  @ques-rref-3x5 (@table-walk-rref-3x5) from before.
+  Indeed, you can do the RREF in exactly the same way, and end up with
+  $ x &= 4 - 2z \
+    y &= 5 - 3z \
+    w &= -6 $
+  for an arbitrary choice of real number $z$.
+  See @table-walk-augment-3x4 if you need this spelled out.
+]
+
+#figure(
+  table(
+    columns: (33%, 29%, 33%),
+    align: left,
+    table.header(
+      table.cell(align: center)[Equations],
+      table.cell(align: center)[Augmented matrix],
+      table.cell(align: center)[Elementary row operation],
+    ),
+    [
+      $ x + y + 5 z + w &= 3 \
+        3 x + 3 y + 15 z + w &= 21 \
+        2 x + 3 y + 13 z + 3 w &= 5 $
+    ],
+    [$ mat(augment: #4, 1,1,5,1,3;3,3,15,1,21;2,3,13,3,5) $],
+    [Starting augmented matrix.],
+    [
+      $ x + y + 5 z + w &= 3 \
+        - 2 w &= 12 \
+        2 x + 3 y + 13 z + 3 w &= 5 $
+    ],
+    [$ mat(augment: #4, 1,1,5,1,3;0,0,0,-2,12;2,3,13,3,5) $],
+    [Subtract $3$ times the first row from the second row.],
+    [
+      $ x + y + 5 z + w &= 3 \
+        - 2 w &= 12 \
+        y + 3 z + w &= -1 $
+    ],
+    [$ mat(augment: #4, 1,1,5,1,3;0,0,0,-2,12;0,1,3,1,-1) $],
+    [Subtract $2$ times the first row from the third row.],
+    [
+      $ x + y + 5 z + w &= 3 \
+        y + 3 z + w &= -1 \
+        - 2 w &= 12 $
+    ],
+    [$ mat(augment: #4, 1,1,5,1,3;0,1,3,1,-1;0,0,0,-2,12) $],
+    [Swap the second and third rows.],
+    [
+      $ x + 2 z &= 4 \
+        y + 3 z + w &= -1 \
+        - 2 w &= 12 $
+    ],
+    [$ mat(augment: #4, 1,0,2,0,4;0,1,3,1,-1;0,0,0,-2,12) $],
+    [Subtract the second row from the first row.],
+    [
+      $ x + 2 z &= 4 \
+        y + 3 z + w &= -1 \
+        w &= -6 $
+    ],
+    [$ mat(augment: #4, 1,0,2,0,4;0,1,3,1,-1;0,0,0,1,-6) $],
+    [Multiply the third row by $-1/2$.],
+    [
+      $ x + 2 z &= 4 \
+        y + 3 z &= 5 \
+        w &= -6 $
+    ],
+    [$ mat(augment: #4, bf(1),0,2,0,4;0,bf(1),3,0,5;0,0,0,bf(1),-6) $],
+    [Subtract the third row from the second row. Now it's in RREF.],
+  ),
+  caption: [Standardizing @ques-rref-3x5 with an augmented matrix.],
+  kind: table
+) <table-walk-augment-3x4>
 
 == If you ever need to manually invert a matrix
+
+#todo[write this]
+
+== Exercises

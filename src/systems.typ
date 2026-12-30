@@ -157,12 +157,11 @@ we explain everything else you need to know to do Gaussian elimination by yourse
 
 == How to do Gaussian elimination <sec-dragon-scroll>
 
-// This chapter intentionally left blank, as you might guess from the section name ;)
+// This section intentionally left blank, as you might guess from the section name ;)
+
+#v(1fr)
 
 == Exercises
-
-In these exercises,
-please continue to follow the convention of eliminating $x$ first, then $y$, ...
 
 #exer[
   Solve the system of equations
