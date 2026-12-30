@@ -291,13 +291,14 @@ We'd like to write an exact criteria for what kind of matrices are accepted as "
 If one thinks about it for a moment, the following is good enough:
 #defn[
   A matrix is said to be *reduced row echelon form*, or *RREF* for short,
-  if the following three criteria hold:
+  if the following four criteria hold:
 
-  1. All rows having only zero entries are at the bottom.
-  2. The first nonzero entry in every row is a $1$; this is named a *pivot*.
+  1. The first nonzero entry in every nonzero row is a $1$; this is named a *pivot*.
+  2. Each pivot is strictly to the right of the pivots in the rows above it.
   3. If a column has a pivot in it, then all the other entries in that column are $0$.
+  4. All rows having only zero entries are at the bottom.
 ]
-So now you know why I've been writing the $1$'s in bold, those are called the pivots.
+So now you know why I've been writing the $1$'s in bold, those are the pivots.
 According to Merriam-Webster, the English word "echelon" means
 "an arrangement of a body of troops with its units each somewhat to the left or right
 of the one in the rear like a series of steps".
