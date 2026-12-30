@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= The easiest chapter <ch-systems>
+= The easiest chapter <ch-easiest>
 
 The most important thing to know about solving systems of equations is that
 _you probably already know how to do this_.

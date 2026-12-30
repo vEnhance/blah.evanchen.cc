@@ -4,7 +4,7 @@
 
 Let's recap what we saw in the last two chapters:
 
-- In @ch-systems, we saw that solving linear systems of equations
+- In @ch-easiest, we saw that solving linear systems of equations
   is really easy, and can be done in lots of ways.
   All we did was explain what we consider to be an acceptable final answer,
   and handed the reader a Dragon Scroll in @sec-dragon-scroll.
@@ -139,7 +139,7 @@ Written in this nicer abstract format, the proof is short and simple.
 
 Now, what about using RREF to standardize $M bf(v) = bf(b)$?
 
-If you did the exercises in @ch-systems, you might have realized a point
+If you did the exercises in @ch-easiest, you might have realized a point
 I was trying to make with the pairs of exercises
 @exer-sys-1a/@exer-sys-1b and @exer-sys-2a/@exer-sys-2b.
 In principle, if you have constants on the right hand side of your system,
