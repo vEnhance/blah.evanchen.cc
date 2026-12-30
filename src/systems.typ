@@ -157,6 +157,8 @@ we explain everything else you need to know to do Gaussian elimination by yourse
 
 == How to do Gaussian elimination <sec-dragon-scroll>
 
+// This chapter intentionally left blank, as you might guess from the section name ;)
+
 == Exercises
 
 In these exercises,
