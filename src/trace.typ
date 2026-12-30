@@ -34,4 +34,4 @@ Here's a magic trick:
     sum_(1 <= i < j <= n) b_(i i) b_(j j)
     - sum_(1 <= i < j <= n) b_(i j) b_(j i).
   $
-, ]
+]
