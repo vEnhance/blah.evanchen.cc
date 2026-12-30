@@ -301,9 +301,10 @@ If one thinks about it for a moment, the following is good enough:
   4. All rows having only zero entries are at the bottom.
 ]
 So now you know why I've been writing the $1$'s in bold, those are the pivots.
-According to Merriam-Webster, the English word "echelon" means
+
+(According to Merriam-Webster, the English word "echelon" means
 "an arrangement of a body of troops with its units each somewhat to the left or right
-of the one in the rear like a series of steps".
+of the one in the rear like a series of steps".)
 
 === The grader's dream
 
@@ -321,16 +322,7 @@ and the final answer is independent of the operations used to get there.
   The resulting RREF matrix is sometimes denoted $op("rref")(M)$.
 ] <thm-graders-dream>
 
-=== The worst definition of rank
-
-Some people like RREF so much that they go as far as to use pivots in order to _define_ rank.
-Indeed:
-
-#propn[
-  The rank of a matrix $M$ equals the number of pivots in $op("rref")(M)$.
-]
-
-In the words of John Coleman, "that definition should be taken outside and shot".
+#todo[do i bother proving this idk]
 
 === A worked example
 
@@ -352,7 +344,7 @@ Here's a $3 times 5$ example showing how this all works.
       table.header(
         table.cell(align: center)[Equations],
         table.cell(align: center)[Matrix shorthand],
-        table.cell(align: center)[Operation text],
+        table.cell(align: center)[Elementary row operation],
       ),
       [
         $ x + y + 5 z + w + 3 t &= 0 \
@@ -408,18 +400,36 @@ Here's a $3 times 5$ example showing how this all works.
     kind: table
   ) <table-walk-rref-3x5>
   Hence
-  $ op("rref")(M) = mat(bf(1),0,2,0,4;0,bf(1),3,0,5;0,0,0,bf(1),-6). #qedhere $
+  $ op("rref")(M) = mat(bf(1),0,2,0,4;0,bf(1),3,0,5;0,0,0,bf(1),-6). $
+  (The pivots here are in the first, second, and fourth column.
+  The lack of a pivot in the third column doesn't violate anything.)
 ]
 
-=== Using RREF
+== Using RREF
 
 I've made fun of $op("rref")(M)$ up to now for theatrical effect,
 but it is true that RREF lets us read off a lot of information about the matrix $M$.
+For example, you might have already realized:
 
-For example, let's see what @ques-rref-3x5 lets us read off.
-Because $M$ has three pivots, we see it has rank $3$, and $dim ker M = 2$.
-The pivots are in the first, second, and fourth column.
-(The third column has no pivot, which is fine.)
+#propn[
+  The rank of a matrix $M$ equals the number of pivots in $op("rref")(M)$.
+] <propn-rank-equals-num-pivots>
+#proof[
+  Because $dim ker T$ is the number of columns with no pivot.
+]
+
+#digression[
+  Some people like RREF so much that they go as far as to use @propn-rank-equals-num-pivots
+  as the _definition_ of the rank of a matrix.
+  In the words of John Coleman:
+  #quote[That definition should be taken outside and shot.]
+]
+
+As an example, let's look back at what @ques-rref-3x5 does for us, where we computed:
+$ M = mat(1,1,5,1,3;3,3,15,1,21;2,3,13,3,5)
+  ==> op("rref")(M) = mat(bf(1),0,2,0,4;0,bf(1),3,0,5;0,0,0,bf(1),-6). $
+
+Because $op("rref")(M)$ has three pivots, we get $rank(M) = 3$, and $dim ker M = 2$.
 And we can read off the kernel of our original matrix: $ker M$ is described as
 $ x &= -2 z - 4 t \
   y &= -3 z - 5 t \
