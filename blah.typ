@@ -87,6 +87,9 @@
 #include "src/echelon.typ"
 #pagebreak()
 
+#include "src/augment.typ"
+#pagebreak()
+
 #part[Phase IV --- Eigenvectors]
 #include "src/eigen.typ"
 #pagebreak()
