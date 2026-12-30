@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= The easiest chapter
+= The easiest chapter <ch-systems>
 
 The most important thing to know about solving systems of equations is that
 _you probably already know how to do this_.
@@ -50,7 +50,7 @@ To make things more concrete, let's consider the following example:
   Describe all solutions to
   $ x + 2 y + 4 z + 8 w &= 13 \
     x + 4 y + 3 z + 4 w &= 37. $
-] <ques-linsys-first-example>
+] <ques-1248-1434-1337>
 
 #soln[
   You can probably already tell there are going to be _lots_ of solutions.
@@ -102,14 +102,14 @@ To make things more concrete, let's consider the following example:
           y &= inline(1/2) z + 2 w + 12 $
       ]
     ),
-    caption: [Solving @ques-linsys-first-example by eliminating $x$ then $y$.],
+    caption: [Solving @ques-1248-1434-1337 by eliminating $x$ then $y$.],
     kind: table
   ) <table-walk-elim>
 
   At this point, I think we can comfortably say
   that the result we got is a pretty good stopping point:
   #conclusion[
-    The solutions to @ques-linsys-first-example are given exactly by
+    The solutions to @ques-1248-1434-1337 are given exactly by
     $ x &= - 5 z - 12 w - 11 \
       y &= inline(1/2) z + 2 w + 12 $
     for any choice of two real numbers $w$ and $z$.
@@ -118,9 +118,9 @@ To make things more concrete, let's consider the following example:
   And then for each choice of ordered pair $(z,w)$,
   we have an explicit formula that tells you the unique $(x,y)$ that goes with them.
   It's hard to say we could be more "simplified" than that.
-  If you prefer ordered tuples, we could also say that the set of solutions
-  to @ques-linsys-first-example given by exactly
-  $ (x,y,z,w) = (-5z-12w-11, 1/2 z+2w+12, z, w) $
+  If you prefer vector notation, we could also say that the set of solutions
+  to @ques-1248-1434-1337 given by exactly
+  $ vec(x,y,z,w) = vec(-5z-12w-11, 1/2 z+2w+12, z, w) $
   for any choice of $z$ and $w$.
 ]
 
@@ -128,8 +128,8 @@ Now, of course, this is not the _only_ way to get something that is arguably sim
 For example, our strategy was to eliminate $x$ and $y$
 but we could equally well have chosen to get rid of $w$ and $z$ instead.
 #exer[
-  Redo @ques-linsys-first-example but where one eliminates $w$ then $z$ to get
-  $ (x,y,z,w) = (x, y, (-x-6y+61)/2, (x+10y-109)/8). $
+  Redo @ques-1248-1434-1337 but where one eliminates $w$ then $z$ to get
+  $ vec(x,y,z,w) = vec(x, y, (-x-6y+61)/2, (x+10y-109)/8). $
 ] <exer-linsys-reorder>
 However, in the absence of more context,
 there's no reason one of these is better than the other.
@@ -149,7 +149,7 @@ In any case, we can summarize the overall goal as:
     (The case of $0$ free variables corresponds to the system having a unique solution.)
 ]
 
-If we generalize the idea used in @ques-linsys-first-example,
+If we generalize the idea used in @ques-1248-1434-1337,
 we get a procedure called *Gaussian elimination*,
 where we just go from left to right and eliminate all the variables one by one.
 In the next section @sec-dragon-scroll,
@@ -169,25 +169,25 @@ please continue to follow the convention of eliminating $x$ first, then $y$, ...
   $ 6 x + 7 y + 7 z &= 6 \
     7 x + 6 y + 7 z &= 7 \
     7 x + 7 y + 6 z &= 67. $
-]
+] <exer-sys-1a>
 
 #exer[
   Solve the system of equations
   $ 6 x + 7 y + 7 z &= 6 w \
     7 x + 6 y + 7 z &= 7 w \
     7 x + 7 y + 6 z &= 67 w. $
-]
+] <exer-sys-1b>
 
 #exer[
   Solve the system of equations
   $ x + 2 y + 3 z &= 42 \
     4 x + 5 y + 6 z &= 69 \
     7 x + 8 y + 9 z &= 96. $
-]
+] <exer-sys-2a>
 
 #exer[
   Solve the system of equations
   $ x + 2 y + 3 z - 42 w &= 0 \
     4 x + 5 y + 6 z - 69 w &= 0 \
     7 x + 8 y + 9 z - 96 w &= 0. $
-]
+] <exer-sys-2b>

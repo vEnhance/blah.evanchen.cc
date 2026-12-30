@@ -42,4 +42,16 @@ Thus an endomorphism is always encoded as a square matrix.
 
 #todo[$PP_2 -> PP_2$ by $x |-> x+1$]
 
-== Invertible matrices
+== Invertible matrices <sec-invert>
+
+#todo[work this in]
+
+To have something concrete to talk about, let's go back to the system
+$ 23 p + 84 q + 62 r &= 64 \
+  33 p + 83 q + 27 r &= 95 \
+  2 p + 88 q + 41 r &= 97 $
+all the way back from Orientation day (@ch-orientation).
+We predicted that this would have a unique solution.
+In matrix form, this is saying that
+$ M bf(v) = vec(64, 95, 97) " where " M = mat(23, 84, 62; 33, 83, 27; 2, 88, 41) $
+should have a unique solution to $bf(v) in RR^3$.

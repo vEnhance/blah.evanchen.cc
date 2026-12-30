@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Reduced row echelon form
+= Reduced row echelon form <ch-echelon>
 
 Now that we've remembered how to solve systems of equations,
 we can do the following practical application.
@@ -18,7 +18,7 @@ With Gaussian elimination in hand, this is easy because:
 == Using Gaussian elimination to calculate rank
 
 #ques[
-  Calculate the rank of the matrix
+  For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:
   $ M = mat(1,2,4,8;1,4,3,4). $
 ] <ques-calculate-rank>
 
@@ -30,7 +30,7 @@ With Gaussian elimination in hand, this is easy because:
       x + 2 y + 4 z + 8 w = 0,
       x + 4 y + 3 z + 4 w = 0.
     ) $
-  ... which is actually just @ques-linsys-first-example from last chapter,
+  ... which is actually just @ques-1248-1434-1337 from last chapter,
   except the right-hand sides are just $0$.
   So this is even easier, and we can just do the same thing we did last chapter.
   We show this in @table-walk-sys:
@@ -72,7 +72,7 @@ With Gaussian elimination in hand, this is easy because:
       ]
     ),
     caption: [Solving @ques-calculate-rank,
-      basically the same as @ques-linsys-first-example without right-hand sides],
+      basically the same as @ques-1248-1434-1337 without right-hand sides],
     kind: table
   ) <table-walk-sys>
 
@@ -140,7 +140,7 @@ we leave off the step of "moving" $z$ and $w$ over to the other side.)
 This is a small example, so let's see a slightly bigger one.
 
 #ques[
-  Compute the rank and kernel of the matrix
+  For the following matrix $M$, compute $rank(M)$ and give a basis for $ker M$:
   $ M = mat(0,8,4,9;1,7,2,9;2,6,0,9). $
 ] <ques-calculate-rank-bigger>
 
