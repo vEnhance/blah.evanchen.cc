@@ -224,7 +224,7 @@ says there is a unique line joining two points.
 
 #exer[
   Let $V$ be a finite-dimensional vector space.
-  Let $T : V -> V$ be a linear map which is idempotent,
-  meaning $T(T(bf(v))) = T(bf(v))$ for each $bf(v) in V$.
-  Prove that $ V = ker T plus.o im T. $
+  Let $P : V -> V$ be a linear map which is idempotent,
+  meaning $P(P(bf(v))) = P(bf(v))$ for each $bf(v) in V$.
+  Prove that $ V = ker P plus.o im P. $
 ]
