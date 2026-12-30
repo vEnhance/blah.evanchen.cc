@@ -589,9 +589,9 @@ In all these exercises, you should assume @thm-wedge-basis.
 ]
 
 #exerstar[
-  For a field trip, $n$ kindergarteners sit in on a college lecture, each holding a name tag.
+  For a field trip, $n$ toddlers sit in on a college lecture, each holding a name tag.
   To stay awake, they entertain themselves by swapping name tags:
-  every minute, one pair of kindergarteners makes a swap.
+  every minute, one pair of toddlers makes a swap.
   Suppose the lecture is 75 minutes long (meaning exactly 75 swaps occur).
-  Prove that when the lecture ends, at least one child does not have their own name tag.
+  Prove that when the lecture ends, at least one toddler does not have their own name tag.
 ]
