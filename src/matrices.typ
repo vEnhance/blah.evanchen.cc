@@ -110,31 +110,36 @@ To reiterate this formally:
 
 Let's make this concrete by looking at the full notation and the new shorthand for it.
 
-#table(
-  columns: (70%, 30%),
-  align: left,
-  table.header([Full notation], [New shorthand]),
-  [
-    Let $T : RR^3 -> RR^2$ be defined by
-    $ T(bf(e)_1) = vec(1,4), #h(1em)
-      T(bf(e)_2) = vec(2,5), #h(1em)
-      T(bf(e)_3) = vec(3,6). $
-    Also, let $ bf(v) = vec(7,8,9) = 7 bf(e)_1 + 8 bf(e)_2 + 9 bf(e)_3. $
-    Compute $T(bf(v))$.
-  ],
-  [
-    Compute $ mat(1,2,3;4,5,6) vec(7,8,9). $
-  ]
+#figure(
+  table(
+    columns: (55%, 25%),
+    align: left,
+    table.header([Full notation], [New shorthand]),
+    stroke: 1pt,
+    [
+      Let $T : RR^3 -> RR^2$ be defined by
+      $ T(bf(e)_1) = vec(1,4), #h(1em)
+        T(bf(e)_2) = vec(2,5), #h(1em)
+        T(bf(e)_3) = vec(3,6). $
+      Also, let $ bf(v) = vec(7,8,9) = 7 bf(e)_1 + 8 bf(e)_2 + 9 bf(e)_3. $
+      Compute $T(bf(v))$.
+    ],
+    [
+      Compute $ mat(1,2,3;4,5,6) vec(7,8,9). $
+    ]
+  ),
+  caption: [Shorthand for applying a matrix to a vector],
+  kind: table
 )
 
 What we've done is hide all the boilerplate,
 stripping everything down to just the numbers we need for this calculation.
 Let's give you some practice with shorthand.
 #exer[
-  Show that $ mat(1,2,3;4,5,6) vec(7,8,9) = vec(50,122). $
+  Show that $mat(1,2,3;4,5,6) vec(7,8,9) = vec(50,122)$.
 ]
 #exer[
-  Show that $ mat(11,12;13,14;15,16) vec(100,200) = vec(3500,4100,4700). $
+  Show that $mat(11,12;13,14;15,16) vec(100,200) = vec(3500,4100,4700)$.
 ]
 #exer[
   Practice working with the shorthand enough
@@ -145,19 +150,22 @@ So the shorthand seems like it saves a lot of writing.
 However, if you're a beginner, you've got to be careful with it,
 because it's too easy to write down illegal expressions without noticing.
 
-For example, suppose
-an unsuspecting student writes down the expression $mat(1,2,3;4,5,6) vec(7,8)$.
-What would this expression mean?
-Well, if we unwind the shorthand, it would have said this:
-#quote[
-  Let $T : RR^3 -> RR^2$ be defined by
-  $T(bf(e)_1) = vec(1,4)$, $T(bf(e)_2) = vec(2,5)$, $T(bf(e)_3) = vec(3,6)$.
-  Also, let $bf(v) = vec(7,8)$. Compute $T(bf(v))$.
+#danger[
+  For example, suppose
+  an unsuspecting student writes down the expression $mat(1,2,3;4,5,6) vec(7,8)$.
+  What would this expression mean?
+  Well, if we unwind the shorthand, it would have said this:
+  #quote[
+    Let $T : RR^3 -> RR^2$ be defined by
+    $T(bf(e)_1) = vec(1,4)$, $T(bf(e)_2) = vec(2,5)$, $T(bf(e)_3) = vec(3,6)$.
+
+    Also, let $bf(v) = vec(7,8)$. Compute $T(bf(v))$.
+  ]
+  But that doesn't make any sense.
+  The function $T$ accepts vectors in $RR^3$ as input.
+  But $vec(7,8)$ is a vector in $RR^2$.
+  So the student's expression can't be interpreted in a meaningful way.
 ]
-But that doesn't make any sense.
-The function $T$ accepts vectors in $RR^3$ as input.
-But $vec(7,8)$ is a vector in $RR^2$.
-So the student's expression can't be interpreted in a meaningful way.
 
 == Shorthand for $T compose S$: multiplying two matrices
 
@@ -206,20 +214,25 @@ Here is the official shorthand rule:
 This one really needs to be spelled out.
 To compare with @ques-mult-1234-5678:
 
-#table(
-  columns: (70%, 30%),
-  align: left,
-  table.header([Full notation], [New shorthand]),
-  [
-    Let $S : RR^2 -> RR^2$ be defined by
-    $ S(bf(e)_1) = vec(1,3), #h(1em) S(bf(e)_2) = vec(2,4). $
-    Let $T : RR^2 -> RR^3$ be defined by
-    $ T(bf(e)_1) = vec(5,7,9), #h(1em) T(bf(e)_2) = vec(6,8,10). $
-    Compute $T(S(bf(e)_1))$ and $T(S(bf(e)_2))$.
-  ],
-  [
-    Compute $ mat(5,6;7,8;9,10) mat(1,2;3,4). $
-  ]
+#figure(
+  table(
+    columns: (40%, 25%),
+    align: left,
+    stroke: 1pt,
+    table.header([Full notation], [New shorthand]),
+    [
+      Let $S : RR^2 -> RR^2$ be defined by
+      $ S(bf(e)_1) = vec(1,3), #h(1em) S(bf(e)_2) = vec(2,4). $
+      Let $T : RR^2 -> RR^3$ be defined by
+      $ T(bf(e)_1) = vec(5,7,9), #h(1em) T(bf(e)_2) = vec(6,8,10). $
+      Compute $T(S(bf(e)_1))$ and $T(S(bf(e)_2))$.
+    ],
+    [
+      Compute $ mat(5,6;7,8;9,10) mat(1,2;3,4). $
+    ]
+  ),
+  caption: [Shorthand for composing two matrices],
+  kind: table
 )
 
 Let's do some practice.
@@ -239,7 +252,7 @@ You have to pay attention to the following things:
 
 At this point, we can spell out the procedure for multiplying two matrices.
 
-#todo[write the standard recipe]
+#todo[write out the high school recipe]
 
 Most linear algebra books will start you off with this as the _definition_,
 which I think is a mistake.
@@ -259,8 +272,6 @@ As an aside, this should explain why matrix multiplication is associative but no
 - Because function composition is _not_ commutative in general,
   matrix multiplication isn't either.
 */
-
-#todo[write out the high school recipe]
 
 == Example: trig addition formula
 
@@ -294,7 +305,7 @@ If we do matrix multiplication on the right-hand side, we get real content:
 So the trig addition formulas you might have learned in high school
 actually are a free consequence of the work we've done up until now.
 
-== Example: matrix powers (reprise)
+== Example: matrix powers
 
 == General vector spaces
 
@@ -350,14 +361,6 @@ and we want to use matrix encoding for a map $T : V -> W$,
 we first pick a basis for each space and then treat $V$ and $W$ like we did $RR^n$ and $RR^m$.
 
 #todo[examples with $PP_n$]
-
-== Similar matrices
-
-#defn[
-  Two $m times n$ matrices $M$ and $N$ are _similar_ if there exists
-  a single linear map $T : V -> W$, where $dim V = n$ and $dim W = m$,
-  such that $T$ can be
-]
 
 == Exercises
 

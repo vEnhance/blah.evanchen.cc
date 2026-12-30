@@ -102,6 +102,8 @@ Let's make sure you understand this principle well.
   Find nonzero integers $a$, $b$, $c$ such that $T(⟨a,b,c⟩) = bf(0)$.
 ]
 
+== Adding linear maps
+
 == Composing linear maps <sec-lin-compose>
 
 #todo[write this]
@@ -109,11 +111,6 @@ Let's make sure you understand this principle well.
 #propn[
   If $S : V -> W$ and $T : W -> X$ are linear maps, then $T compose S : V -> X$ is a linear map.
 ]
-
-== Example: repeatedly applying a map $T$
-
-#todo[write this]
-
 
 == Exercises
 

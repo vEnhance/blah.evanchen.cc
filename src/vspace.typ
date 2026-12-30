@@ -378,7 +378,7 @@ That means spanning sets are always at least as large as linearly independent se
 
 Here are some specific exercises/examples that can help you digest the above proof.
 #todo[
-  Design an example of the exchange lemma for $n=3$ and $m=2$, in $RR^3$.
+  Design an example of the exchange lemma for $n=3$ and $m=2$, in $RR^2$.
   Cherry-pick the numbers so that there's only one way to do it.
 ]
 
@@ -438,13 +438,24 @@ then @thm-50-off-basis lets you skip half of the work:
 you only have to prove one of the two requirements in @thm-basis-iff.
 
 #thm[50% off all bases if you know the dimension][
-  Let $V$ be an $n$-dimensional vector space.
+  Let $V$ be a finite-dimensional vector space and let $n = dim V$.
 
   - If $bf(v)_1$, ..., $bf(v)_n$ are spanning, they form a basis.
   - If $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, they form a basis.
 ] <thm-50-off-basis>
 
-#todo[Write proof]
+#proof[
+  - Suppose $bf(v)_1$, ..., $bf(v)_n$ were spanning but not linearly independent.
+    According to @lem-lin-indp-iff-no-redundant one of these vectors is redundant
+    and we can take it out.
+    This gives us $n-1$ vectors that are still spanning,
+    contradicting the Steinitz exchange lemma.
+
+  - Suppose $bf(v)_1$, ..., $bf(v)_n$ were linearly independent but not spanning.
+    Let $bf(w)$ be a vector not in their span;
+    then ${bf(v)_1, ..., bf(v)_n, bf(w)}$ are linearly independent.
+    This contradicts the Steinitz exchange lemma too.
+]
 
 This makes @exer-R2-abcd much easier.
 
@@ -476,7 +487,20 @@ Here's some practice with the plane $x+y+z=0$ from before:
 
 == Recap
 
-#todo[write a recap]
+To summarize the ideas in this section, let $V$ be a vector space.
+
+- A set of vectors is *spanning* if you can make any vector in $V$ _at least_ one way.
+- A set of vectors is *linearly independent* if there is no redundancy between them,
+  in any of the following equivalent senses:
+
+  1. One can't find any linear dependence between them.
+  2. Every vector can be made in _at most_ one way out of them.
+  3. No vector is a linear combination of the others.
+- Spanning sets are always at least as big as linearly independent sets!
+  (Steinitz exchange lemma, @thm-steinitz.)
+- A set which is both spanning and linearly independent is a *basis*.
+- Every basis has the same number of vectors, called the *dimension* of $V$.
+
 
 == Exercises
 
