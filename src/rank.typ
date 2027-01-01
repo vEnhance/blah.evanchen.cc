@@ -125,7 +125,7 @@ However, they may not be obviously related at first:
   - We say $T$ is *bijective* or an *isomorphism* if,
     for every $bf(w) in W$, there is _exactly_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
     In this case, we also write $V tilde.equiv W$.
-]
+] <def-inj-surj-bij>
 
 #exer[
   Show that $T$ is injective if and only if $ker T = {bf(0)}$.

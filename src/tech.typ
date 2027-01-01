@@ -10,7 +10,7 @@ There are two parts of the preceding chapter that I technically should elaborate
 - The other is about linear combinations of infinite sets (@sec-inf-lincomb).
   As a benefit, this unlocks infinite-dimensional vector spaces (@sec-inf-dim).
 
-For typical undergraduates this material may be too confusing; skipping this chapter is OK if so.
+This is one of those "if you don't get it, skip it and come back later" chapters.
 
 == The official definition of vector space <sec-full-def-vspace>
 
@@ -30,8 +30,8 @@ they _also_ use a wishlist-based definition of addition and scaling.
 Here's the full definition:
 
 #defn[Vector space axioms, actual official definition][
-  A *vector space* is a set $V$ equipped with an addition $+$
-  and a scaling by real numbers.
+  A *vector space* is a set $V$ equipped with an addition operation (denoted $+$)
+  and a scaling by real numbers (denoted $dot$).
 
   Addition must accept two vectors in $V$ and output a vector in $V$.
   The addition is required to satisfy the following axioms:
@@ -51,7 +51,7 @@ Here's the full definition:
   + $(r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)$
     and $r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2$.
   + $1 dot bf(v) = bf(v)$.
-]
+] <def-vector-space-official>
 
 What this means is that if someone is telling you about a _specific_ vector space $V$,
 and you want a full description, it's technically their job to tell you how to add and scale.
@@ -82,6 +82,40 @@ would be more distracting than helpful for less experienced undergraduates.
 the statements are so obvious it becomes confusing what there is to prove.)
 That's why this book restricts attention to "obvious" addition and scaling operations,
 where the truth of the axioms is taken for granted.
+
+=== An example of a weird vector space
+
+If your curiosity can't be controlled,
+and you really want to see at least one example of a weird vector space
+where verifying @def-vector-space-official takes some thought, here is one:
+#exerstar[Aitchison simplex][
+  Fix an integer $n >= 2$.
+  Let's say a _probability distribution_ is a list of $n$ positive real numbers
+  $[p_1, ..., p_n]$ of positive real numbers with sum $1$.
+  We can define "addition" and "scaling" for probability distributions as follows:
+  $ [p_1, ..., p_n] plus.o [q_1, ..., q_n] &:= [
+      (p_1 q_1) / (p_1 q_1 + ... + p_n q_n),
+      (p_2 q_2) / (p_1 q_1 + ... + p_n q_n),
+      ...
+      (p_n q_n) / (p_1 q_1 + ... + p_n q_n)
+    ] \
+    r dot.o [p_1, ..., p_n] &:= [
+      p_1^r / (p_1^r + ... + p_n^r),
+      p_2^r / (p_1^r + ... + p_n^r),
+      ...,
+      p_n^r / (p_1^r + ... + p_n^r)
+    ]. $
+  We contend these operations turn the set of probability distributions into a vector space,
+  which is called the _Aitchison simplex_.
+  (Wikipedia: #link("https://w.wiki/3bN4U").)
+
+  #set enum(numbering: "(a)")
+  + Verify that these operations satisfy all the requirements in @def-vector-space-official
+    (this involves identifying which probability distribution is the "zero vector").
+  + Compute the dimension in terms of $n$.
+] <exer-bayesian>
+
+
 
 == $star.filled$ Linear combinations of infinite sets <sec-inf-lincomb>
 
@@ -151,6 +185,67 @@ So when you run into a new vector space, you quickly check you can cover it _som
 doesn't matter how many vectors you need as long as it's finite.
 Then you can forgot about all this scary infinite-dimensional stuff.
 
+== $star.filled$ Philosophy question: How many vector spaces are there?
+
+Here's a philosophy question: how many different vector spaces are there?
+For simplicity, let's just think about the finite-dimensional vector spaces.
+
+The answer to this depends on what you mean by "different".
+Roughly, there are two possible schools of thought:
+
+/ Answer 1: Because @def-vector-space-official is so broad that,
+  even for a fixed dimension, there are tons of different vector spaces you could imagine.
+/ Answer 2: For every $n$, there's only a single vector space of dimension $n$.
+
+Who is right?
+
+It's clear that dimension is a valid discriminator:
+no one would dispute $RR^3$ and $RR^5$ are different.
+The murky part is when the vector spaces have the same dimension, like $RR^3$ and $PP^2$.
+After all, $RR^3$ is just ordered tuples $(a,b,c)$
+and $PP^2$ is just polynomials $a x^2 + b x + c$.
+If all we've done is change the names of the elements,
+without changing the way addition or scaling work, is that really "different"?
+A rose by any other name would smell as sweet.
+
+#figure(
+  image("/media/samepic.jpg", width: 40%),
+  caption: [I think I missed a chance to use philosoraptor here.],
+) <fig-samepic>
+
+Even more bluntly, suppose $V$ is a vector space of given dimension $n$,
+and you are doing some boring homework problem about $V$.
+Suppose further the homework problem doesn't really care what kind of objects are in $V$.
+In that case, often you just choose a basis $bf(v)_1$, ..., $bf(v)_n$,
+and then only work with the basis after that.
+It's almost like the dimension theorem lets you pretend that every vector space is $RR^n$
+as long as you agree to use the symbol $bf(v)_i$ rather than the symbol $bf(e)_i$.
+More generally, the following assertion is true:
+
+#idea[
+  If $V$ and $W$ are vector spaces with $dim V = dim W$
+  then it's possible to rename the elements of $V$ to match with $W$.
+]
+
+#digression[
+  The official mathematical term for "$Y$ is just $X$ with its elements renamed"
+  is "isomorphic", denoted $X tilde.equiv Y$.
+  The process of renaming is called an "isomorphism",
+  a term you will meet in @def-inj-surj-bij.
+  This term is used in many, many branches of mathematics for different kinds of objects
+  besides vector spaces.
+
+  Linear algebra is actually unusual in mathematics in that
+  concept of the isomorphism holds less clout.
+  In many other branches of mathematics, to quote Tom Leinster again,
+  "we neither know nor care whether two isomorphic objects are actually equal".
+  But for vector spaces, "$V tilde.equiv W$" only says $dim V = dim W$.
+]
+
+Philosophy questions aren't supposed to have answers,
+so we won't decide on whether Answer 1 or Answer 2 is right.
+You be the judge.
+
 == Exercises
 
 #exer[
@@ -168,5 +263,3 @@ Then you can forgot about all this scary infinite-dimensional stuff.
   Show that the $bf(s)_k$ are linearly independent but not spanning.
   Thus, in contrast to the example for $RR[x]$, the $bf(s)_k$ do _not_ form a basis.
 ]
-
-#todo[maybe an exercise about some exotic vector space with + and dot defined weirdly]
