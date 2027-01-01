@@ -253,9 +253,9 @@ If $S$ is a set, $x in S$ means "$x$ is an element of $S$".
 
 We often write ${x | x "satisfies certain conditions"}$ to denote the
 set of all $x$ satisfying the stated conditions. For example,
-$ S := {x | x in RR "and" x < 10} $ 
+$ S := {x | x in RR "and" x < 10} $
 means that $S$ is the set of all
-real numbers which are strictly less than $10$. 
+real numbers which are strictly less than $10$.
 Here, $-1 in S$ but $10$ is not an element of $S$.
 
 === Polynomials
