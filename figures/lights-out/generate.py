@@ -1,5 +1,5 @@
 """
-Generate the 3x3 Lights Out figures used in src/lights-out.typ.
+Generate the Lights Out figures used in src/lights-out.typ.
 Run via `make lights-out` (or `make`) from the repository root.
 
 The sprites (lit cell, unlit cell, star, finger) are copied from
@@ -14,9 +14,13 @@ Outputs (in the same directory as this script):
   lo-puzzle-m2.svg  p after selecting 2
   lo-sol-1.svg ...  solution of p step by step: each board marks the next
   lo-sol-4.svg      cell to select, and the last board is all off
+  lo-chase-1-press.svg, lo-chase-1-end.svg, lo-chase-2-press.svg, ...
+                    5x5 all-off board with stars on the top-row cells to select,
+                    and what is left in the bottom row after chasing the lights
   lo-arrow.svg      blue arrow, same height as the boards (for sequences)
 """
 
+from collections.abc import Iterable
 from pathlib import Path
 
 N = 3
@@ -63,23 +67,30 @@ LABEL_STYLE = (
 )
 
 
-def neighbors(k: int) -> set[int]:
+def neighbors(k: int, n: int = N) -> set[int]:
     """Cells toggled by selecting cell k (1-indexed, row-major)."""
-    r, c = divmod(k - 1, N)
+    r, c = divmod(k - 1, n)
     out = {k}
     for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         rr, cc = r + dr, c + dc
-        if 0 <= rr < N and 0 <= cc < N:
-            out.add(rr * N + cc + 1)
+        if 0 <= rr < n and 0 <= cc < n:
+            out.add(rr * n + cc + 1)
     return out
 
 
-def board(lit: set[int], selected: int | None) -> str:
-    size = N * CELL
+def board(
+    lit: set[int],
+    selected: int | None,
+    n: int = N,
+    stars: Iterable[int] = (),
+    labels: bool = True,
+) -> str:
+    """Draw an n x n board. Cells in `stars` get a star but no finger."""
+    size = n * CELL
     x0 = y0 = BOARD_MIN
-    x1 = y1 = BOARD_MAX
+    x1 = y1 = size + 6 + PAD
     if selected is not None:
-        r, c = divmod(selected - 1, N)
+        r, c = divmod(selected - 1, n)
         cx, cy = c * CELL + CELL / 2, r * CELL + CELL / 2
         x0 = min(x0, cx - FINGER_SCALE * FINGER_LEFT - PAD)
         x1 = max(x1, cx + FINGER_SCALE * FINGER_RIGHT + PAD)
@@ -102,21 +113,27 @@ def board(lit: set[int], selected: int | None) -> str:
             'style="fill:#cccccc;stroke:#000000;stroke-width:2" />'
         ),
     ]
-    for k in range(1, N * N + 1):
-        r, c = divmod(k - 1, N)
+    for k in range(1, n * n + 1):
+        r, c = divmod(k - 1, n)
         sprite = "Greenlight" if k in lit else "LightOut"
         lines.append(
             f'\t<use xlink:href="#{sprite}" '
             f'transform="translate({c * CELL},{r * CELL})" />'
         )
-    for k in range(1, N * N + 1):
-        if k == selected:
+    for k in range(1, n * n + 1):
+        if k == selected or not labels:
             continue
-        r, c = divmod(k - 1, N)
+        r, c = divmod(k - 1, n)
         x, y = c * CELL + CELL / 2, r * CELL + CELL / 2 + 8.5
         lines.append(f'\t<text x="{x}" y="{y}" style="{LABEL_STYLE}">{k}</text>')
+    for k in stars:
+        r, c = divmod(k - 1, n)
+        lines.append(
+            f'\t<use xlink:href="#PressHere" '
+            f'transform="translate({c * CELL},{r * CELL})" />'
+        )
     if selected is not None:
-        r, c = divmod(selected - 1, N)
+        r, c = divmod(selected - 1, n)
         x, y = c * CELL, r * CELL
         cx, cy = x + CELL / 2, y + CELL / 2
         lines.append(
@@ -157,6 +174,17 @@ def arrow() -> str:
     )
 
 
+def chase(presses: Iterable[int], n: int) -> set[int]:
+    """Lights left after making the presses on an all-off board, then chasing."""
+    state: set[int] = set()
+    for k in presses:
+        state ^= neighbors(k, n)
+    for k in range(n + 1, n * n + 1):
+        if k - n in state:
+            state ^= neighbors(k, n)
+    return state
+
+
 def main() -> None:
     here = Path(__file__).resolve().parent
     (here / "lo-grid.svg").write_text(board(set(), None))
@@ -173,6 +201,15 @@ def main() -> None:
         state ^= neighbors(k)
     assert not state
     (here / "lo-sol-4.svg").write_text(board(state, None))
+    # Chasing lights on the 5x5 board: top-row presses and what they leave behind.
+    for i, (presses, end) in enumerate(
+        [((1, 2), {21, 25}), ((2,), {21, 22, 23})], start=1
+    ):
+        assert chase(presses, 5) == end
+        (here / f"lo-chase-{i}-press.svg").write_text(
+            board(set(), None, n=5, stars=presses, labels=False)
+        )
+        (here / f"lo-chase-{i}-end.svg").write_text(board(end, None, n=5, labels=False))
     (here / "lo-arrow.svg").write_text(arrow())
     # Print the move vectors, handy for checking the table in the text.
     for k in range(1, N * N + 1):

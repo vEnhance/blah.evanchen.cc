@@ -472,6 +472,8 @@ To elaborate on the two italicized words:
   You can look up the right-hand rule if you want,
   but we won't elaborate on this further since it won't be relevant to us.
 
+#todo[draw a parallelepiped]
+
 In principle it would be possible to write a full analogy to
 @sec-2d-wedge-area for $k = 3$ as well.
 However, we won't do so in this book; that's too much 3D geometry.

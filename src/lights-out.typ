@@ -16,6 +16,15 @@ Here's Wikipedia's description, except I replaced $5$ with $n$:
   The goal of the puzzle is to switch all the lights off.
 ]
 
+You can see an image of the actual 1995 toy in @fig-vintage-lights-out.
+I think this game also has the distinction of being the
+#link("https://duckduckgo.com/?q=first+native+iphone+game")[first native iPhone game (2007)].
+
+#figure(
+  image("/media/vintage-lights-out.jpg", width: auto),
+  caption: [This thing is older than me.],
+) <fig-vintage-lights-out>
+
 Here's a picture of someone playing for $n=5$, making two moves:
 
 #figure(
@@ -23,6 +32,10 @@ Here's a picture of someone playing for $n=5$, making two moves:
   caption: [Illustration of the _Lights Out_ game.
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
 ) <fig-lightsout>
+
+#tip[
+  Single-page interactive HTML version for $n=5$: #url("https://blah.evanchen.cc/lo").
+]
 
 == Examples of _Lights Out_ theorems
 
@@ -135,15 +148,15 @@ Now the punch line is this:
   Solving a Lights Out puzzle is the same as finding $bf(m)_i$ vectors that sum to the given puzzle.
 ]
 
-To illustrate, let's consider the following $3 times 3$ Lights Out puzzle:
+To illustrate, let's consider the $3 times 3$ Lights Out puzzle in @fig-lo-puzzle,
+which we encode as
+$ bf(p) := ⟨ & 1,0,1, \
+          & 0,0,0, \
+          & 0,0,1 ⟩. $
 #figure(
   image("/figures/lights-out/lo-puzzle.svg", width: 3.8cm),
   caption: [A $3 times 3$ puzzle with lights $1$, $3$, $9$ on.],
 ) <fig-lo-puzzle>
-We encode the puzzle as a vector as well, in the obvious way:
-$ bf(p) := ⟨ & 1,0,1, \
-          & 0,0,0, \
-          & 0,0,1 ⟩. $
 Then pressing light $2$ corresponds to adding the vector $bf(m)_2$:
 #block(width: 100%, above: 1.2em, below: 1.2em, align(center, grid(
     columns: 6,
@@ -236,9 +249,9 @@ In this section, we will still only focus on $n = 3$,
 but these results do _not_ generalize to all $n$.
 Our goal is to prove:
 
-#propn[
+#fact[
   On a $3 times 3$ board, every _Lights Out_ puzzle has a unique solution.
-] <propn-lights-out-3-unique>
+] <fact-lights-out-3-unique>
 
 The basic strategy of the proof is to show that $bf(m)_i$ are _spanning_ in $FF_2^9$.
 Then we can apply @thm-50-off-basis to conclude $bf(m)_i$ are a _basis_,
@@ -260,12 +273,80 @@ and then we're done.
 ]
 
 #exer[
-  Finish the proof of @propn-lights-out-3-unique.
+  Finish the proof of @fact-lights-out-3-unique.
 ]
 
-== How to beat the 1995 video game
+== How to beat the 1995 video game (chasing lights)
 
-#todo[write this]
+This is all fine and well.
+But suppose you are telling you friend about the math you studied today,
+so you show them _Lights Out_ on your phone
+(using either #url("https://blah.evanchen.cc/lo") or someone else's version).
+Your friend will probably be much more impressed if, you know,
+you can actually win the game (without having to look things up).
+
+For the $n=5$ case, it turns out (we won't prove this, it's a boring calculation) that:
+#fact[
+  The subspace of winnable solutions is $23$-dimensional.
+] <fact-lights-out-quarter>
+That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
+However, knowing this is unlikely to help you,
+because a non-terrible implementation should only give you boards that are solvable.
+
+So let's assume you're now facing a guaranteed-solvable grid with your friend eagerly awaiting.
+When you try to play the game, the first thing you might notice is the following low-hanging fruit:
+#exer[
+  Devise a simple strategy (i.e. one you could actually carry out in front your friend)
+  that makes the first four rows completely off.
+] <exer-lights-out-push>
+
+Hence, you can pretty quickly reach a situation where the remaining lights are all in the bottom row.
+#exer[
+  Assuming @fact-lights-out-quarter, show that there are exactly eight possible configurations
+  of empty lights remaining (including the all-winning configuration).
+]
+Since there are only eight possibilities here left,
+if you just memorize the solutions to all $8$, you can use that to win.
+However, I think this exercise is more interesting if I
+minimize the amount of memorization needed,
+and see if you can work out the rest for yourself.
+
+So here. I'm going to tell you just two pieces of information,
+which I've drawn in @fig-lights-out-chase.
+I've intentionally chosen the data to be easy to remember.
+I have a comedically terrible memory, and even I can remember it.
+
+#figure(
+  grid(
+    columns: 6,
+    align: center + horizon,
+    column-gutter: (0.6em, 0.6em, 2.4em, 0.6em, 0.6em),
+    image("/figures/lights-out/lo-chase-1-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-1-end.svg", height: 2.4cm),
+    image("/figures/lights-out/lo-chase-2-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-2-end.svg", height: 2.4cm),
+  ),
+  caption: [
+    A picture accompanying @fact-lights-out-key.
+  ],
+) <fig-lights-out-chase>
+
+Here's what this figure means.
+#fact[
+  1. Suppose you start from an empty board and press the first two switches in the top row.
+    Then applying @exer-lights-out-push yields exactly the two corner lights on in the bottom row.
+  2. Suppose you start from an empty board and press the second switch in the top row.
+    Then applying @exer-lights-out-push yields exactly
+    the first three lights on in the final row.
+] <fact-lights-out-key>
+
+#exer[
+  Try out @fact-lights-out-key on a blank board to make sure you understand the statement.
+  Then memorize @fig-lights-out-chase.
+]
+
+#exerstar[
+  Having memorized @fig-lights-out-chase, devise a winning strategy that
+  you could actually carry out in front of a friend.
+]
 
 == Exercises
 

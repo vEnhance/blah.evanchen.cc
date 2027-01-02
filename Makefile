@@ -2,7 +2,7 @@ ASY_INPUTS := $(wildcard figures/*.asy)
 SVG_OUTPUTS := $(ASY_INPUTS:.asy=.svg)
 
 # Special case: figures for lights-out
-LO_NAMES := grid press-1 1 2 3 4 5 6 7 8 9 puzzle puzzle-m2 sol-1 sol-2 sol-3 sol-4 arrow
+LO_NAMES := grid press-1 1 2 3 4 5 6 7 8 9 puzzle puzzle-m2 sol-1 sol-2 sol-3 sol-4 chase-1-press chase-1-end chase-2-press chase-2-end arrow
 LO_OUTPUTS := $(foreach n,$(LO_NAMES),figures/lights-out/lo-$(n).svg)
 
 all: $(SVG_OUTPUTS) $(LO_OUTPUTS) blah.pdf html
@@ -36,7 +36,7 @@ blah.pdf: blah.typ $(wildcard src/*.typ) $(SVG_OUTPUTS) $(LO_OUTPUTS)
 # HTML edition (experimental Typst bundle export): one page per chapter in html/_site/
 html: html/_site/index.html
 
-html/_site/index.html: html/main.typ html/layout.typ html/style.css $(wildcard html/fonts/*) $(wildcard src/*.typ) $(wildcard media/*) $(SVG_OUTPUTS) $(LO_OUTPUTS)
+html/_site/index.html: html/main.typ html/layout.typ html/style.css html/lo.html $(wildcard html/fonts/*) $(wildcard src/*.typ) $(wildcard media/*) $(SVG_OUTPUTS) $(LO_OUTPUTS)
 	typst compile --root . --features html,bundle --format bundle html/main.typ html/_site
 
 html/main.typ: blah.typ html/gen.py $(wildcard src/*.typ)

@@ -119,6 +119,7 @@ def main() -> None:
         "#show: css-grids",
         "",
         '#asset("style.css", read("style.css", encoding: none))',
+        '#asset("lo.html", read("lo.html", encoding: none))',
         '#asset("cover.png", read("../blah-cover-art.png", encoding: none))',
         *(f'#asset("{img}", read("../{img}", encoding: none))' for img in images),
         *(
