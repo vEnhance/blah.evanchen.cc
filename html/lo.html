@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lights Out applet</title>
+    <style>
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(5, min(17vw, 70px));
+        margin: 1em 0;
+      }
+      #grid button {
+        aspect-ratio: 1;
+        padding: 0;
+        border: 2px solid black;
+        border-radius: 16%;
+        background: #006600;
+        touch-action: manipulation;
+      }
+      #grid button[aria-pressed="true"] {
+        background: radial-gradient(
+          circle closest-side,
+          #99ff99,
+          #4ce54c 70%,
+          #00cc00
+        );
+      }
+      #controls {
+        display: flex;
+        gap: 8px;
+        width: min(85vw, 350px);
+      }
+      #controls button {
+        flex: auto;
+        padding: 0.75em 0;
+        font-size: min(5.5vw, 1.4rem);
+        touch-action: manipulation;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lights Out applet</h1>
+    <p>
+      Single-page applet for
+      <a href="lights-out.html">the Lights Out chapter</a>.
+    </p>
+
+    <div id="grid"></div>
+
+    <div id="controls">
+      <button id="random">Random Puzzle</button>
+      <button id="reset" disabled autocomplete="off">Reset</button>
+      <button id="clear">Clear</button>
+    </div>
+
+    <script>
+      const N = 5;
+      const $ = (id) => document.getElementById(id); // long live jquery??
+      let lights = Array(N * N).fill(false);
+      let puzzle = null;
+      const cells = lights.map((_, k) => {
+        const cell = document.createElement("button");
+        cell.ariaLabel = `Row ${Math.floor(k / N) + 1}, column ${(k % N) + 1}`;
+        cell.onclick = () => {
+          press(k);
+          draw();
+        };
+        $("grid").append(cell);
+        return cell;
+      });
+
+      function press(k) {
+        lights[k] = !lights[k];
+        if (k >= N) lights[k - N] = !lights[k - N];
+        if (k < N * (N - 1)) lights[k + N] = !lights[k + N];
+        if (k % N > 0) lights[k - 1] = !lights[k - 1];
+        if (k % N < N - 1) lights[k + 1] = !lights[k + 1];
+      }
+
+      function draw() {
+        cells.forEach((cell, k) => (cell.ariaPressed = lights[k]));
+        $("reset").disabled = !puzzle || String(lights) === String(puzzle);
+      }
+
+      $("random").onclick = () => {
+        do {
+          lights.fill(false);
+          for (let k = 0; k < N * N; k++) if (Math.random() < 0.5) press(k);
+        } while (!lights.includes(true));
+        puzzle = [...lights];
+        draw();
+      };
+      $("reset").onclick = () => {
+        lights = [...puzzle];
+        draw();
+      };
+      $("clear").onclick = () => {
+        lights.fill(false);
+        draw();
+      };
+
+      draw();
+    </script>
+  </body>
+</html>
