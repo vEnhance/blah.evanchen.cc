@@ -380,11 +380,12 @@ That means spanning sets are always at least as large as linearly independent se
 We give a concrete example of @thm-steinitz for you to work through.
 #exer[
   In $RR^3$, let
-  $ bf(v)_1 = vec(1,0,0), quad bf(v)_2 = vec(2,3,0), quad bf(v)_3 = vec(4,5,6), quad
-    bf(w)_1 = vec(6,9,0), quad bf(w)_2 = vec(0,1,0). $
+  $ bf(v)_1 = vec(1,0,0), thin bf(v)_2 = vec(2,3,0), thin bf(v)_3 = vec(4,5,6);
+    quad "and" quad
+    bf(w)_1 = vec(6,9,0), thin bf(w)_2 = vec(0,1,0). $
 
   First, check that $bf(v)_i$ are spanning and $bf(w)_i$ are linearly independent.
-  Hence, we can run the proof of @thm-steinitz $n = 3$ and $m = 2$.
+  Hence, we can run the proof of @thm-steinitz with $n = 3$ and $m = 2$.
   Since $m = 2$ there are only two steps:
 
   1. Run the first step of the proof: choose one of the three $bf(v)_i$

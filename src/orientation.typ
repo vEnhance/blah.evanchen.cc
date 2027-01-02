@@ -210,6 +210,10 @@ This book is divided into five phases.
   but we made the intentional decision to postpone the dot product as much as possible,
   to showcase how much we're able to do with just ordinary vector spaces first.
 
+As is traditional in math textbooks, starred sections (with symbol $star.filled$)
+and exercises (with symbol \*)
+are trickier and could be skipped on a first reading;
+
 == Conventions used in this book <sec-notation>
 
 === Variable names
@@ -250,13 +254,13 @@ For the zero vector, we use the notation $bf(0)$.
 === Set theory notation
 
 If $S$ is a set, $x in S$ means "$x$ is an element of $S$".
+And $x in.not S$ is the opposite.
 
-We often write ${x | x "satisfies certain conditions"}$ to denote the
+We write ${x | x "satisfies certain conditions"}$ to denote the
 set of all $x$ satisfying the stated conditions. For example,
-$ S := {x | x in RR "and" x < 10} $
-means that $S$ is the set of all
-real numbers which are strictly less than $10$.
-Here, $-1 in S$ but $10$ is not an element of $S$.
+$ S := {x in RR | 3 <= x "and" x < 10} $
+would be a long-winded way of saying that $S$ is the half-open interval $[3,10)$.
+So $6 in S$, $3 in S$, but $0 in.not S$, $10 in.not S$, $15 in.not S$.
 
 === Polynomials
 
