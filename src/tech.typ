@@ -208,9 +208,9 @@ Who is right?
 
 It's clear that dimension is a valid discriminator:
 no one would dispute $RR^3$ and $RR^5$ are different.
-The murky part is when the vector spaces have the same dimension, like $RR^3$ and $PP^2$.
+The murky part is when the vector spaces have the same dimension, like $RR^3$ and $PP_2$.
 After all, $RR^3$ is just ordered tuples $(a,b,c)$
-and $PP^2$ is just polynomials $a x^2 + b x + c$.
+and $PP_2$ is just polynomials $a x^2 + b x + c$.
 If all we've done is change the names of the elements,
 without changing the way addition or scaling work, is that really "different"?
 A rose by any other name would smell as sweet.
