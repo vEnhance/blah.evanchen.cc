@@ -109,10 +109,9 @@ where verifying @def-vector-space-official takes some thought, here is one:
   which is called the _Aitchison simplex_.
   (Wikipedia: #link("https://w.wiki/3bN4U").)
 
-  #set enum(numbering: "(a)")
-  + Verify that these operations satisfy all the requirements in @def-vector-space-official
+  - Verify that these operations satisfy all the requirements in @def-vector-space-official
     (this involves identifying which probability distribution is the "zero vector").
-  + Compute the dimension in terms of $n$.
+  - Compute the dimension in terms of $n$.
 ] <exer-bayesian>
 
 
