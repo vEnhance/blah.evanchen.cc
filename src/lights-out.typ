@@ -1,15 +1,15 @@
 #import "@local/evan:1.0.0":*
 
-= Bonus chapter: _Lights Out_ <ch-lights-out>
+= Lights Out <ch-lights-out>
 
 This chapter is an optional example application and can be safely skipped.
 
-== Rules of _Lights Out_
+== Rules of Lights Out
 
 Here's Wikipedia's description, except I replaced $5$ with $n$:
 
 #quote[
-  _Lights Out_ is an electronic game released by Tiger Electronics in 1995.
+  Lights Out is an electronic game released by Tiger Electronics in 1995.
   The game consists of an $n times n$ grid of lights.
   When the game starts, a random number or a stored pattern of these lights is switched on.
   Pressing any of the lights will toggle it and the adjacent lights.
@@ -29,7 +29,7 @@ Here's a picture of someone playing for $n=5$, making two moves:
 
 #figure(
   image("/media/lights-out-illustration.svg", width: auto),
-  caption: [Illustration of the _Lights Out_ game.
+  caption: [Illustration of the Lights Out game.
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
 ) <fig-lo-illustration>
 
@@ -37,25 +37,25 @@ Here's a picture of someone playing for $n=5$, making two moves:
   Single-page interactive HTML version for $n=5$: #url("https://blah.evanchen.cc/lo").
 ]
 
-== Examples of _Lights Out_ theorems
+== Examples of Lights Out theorems
 
-In this chapter we'll show that _Lights Out_ is really a linear algebra problem over $FF_2$.
+In this chapter we'll show that Lights Out is really a linear algebra problem over $FF_2$.
 As a result, by casting the problem appropriately in linear algebra language,
 we will be able to prove three theorems:
 
 #thm[
-  The number of solvable _Lights Out_ puzzles is always a power of $2$, i.e.
+  The number of solvable Lights Out puzzles is always a power of $2$, i.e.
   of the form $2^k$ for some nonnegative integer $k$.
 ] <thm-lo-num-solvable>
 
 #thm[
-  If a _Lights Out_ puzzle is solvable,
+  If a Lights Out puzzle is solvable,
   the number of ways to solve it (ignoring order of moves or repeated moves) is
   always the same number, namely $2^(n-k^2)$ (where $2^k$ is the number of solvable puzzles).
 ] <thm-lo-num-solutions>
 
 #thm[
-  The _Lights Out_ puzzle where every light is on initially is always solvable.
+  The Lights Out puzzle where every light is on initially is always solvable.
 ] <thm-lo-all-on>
 
 We prove @thm-lo-num-solvable in @exer-lo-num-solvable
@@ -66,7 +66,7 @@ at which point we'll provide exercises to complete it.
 These are by no means the only results you can prove about Lights Out.
 But they give a starting point and a nice showcase of our general theory.
 
-== Modeling _Lights Out_ using linear algebra
+== Modeling Lights Out using linear algebra
 
 So that we can draw illustrations concretely, we specialize to $n=3$.
 Let's number the cells of the grid from $1$ to $9$ as shown in @fig-lo-grid (left).
@@ -232,7 +232,7 @@ In summary, solving Lights Out, for any $n$, is exactly equivalent
 to writing the given puzzle as a linear combination of the move vectors $bf(m)_i$.
 
 #propn[
-  An $n times n$ _Lights Out_ puzzle is solvable if and only if
+  An $n times n$ Lights Out puzzle is solvable if and only if
   its corresponding $FF_2^(n^2)$ vector is in
   $op("Span")(bf(m)_1, ..., bf(m)_(n^2))$.
 ] <prop-lo-span>
@@ -256,7 +256,7 @@ but these results do _not_ generalize to all $n$.
 Our goal is to prove:
 
 #fact[
-  On a $3 times 3$ board, every _Lights Out_ puzzle has a unique solution.
+  On a $3 times 3$ board, every Lights Out puzzle has a unique solution.
 ] <fact-lo-3-unique>
 
 The basic strategy of the proof is to show that $bf(m)_i$ are _spanning_ in $FF_2^9$.
@@ -340,7 +340,7 @@ That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
 
 This is all fine and well.
 But suppose you are telling your friend about the math you studied today,
-so you show them _Lights Out_ on your phone
+so you show them Lights Out on your phone
 (using either #url("https://blah.evanchen.cc/lo") or someone else's version).
 Your friend will probably be much more impressed if you can,
 you know, actually play the game (without having to look things up).
