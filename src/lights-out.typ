@@ -8,7 +8,7 @@ This chapter is an optional example application and can be safely skipped.
 
 Here's Wikipedia's description, except I replaced $5$ with $n$:
 
-#quote[
+#quotation[
   Lights Out is an electronic game released by Tiger Electronics in 1995.
   The game consists of an $n times n$ grid of lights.
   When the game starts, a random number or a stored pattern of these lights is switched on.
@@ -73,9 +73,8 @@ Let's number the cells of the grid from $1$ to $9$ as shown in @fig-lo-grid (lef
 We then consider the nine possible moves,
 encoding each move as a vector in $FF_2^9$.
 For example, selecting the cell marked $1$ would toggle the cells $1$, $2$, $4$,
-so we define the _move vector_
-$ bf(m)_1 := ⟨1,1,0,1,0,0,0,0,0⟩; $
-again as in @fig-lo-grid (center and right).
+so we define the _move vector_ (@fig-lo-grid, center and right):
+$ bf(m)_1 := ⟨1,1,0,1,0,0,0,0,0⟩. $
 
 #figure(
   grid(

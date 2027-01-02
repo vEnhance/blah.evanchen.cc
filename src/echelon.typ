@@ -199,8 +199,7 @@ For example, you might have already realized:
 #digression[
   Some people like RREF so much that they go as far as to use @propn-rank-equals-num-pivots
   as the _definition_ of the rank of a matrix.
-  In the words of John Coleman:
-  #quote[That definition should be taken outside and shot.]
+  I think these people need to have their worldviews reevaluated.
 ]
 
 As an example, let's look back at what @ques-rref-3x5 does for us, where we computed:
