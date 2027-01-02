@@ -50,15 +50,13 @@
 
     <div id="controls">
       <button id="random">Random Puzzle</button>
-      <button id="reset" disabled autocomplete="off">Reset</button>
       <button id="clear">Clear</button>
     </div>
 
     <script>
       const N = 5;
       const $ = (id) => document.getElementById(id); // long live jquery??
-      let lights = Array(N * N).fill(false);
-      let puzzle = null;
+      const lights = Array(N * N).fill(false);
       const cells = lights.map((_, k) => {
         const cell = document.createElement("button");
         cell.ariaLabel = `Row ${Math.floor(k / N) + 1}, column ${(k % N) + 1}`;
@@ -80,7 +78,6 @@
 
       function draw() {
         cells.forEach((cell, k) => (cell.ariaPressed = lights[k]));
-        $("reset").disabled = !puzzle || String(lights) === String(puzzle);
       }
 
       $("random").onclick = () => {
@@ -88,11 +85,6 @@
           lights.fill(false);
           for (let k = 0; k < N * N; k++) if (Math.random() < 0.5) press(k);
         } while (!lights.includes(true));
-        puzzle = [...lights];
-        draw();
-      };
-      $("reset").onclick = () => {
-        lights = [...puzzle];
         draw();
       };
       $("clear").onclick = () => {
