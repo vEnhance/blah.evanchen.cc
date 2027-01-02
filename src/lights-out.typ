@@ -16,22 +16,22 @@ Here's Wikipedia's description, except I replaced $5$ with $n$:
   The goal of the puzzle is to switch all the lights off.
 ]
 
-You can see an image of the actual 1995 toy in @fig-vintage-lights-out.
+You can see an image of the actual 1995 toy in @fig-lo-vintage.
 I think this game also has the distinction of being ported as the
 #link("https://duckduckgo.com/?q=first+native+iphone+game")[first native iPhone game in 2007].
 
 #figure(
-  image("/media/vintage-lights-out.jpg", width: auto),
+  image("/media/lights-out-vintage.jpg", width: auto),
   caption: [This thing is older than me.],
-) <fig-vintage-lights-out>
+) <fig-lo-vintage>
 
 Here's a picture of someone playing for $n=5$, making two moves:
 
 #figure(
-  image("/media/lo-illustration.svg", width: auto),
+  image("/media/lights-out-illustration.svg", width: auto),
   caption: [Illustration of the _Lights Out_ game.
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
-) <fig-lightsout>
+) <fig-lo-illustration>
 
 #tip[
   Single-page interactive HTML version for $n=5$: #url("https://blah.evanchen.cc/lo").
@@ -46,21 +46,21 @@ we will be able to prove three theorems:
 #thm[
   The number of solvable _Lights Out_ puzzles is always a power of $2$, i.e.
   of the form $2^k$ for some nonnegative integer $k$.
-] <thm-lights-num-solvable>
+] <thm-lo-num-solvable>
 
 #thm[
   If a _Lights Out_ puzzle is solvable,
   the number of ways to solve it (ignoring order of moves or repeated moves) is
-  always the same number, namely $2^(n^2-k)$ (where $2^k$ is the number of solvable puzzles).
-] <thm-lights-num-solutions>
+  always the same number, namely $2^(n-k^2)$ (where $2^k$ is the number of solvable puzzles).
+] <thm-lo-num-solutions>
 
 #thm[
   The _Lights Out_ puzzle where every light is on initially is always solvable.
-] <thm-lights-grobber>
+] <thm-lo-all-on>
 
-We prove @thm-lights-num-solvable in @exer-lights-num-solvable
-and @thm-lights-num-solutions in @exer-lights-num-solutions.
-Proving @thm-lights-grobber will need to wait until the end of @ch-linmap,
+We prove @thm-lo-num-solvable in @exer-lo-num-solvable
+and @thm-lo-num-solutions in @exer-lo-num-solutions.
+Proving @thm-lo-all-on will need to wait until the end of @ch-linmap,
 at which point we'll provide exercises to complete it.
 
 These are by no means the only results you can prove about Lights Out.
@@ -82,10 +82,10 @@ again as in @fig-lo-grid (center and right).
     columns: 4,
     column-gutter: (3em, 0.8em, 0.8em),
     align: center + horizon,
-    image("/figures/lights-out/lo-grid.svg", height: 3.2cm),
-    image("/figures/lights-out/lo-press-1.svg", height: 3.2cm),
-    image("/figures/lights-out/lo-arrow.svg", height: 3.2cm),
-    image("/figures/lights-out/lo-1.svg", height: 3.2cm),
+    image("/figures/lights-out/grid.svg", height: 3.2cm),
+    image("/figures/lights-out/press-1.svg", height: 3.2cm),
+    image("/figures/lights-out/arrow.svg", height: 3.2cm),
+    image("/figures/lights-out/move-1.svg", height: 3.2cm),
   ),
   caption: [The $3 times 3$ grid with cells numbered $1$ to $9$.
     The move $bf(m)_1 := ⟨1,1,0,1,0,0,0,0,0⟩$ toggles cells $1$, $2$, $4$.]
@@ -103,39 +103,39 @@ but you should still think of them as vectors in $FF_2^9$.
     align: (center + horizon, left + horizon) * 3,
     column-gutter: (0.3em, 1.2em) * 3,
     row-gutter: 0.6em,
-    image("/figures/lights-out/lo-1.svg", width: 1.9cm),
+    image("/figures/lights-out/move-1.svg", width: 1.9cm),
     $ bf(m)_1 := ⟨ & 1,1,0, \
               & 1,0,0, \
               & 0,0,0 ⟩ $,
-    image("/figures/lights-out/lo-2.svg", width: 1.9cm),
+    image("/figures/lights-out/move-2.svg", width: 1.9cm),
     $ bf(m)_2 := ⟨ & 1,1,1, \
               & 0,1,0, \
               & 0,0,0 ⟩ $,
-    image("/figures/lights-out/lo-3.svg", width: 1.9cm),
+    image("/figures/lights-out/move-3.svg", width: 1.9cm),
     $ bf(m)_3 := ⟨ & 0,1,1, \
               & 0,0,1, \
               & 0,0,0 ⟩ $,
-    image("/figures/lights-out/lo-4.svg", width: 1.9cm),
+    image("/figures/lights-out/move-4.svg", width: 1.9cm),
     $ bf(m)_4 := ⟨ & 1,0,0, \
               & 1,1,0, \
               & 1,0,0 ⟩ $,
-    image("/figures/lights-out/lo-5.svg", width: 1.9cm),
+    image("/figures/lights-out/move-5.svg", width: 1.9cm),
     $ bf(m)_5 := ⟨ & 0,1,0, \
               & 1,1,1, \
               & 0,1,0 ⟩ $,
-    image("/figures/lights-out/lo-6.svg", width: 1.9cm),
+    image("/figures/lights-out/move-6.svg", width: 1.9cm),
     $ bf(m)_6 := ⟨ & 0,0,1, \
               & 0,1,1, \
               & 0,0,1 ⟩ $,
-    image("/figures/lights-out/lo-7.svg", width: 1.9cm),
+    image("/figures/lights-out/move-7.svg", width: 1.9cm),
     $ bf(m)_7 := ⟨ & 0,0,0, \
               & 1,0,0, \
               & 1,1,0 ⟩ $,
-    image("/figures/lights-out/lo-8.svg", width: 1.9cm),
+    image("/figures/lights-out/move-8.svg", width: 1.9cm),
     $ bf(m)_8 := ⟨ & 0,0,0, \
               & 0,1,0, \
               & 1,1,1 ⟩ $,
-    image("/figures/lights-out/lo-9.svg", width: 1.9cm),
+    image("/figures/lights-out/move-9.svg", width: 1.9cm),
     $ bf(m)_9 := ⟨ & 0,0,0, \
               & 0,0,1, \
               & 0,1,1 ⟩ $,
@@ -154,7 +154,7 @@ $ bf(p) := ⟨ & 1,0,1, \
           & 0,0,0, \
           & 0,0,1 ⟩. $
 #figure(
-  image("/figures/lights-out/lo-puzzle.svg", width: 3.8cm),
+  image("/figures/lights-out/puzzle.svg", width: 3.8cm),
   caption: [A $3 times 3$ puzzle with lights $1$, $3$, $9$ on.],
 ) <fig-lo-puzzle>
 Then pressing light $2$ corresponds to adding the vector $bf(m)_2$:
@@ -181,7 +181,7 @@ Then pressing light $2$ corresponds to adding the vector $bf(m)_2$:
     columns: 3,
     align: center + horizon,
     column-gutter: 0.8em,
-    image("/figures/lights-out/lo-sol-1.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-puzzle-m2.svg", height: 2.4cm),
+    image("/figures/lights-out/sol-1.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm), image("/figures/lights-out/puzzle-m2.svg", height: 2.4cm),
   ),
   caption: [Selecting cell $2$ in the puzzle $bf(p)$ gives $bf(p) + bf(m)_2$.],
 ) <fig-lo-puzzle-m2>
@@ -220,10 +220,10 @@ and that's exactly what we wanted.
     columns: 7,
     align: center + horizon,
     column-gutter: 0.6em,
-    image("/figures/lights-out/lo-sol-1.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
-    image("/figures/lights-out/lo-sol-2.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
-    image("/figures/lights-out/lo-sol-3.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
-    image("/figures/lights-out/lo-sol-4.svg", height: 2.4cm),
+    image("/figures/lights-out/sol-1.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/sol-2.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/sol-3.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/sol-4.svg", height: 2.4cm),
   ),
   caption: [Illustration of $bf(p) + bf(m)_2 + bf(m)_3 + bf(m)_6 = bf(0)$.],
 ) <fig-lo-puzzle-sol>
@@ -235,7 +235,7 @@ to writing the given puzzle as a linear combination of the move vectors $bf(m)_i
   An $n times n$ _Lights Out_ puzzle is solvable if and only if
   its corresponding $FF_2^(n^2)$ vector is in
   $op("Span")(bf(m)_1, ..., bf(m)_(n^2))$.
-] <prop-lights-span>
+] <prop-lo-span>
 
 /*
 #exer[
@@ -244,10 +244,10 @@ to writing the given puzzle as a linear combination of the move vectors $bf(m)_i
 ]
 */
 
-At this point, the first advertised theorem, @thm-lights-num-solvable, is proved:
+At this point, the first advertised theorem, @thm-lo-num-solvable, is proved:
 #exer[
-  Combine @prop-lights-span with @prop-2-to-the-dim to conclude @thm-lights-num-solvable.
-] <exer-lights-num-solvable>
+  Combine @prop-lo-span with @prop-2-to-the-dim to conclude @thm-lo-num-solvable.
+] <exer-lo-num-solvable>
 
 == Every $3 times 3$ Lights Out puzzle has a unique solution
 
@@ -257,7 +257,7 @@ Our goal is to prove:
 
 #fact[
   On a $3 times 3$ board, every _Lights Out_ puzzle has a unique solution.
-] <fact-lights-out-3-unique>
+] <fact-lo-3-unique>
 
 The basic strategy of the proof is to show that $bf(m)_i$ are _spanning_ in $FF_2^9$.
 Then we can apply @thm-50-off-basis to conclude $bf(m)_i$ are a _basis_,
@@ -265,21 +265,21 @@ and then we're done.
 
 #exer[
   Solve the puzzle when only one edge light is on (e.g., light 2).
-] <exer-one-light>
+] <exer-lo-one-light>
 
 #exer[
   Consider any vector with exactly one $1$ (i.e. a standard basis vector for $FF_2^9$).
   Show that it's in the span of the move vectors, by considering three cases:
 
-  - If the $1$ is on an "edge" (2,4,6,8), use @exer-one-light once.
-  - If the $1$ is on a "corner" (1,3,7,9), use @exer-one-light twice.
-  - If the $1$ is the "center" (5), use @exer-one-light 4 times.
+  - If the $1$ is on an "edge" (2,4,6,8), use @exer-lo-one-light once.
+  - If the $1$ is on a "corner" (1,3,7,9), use @exer-lo-one-light twice.
+  - If the $1$ is the "center" (5), use @exer-lo-one-light 4 times.
 
   Conclude that $bf(m)_1$, ..., $bf(m)_9$ are indeed spanning.
 ]
 
 #exer[
-  Finish the proof of @fact-lights-out-3-unique.
+  Finish the proof of @fact-lo-3-unique.
 ]
 
 == Not every $4 times 4$ grid is solvable
@@ -292,9 +292,9 @@ For more practice with the linear algebra ideas, here is $n=4$.
   - Suppose all the lights are on. Find a way to turn them all off.
   - Show that the solution you found is _not_ unique. (One way is to rotate or reflect.)
   - Conclude that not every $4 times 4$ Lights Out puzzle can be solved.
-] <exer-lights-out-4x4>
+] <exer-lo-4x4>
 
-This is as good a time as any to prove @thm-lights-num-solutions.
+This is as good a time as any to prove @thm-lo-num-solutions.
 While we outline this proof in an ad hoc way,
 if you are able to solve this exercise,
 you will basically be holding a proof of @propn-inhomog later.
@@ -308,7 +308,7 @@ corresponding sequence of moves turns its lights off.
 In particular, $bf(c)$ solves the all-off board if pressing $bf(c)$ does nothing.
 
 #exer[
-  Use your work in @exer-lights-out-4x4 to find an example of a nonzero $bf(c)$
+  Use your work in @exer-lo-4x4 to find an example of a nonzero $bf(c)$
   that solves the all-off $4 times 4$ board.
 ]
 
@@ -322,9 +322,9 @@ Okay, now for the main heart of the proof.
   - Conclude that the number of ways to solve $bf(p)$
     is the same as the number of ways to solve the all-off board.
 
-] <exer-lights-num-solutions>
+] <exer-lo-num-solutions>
 
-From @exer-lights-num-solutions we conclude @thm-lights-num-solutions:
+From @exer-lo-num-solutions we conclude @thm-lo-num-solutions:
 the number of ways to solve every solvable board is the same.
 Since there are $2^k$ solvable puzzles,
 and $2^(n^2)$ possible choices of moves $bf(c)$, the number is $2^(n-k^2)$.
@@ -335,7 +335,7 @@ Finally we turn to $n=5$.
 Here, it turns out (we won't prove this, it's a boring calculation):
 #fact[
   For $n=5$, the subspace of winnable boards is $23$-dimensional.
-] <fact-lights-out-quarter>
+] <fact-lo-quarter>
 That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
 
 This is all fine and well.
@@ -353,11 +353,11 @@ The first thing you might notice is the following low-hanging fruit:
   Devise a simple strategy (i.e. one you could actually carry out in front of your friend)
   that makes the first four rows completely off.
   Do not press any buttons in the top row.
-] <exer-lights-out-push>
+] <exer-lo-push>
 
 Hence, you can pretty quickly reach a situation where the remaining lights are all in the bottom row.
 #exer[
-  Assuming @fact-lights-out-quarter,
+  Assuming @fact-lo-quarter,
   show that there are exactly eight possible configurations
   of lights remaining in the bottom row (including the case they are all off).
 ]
@@ -368,7 +368,7 @@ minimize the amount of memorization needed,
 and see if you can work out the rest for yourself.
 
 So here. I'm going to tell you just two pieces of information,
-which I've drawn in @fig-lights-out-chase.
+which I've drawn in @fig-lo-chase.
 I've intentionally chosen the data to be easy to remember.
 I have a comedically terrible memory, and even I can remember it.
 
@@ -377,30 +377,30 @@ I have a comedically terrible memory, and even I can remember it.
     columns: 6,
     align: center + horizon,
     column-gutter: (0.6em, 0.6em, 2.4em, 0.6em, 0.6em),
-    image("/figures/lights-out/lo-chase-1-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-1-end.svg", height: 2.4cm),
-    image("/figures/lights-out/lo-chase-2-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-2-end.svg", height: 2.4cm),
+    image("/figures/lights-out/chase-1-press.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm), image("/figures/lights-out/chase-1-end.svg", height: 2.4cm),
+    image("/figures/lights-out/chase-2-press.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm), image("/figures/lights-out/chase-2-end.svg", height: 2.4cm),
   ),
-  caption: [A picture accompanying @fact-lights-out-key.],
-) <fig-lights-out-chase>
+  caption: [A picture accompanying @fact-lo-key.],
+) <fig-lo-chase>
 
 Here's what this figure means.
 #fact[
   1. Suppose you start from an empty board and press the first two switches in the top row.
-    Then applying @exer-lights-out-push yields exactly the two corner lights on in the bottom row.
+    Then applying @exer-lo-push yields exactly the two corner lights on in the bottom row.
   2. Suppose you start from an empty board and press the second switch in the top row.
-    Then applying @exer-lights-out-push yields exactly
+    Then applying @exer-lo-push yields exactly
     the first three lights on in the final row.
-] <fact-lights-out-key>
+] <fact-lo-key>
 
 #exer[
-  Try out @fact-lights-out-key on a blank board to make sure you understand the statement.
-  Then memorize @fig-lights-out-chase.
+  Try out @fact-lo-key on a blank board to make sure you understand the statement.
+  Then memorize @fig-lo-chase.
 ]
 
 If you've made it all the way here, you've probably gained enough experience points
 with $FF_2$ linear algebra that you can now finish the rest yourself:
 
 #exerstar[
-  Having memorized @fig-lights-out-chase, devise a winning strategy that
+  Having memorized @fig-lo-chase, devise a winning strategy that
   you could actually carry out in front of a friend.
 ]

@@ -3,21 +3,21 @@ Generate the Lights Out figures used in src/lights-out.typ.
 Run via `make lights-out` (or `make`) from the repository root.
 
 The sprites (lit cell, unlit cell, star, finger) are copied from
-media/lo-illustration.svg so the figures match that picture's style.
+media/lights-out-illustration.svg so the figures match that picture's style.
 
 Outputs (in the same directory as this script):
-  lo-grid.svg       3x3 board, all lights off, cells numbered 1-9
-  lo-1.svg ...      board after selecting cell k from the all-off position
-  lo-9.svg          (i.e. the lit cells are the move vector m_k)
-  lo-press-1.svg    all-off board with cell 1 about to be selected
-  lo-puzzle.svg     example puzzle p from the text (solved by selecting 2, 3, 6)
-  lo-puzzle-m2.svg  p after selecting 2
-  lo-sol-1.svg ...  solution of p step by step: each board marks the next
-  lo-sol-4.svg      cell to select, and the last board is all off
-  lo-chase-1-press.svg, lo-chase-1-end.svg, lo-chase-2-press.svg, ...
+  grid.svg          3x3 board, all lights off, cells numbered 1-9
+  move-1.svg ...    board after selecting cell k from the all-off position
+  move-9.svg        (i.e. the lit cells are the move vector m_k)
+  press-1.svg       all-off board with cell 1 about to be selected
+  puzzle.svg        example puzzle p from the text (solved by selecting 2, 3, 6)
+  puzzle-m2.svg     p after selecting 2
+  sol-1.svg ...     solution of p step by step: each board marks the next
+  sol-4.svg         cell to select, and the last board is all off
+  chase-1-press.svg, chase-1-end.svg, chase-2-press.svg, ...
                     5x5 all-off board with stars on the top-row cells to select,
                     and what is left in the bottom row after chasing the lights
-  lo-arrow.svg      blue arrow, same height as the boards (for sequences)
+  arrow.svg         blue arrow, same height as the boards (for sequences)
 """
 
 from collections.abc import Iterable
@@ -148,7 +148,7 @@ def board(
 
 
 def arrow() -> str:
-    """The blue arrow from lo-illustration.svg, vertically centered on the board.
+    """The blue arrow from lights-out-illustration.svg, vertically centered on the board.
 
     It has the same height as a board, so sizing both by height lines them up.
     """
@@ -187,30 +187,30 @@ def chase(presses: Iterable[int], n: int) -> set[int]:
 
 def main() -> None:
     here = Path(__file__).resolve().parent
-    (here / "lo-grid.svg").write_text(board(set(), None))
+    (here / "grid.svg").write_text(board(set(), None))
     for k in range(1, N * N + 1):
-        (here / f"lo-{k}.svg").write_text(board(neighbors(k), None))
-    (here / "lo-press-1.svg").write_text(board(set(), 1))
+        (here / f"move-{k}.svg").write_text(board(neighbors(k), None))
+    (here / "press-1.svg").write_text(board(set(), 1))
     # Example puzzle in the text, solved by selecting 2, 3, 6.
     puzzle = neighbors(2) ^ neighbors(3) ^ neighbors(6)
-    (here / "lo-puzzle.svg").write_text(board(puzzle, None))
-    (here / "lo-puzzle-m2.svg").write_text(board(puzzle ^ neighbors(2), None))
+    (here / "puzzle.svg").write_text(board(puzzle, None))
+    (here / "puzzle-m2.svg").write_text(board(puzzle ^ neighbors(2), None))
     state = puzzle
     for i, k in enumerate((2, 3, 6), start=1):
-        (here / f"lo-sol-{i}.svg").write_text(board(state, k))
+        (here / f"sol-{i}.svg").write_text(board(state, k))
         state ^= neighbors(k)
     assert not state
-    (here / "lo-sol-4.svg").write_text(board(state, None))
+    (here / "sol-4.svg").write_text(board(state, None))
     # Chasing lights on the 5x5 board: top-row presses and what they leave behind.
     for i, (presses, end) in enumerate(
         [((1, 2), {21, 25}), ((2,), {21, 22, 23})], start=1
     ):
         assert chase(presses, 5) == end
-        (here / f"lo-chase-{i}-press.svg").write_text(
+        (here / f"chase-{i}-press.svg").write_text(
             board(set(), None, n=5, stars=presses, labels=False)
         )
-        (here / f"lo-chase-{i}-end.svg").write_text(board(end, None, n=5, labels=False))
-    (here / "lo-arrow.svg").write_text(arrow())
+        (here / f"chase-{i}-end.svg").write_text(board(end, None, n=5, labels=False))
+    (here / "arrow.svg").write_text(arrow())
     # Print the move vectors, handy for checking the table in the text.
     for k in range(1, N * N + 1):
         v = [1 if i in neighbors(k) else 0 for i in range(1, N * N + 1)]
