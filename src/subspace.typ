@@ -16,20 +16,19 @@ Given a vector space, many other vector spaces live inside it.
 This short chapter will introduce the words we use to describe them,
 but otherwise be rather boring.
 
-#example(title: [Example: Subspaces of $PP_2$])[
-  The following are examples of subspaces of $PP_2 = {a x^2 + b x + c | a,b,c in RR}$:
+#example(title: [Example: Subspaces of $PP_n$])[
+  Let $n >= 2$ be an integer.
+  The following subsets each constitute a subspace of $PP_n$:
 
-  - The subset of polynomials $f$ in $PP_2$ that are even functions, meaning $f(x) = f(-x)$.\
-    (In $PP_2$, this is equivalent to $b = 0$.)
-  - The subset of polynomials $f$ in $PP_2$ that are odd functions, meaning $f(x) = -f(-x)$.\
-    (In $PP_2$, this is equivalent to $a = c = 0$.)
-  - The subset of polynomials $f$ in $PP_2$ such that $x-3$ divides $f(x)$.
-  - The subset of polynomials $f$ in $PP_2$ such that $f(2+i) = 0$.
-    (Here $i=sqrt(-1)$.)
+  - The even polynomials $f$, meaning $f(x) = f(-x)$.
+  - The odd polynomials $f$, meaning $f(x) = -f(-x)$.
+  - The polynomials $f$ such that $x-3$ divides $f(x)$.
+  - The polynomials $f$ satisfying $f(2+i) = 0$. (Here $i=sqrt(-1)$.)
 ]
 
 #exer[
-  Show that the subspaces in the previous example have dimension $2$, $1$, $2$, $1$, respectively.
+  Show that the subspaces in the previous example have dimension
+  $ceil(n/2)$, $floor(n/2)$, $n-1$, $n-2$, respectively.
 ]
 
 #example(title: [Example: Subspaces of $RR^n$])[
@@ -104,48 +103,158 @@ then it's also true that
 $ V' = op("span")(bf(v)_1, ..., bf(v)_k). $
 So spans and subspaces are two ways of expressing the same idea.
 
-== Direct sums
+== Direct sum decomposition
 
-#todo[clean this section up]
+In general, if $V$ is an $n$-dimensional vector space,
+then finding a basis can be thought of as breaking $V$ down into $n$ copies of $RR$.
+Sometimes we want to still decompose $V$ into just two smaller parts.
+There is a notation to support this as well.
 
-Let's return to the quadratic polynomial example
-$ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
-You may have noticed that somehow
-the $x^2$, $x$ and $1$ terms don't "talk to each other".
-They're totally unrelated.
-In other words, we can consider the three sets
-$
-  RR x^2 &:= {a x^2 | a in RR} \
-  RR x &:= {b x | b in RR} \
-  RR &:= {c | c in RR}.
-$
-Then $PP_2$ quite literally consists of the "sums of these sets".
-Specifically, every element of $PP_2$ can be written _uniquely_
-as the sum of one element from each of these sets.
-This motivates us to write
-$ PP_2 = RR x^2 plus.o RR x plus.o RR. $
-The notion which captures this formally is the *direct sum*.
-
-#defn[Direct sum of subspaces][
-  Let $V$ be a vector space.
-  Let $V_1$ and $V_2$ be subsets of $V$ which are themselves vector spaces.
-  Then we write $V = V_1 plus.o V_2$ and say $V$ is a *direct sum* of $V_1$ and $V_2$
-  if every element from $V$ can be written uniquely as the sum
-  of an element from $V_1$ and an element from $V_2$.
+#defn[Direct sum decomposition with two parts][
+  Let $V$ be a vector space, and let $V_1$ and $V_2$ be subspaces of $V$.
+  Suppose that every $v in V$ can be written in the form
+  $v_1 + v_2$, for $v_1 in V$ and $v_2 in V$,
+  in exactly one way.
+  Then we write $ V = V_1 plus.o V_2 $
+  and call this a *direct sum decomposition* of $V$.
 ]
 
-#example(title: [$RR^2$ is the direct sum of the $x$ and $y$ axes])[
-  Take the vector space $RR^2 = {⟨x, y⟩ | x in RR, y in RR}$.
-  We can consider it as a direct sum of its $x$-axis and $y$-axis:
+#exer[
+  Assuming $V$ is finite-dimensional,
+  show that $dim V = dim V_1 + dim V_2$ in this situation.
+]
+
+We next give several examples.
+
+=== Boring examples of direct sum
+
+#example(title: [$RR^2$ is the direct sum of the $x$  and $y$-axis])[
+  Consider the Cartesian plane as $RR^2$.
+  The $X$ and $Y$ axes are subspaces of it:
   $ X = {⟨x, 0⟩ | x in RR} "and" Y = {⟨0, y⟩ | y in RR}. $
   Then $RR^2 = X plus.o Y$.
+
 ]
 
-#todo[mention many directed sums]
+#example(title: [$RR^3$ is the direct sum of the $x y$-plane and $z$-axis])[
+  Similarly, consider three-dimensional $RR^3$.
+  The following two subspaces:
+  $ P = {⟨x, y, 0⟩ | x, y in RR} "and" Z = {⟨0, 0, z⟩ | z in RR}. $
+  Then $RR^3 = P plus.o Z$.
+]
+
+#example(title: [Breaking $PP_4$ into even and odd polynomials])[
+  Let's consider $PP_4 = {a x^4 + b x^3 + c x^2 + d x + e | a,b,c,d,e in RR}$.
+  The following two vector spaces are subspaces of $PP_4$:
+
+  - $E = { a x^4 + c x^2 + e | a,c,e in RR }$ is the subspace of even polynomials.
+  - $O = { b x^3 + d x | b,d in RR }$ is the subspace of odd polynomials.
+
+  Then $PP_4 = E plus.o O$.
+  That is, every polynomial in $PP_4$ can be written as the sum of an
+  even polynomial and an odd polynomial in exactly one way.
+]
+
+=== $star.filled$ Polynomial long division from high school is a direct sum statement
+
+The last three examples are boring because they don't tell us much
+that isn't already obvious from the standard basis of the vector space.
+Direct sum decomposition is more eye-catching if it lets you talk about
+statements for which trying to pick a basis is unnatural.
+
+One example is polynomial long division.
+To remind you from high school algebra,
+if I have a "numerator" polynomial like $f(x) = x^4 + x^3 + x^2 + x + 1$
+then I can divide it by a "denominator" polynomial like $g(x) = x^2 + 2 x + 3$, like so:
+$ f(x)/g(x) = (x^4+x^3+x^2+x+1) / (x^2+2x+3) = (x^2-x) + (4x+1)/(x^2+2x+3) $
+Without the fractions, that's
+$ f(x) = underbrace((x^2-x), "quotient") dot underbrace((x^2+2x+3), g(x))
+    + underbrace((4x+1), "remainder"). $
+So high school polynomial long division is saying:
+every polynomial $f$ can be uniquely written as the sum of
+
+1. a *multiple of $g(x)$*, that is, $g$ times the quotient; and
+2. a *remainder*, which is some polynomial of degree less than $deg g$.
+
+If you're not afraid of infinite-dimensional vector spaces,
+that means polynomial long division can be translated into linear algebra language as follows:
+
+#fact[
+  Let $g$ be a nonconstant polynomial $g$ of degree $d >= 1$.
+  Let $g dot RR[x]$ denote the subspace of multiples of $g$.
+  Then $ RR[x] = g dot RR[x] plus.o PP_(d-1). $
+]
+
+If you are scared of infinite-dimensional vector spaces,
+here's the version that uses degree at most $n$.
+It actually reads a little less naturally, because it has an extra variable $n$,
+but there's no essential difference.
+
+#fact[
+  Let $g$ be a nonconstant polynomial $g$ of degree $d >= 1$.
+  Let $n >= d$ be an integer.
+  Let $g dot PP_(n-d)$ denote the multiples of $g$ in $PP_n$
+  (that is, the subspace of $g$ times polynomials of degree up to $n-d$).
+  Then
+  $ PP_n = g dot PP_(n-d) plus.o PP_(d-1). $
+]
+
+=== $star.filled$ Every function is the sum of an even and odd function
+
+If you're not scared of infinite dimensional vector spaces,
+the following gives an example of a direct sum statement
+for which taking a basis does _not_ help you.
+
+#fact[
+  Let $V$ be the (infinite-dimensional) vector space of all functions $f : RR -> RR$.
+  Let $E$ and $O$ denote the subspace of even and odd functions.
+  Then $ V = E plus.o O. $
+] <fact-even-odd-linalg>
+
+I think that example is a bit interesting as well because you can rewrite it
+in a way that makes sense to a high schooler, with no linear algebra words:
+
+#fact[@fact-even-odd-linalg but rewritten][
+  Every function $f colon RR -> RR$ can be written as the sum of an
+  even function and an odd function in exactly one way.
+] <fact-even-odd-hs>
+
+You might find @fact-even-odd-hs counter-intuitive at first, but I proimse it's true.
+Here are some examples of the previous fact at work:
+
+$ x^3 + 3 x^2 + 3 x + 7 &= (3 x^2 + 7) &+& (x^3 + 3 x) \
+  sin x &= 0 &+& sin x \
+  e^x &= cosh x &+& sinh x. $
+
+You might not have ever heard of the functions $cosh(x)$ and $sinh(x)$ before.
+However, you're not actually missing much,
+because if you search up the definition of $cosh(x)$ and $sinh(x)$,
+it gives away the trick to @fact-even-odd-hs:
+$ cosh(x) := (e^x + e^(-x)) / 2 quad "and" quad sinh(x) := (e^x - e^(-x)) / 2. $
+
+== Direct sum decompositions with more parts
+
+There is nothing wrong with extending this to more than two vector spaces:
+
+#defn[Direct sum decomposition with $m$ parts][
+  Let $V$ be a vector space, and let $V_1$, ..., $V_m$  be subspaces of $V$.
+  The notation $ V = V_1 plus.o ... plus.o V_m $
+  means that every vector in $v$ can be written as
+  $v_1 + ... + v_m$ in exactly one way.
+]
+
+#example(title: [$RR^3$ is the direct sum of the three axes])[
+  Consider three-dimensional $RR^3$ again and the three subspaces.
+  $ X = {⟨x, 0, 0⟩ | x in RR}, quad Y = {⟨0, y, 0⟩ | y in RR}, quad
+    Z = {⟨0, 0, z⟩ | z in RR}. $
+  Then $RR^3 = X plus.o Y plus.o Z$.
+]
+
+More generally if $V$ is an $n$-dimensional vector space $bf(v)_1$, ..., $bf(v)_m$,
+you could always write $V$ as the direct sum of $n$ one-dimensional subspaces,
+with the $i$'th space consisting of multiples of $bf(v)_i$.
 
 == Exercises
-
-#todo[$RR^3$ spans from LAMV]
 
 #exer[
   Take your birthday and write it in eight-digit $Y_1 Y_2 Y_3 Y_4$-$M_1 M_2$-$D_1 D_2$ format.
@@ -198,14 +307,17 @@ The notion which captures this formally is the *direct sum*.
 
 
 #exer[
-  - Show that the odd polynomials in $PP_(100)$ form a subspace $V_1$, and compute $dim V_1$.
-  - Show that the even polynomials in $PP_(100)$ form a subspace $V_2$, and compute $dim V_2$.
-  - Show that $PP_(100) = V_1 plus.o V_2$.
+  Let $V$ and $W$ be two subspaces of $RR^7$, with $dim V = 3$ and $dim W = 5$.
+  Prove that there exists a nonzero vector in both $V$ and $W$.
 ]
 
 #exer[
-  Let $V$ and $W$ be two subspaces of $RR^7$, with $dim V = 3$ and $dim W = 5$.
-  Prove that there exists a nonzero vector in both $V$ and $W$.
+  In $RR^n$, let
+  $ V_1 &= {⟨x_1, ..., x_n⟩ in RR^n | x_1 + ... + x_n = 0 } \
+    V_2 &= {⟨t, ..., t⟩ | t in RR } $
+  denote the subspaces consisting of the vectors with sum zero
+  and the vectors where all $n$ components are equal.
+  Show that $ RR^n = V_1 plus.o V_2. $
 ]
 
 #exerstar[Putnam 2003][
