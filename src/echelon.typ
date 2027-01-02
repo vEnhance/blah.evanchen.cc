@@ -5,8 +5,8 @@
 == The grading dilemma
 
 Imagine you are overworked, underpaid math PhD student
-who is trying to teach a class of $n$ undergraduates how to solve homogeneous systems.
-Now you are writing your class midterm, and you want to include systems like
+who is trying to teach a class of $n$ undergraduates how to compute $ker T$.
+Now you are writing your class midterm, which involves questions like
 $ 8 y + 4 z + 9 w &= 0 \
   x + 7 y + 2 z + 9 w &= 0 \
   2 x + 6 y #hide[0 + z] + 9 w &= 0 $
