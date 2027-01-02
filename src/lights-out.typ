@@ -366,10 +366,11 @@ Hence, you can pretty quickly reach a situation where the remaining lights are a
 ]
 Since there are only eight possibilities here left,
 if you just memorize the solutions to all eight, you're good.
-However, I think this exercise is more interesting if I
-minimize the amount of memorization needed, and see if you can work out the rest for yourself.
 
-So here. I'm going to tell you just two pieces of information,
+However, I think this exercise is more interesting if I
+minimize the amount of memorization needed,
+and see if you can work out the rest for yourself.
+So here. I'm going to tell you *just two pieces of information*,
 which I've drawn in @fig-lo-chase.
 I've intentionally chosen the data to be easy to remember.
 I have a comedically terrible memory, and even I can remember it.
