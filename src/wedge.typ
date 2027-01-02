@@ -466,13 +466,16 @@ from our earlier example is this:
 To elaborate on the two italicized words:
 
 - A _parallelepiped_#footnote[god this is impossible to spell]
-  formed by three vectors is the solid figure shown in the figure TODO.
+  formed by three vectors is the solid figure shown in @fig-wedge-parallelepiped.
 - For _signed volume_, the so-called "right-hand rule"
   is used to choose plus versus minus.
   You can look up the right-hand rule if you want,
   but we won't elaborate on this further since it won't be relevant to us.
 
-#todo[draw a parallelepiped]
+#figure(
+  image("/figures/wedge-parallelepiped.svg", width: auto),
+  caption: [The parallelepiped formed by $bf(v)_1$, $bf(v)_2$, and $bf(v)_3$.],
+) <fig-wedge-parallelepiped>
 
 In principle it would be possible to write a full analogy to
 @sec-2d-wedge-area for $k = 3$ as well.
