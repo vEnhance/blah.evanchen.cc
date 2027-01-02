@@ -342,12 +342,15 @@ This is all fine and well.
 But suppose you are telling your friend about the math you studied today,
 so you show them _Lights Out_ on your phone
 (using either #url("https://blah.evanchen.cc/lo") or someone else's version).
-Your friend will probably be much more impressed if, you know,
-you can actually win the game (without having to look things up).
-Now, merely knowing the number of winnable configurations won't help you;
-the game should only give winnable starting pictures.
+Your friend will probably be much more impressed if you can,
+you know, actually play the game (without having to look things up).
 
-So let's assume you're now facing a guaranteed-solvable grid with your friend eagerly watching.
+So much for all these theoretical results.
+Merely knowing the number of winnable configurations does nothing for you now;
+the game only gives you grids that are solvable.
+Your friend is now eagerly watching you.
+What are you going to do?
+
 The first thing you might notice is the following low-hanging fruit:
 #exer[
   Devise a simple strategy (i.e. one you could actually carry out in front of your friend)
@@ -362,10 +365,9 @@ Hence, you can pretty quickly reach a situation where the remaining lights are a
   of lights remaining in the bottom row (including the case they are all off).
 ]
 Since there are only eight possibilities here left,
-if you just memorize the solutions to all $8$, you can use that to win.
+if you just memorize the solutions to all eight, you're good.
 However, I think this exercise is more interesting if I
-minimize the amount of memorization needed,
-and see if you can work out the rest for yourself.
+minimize the amount of memorization needed, and see if you can work out the rest for yourself.
 
 So here. I'm going to tell you just two pieces of information,
 which I've drawn in @fig-lo-chase.
@@ -380,7 +382,10 @@ I have a comedically terrible memory, and even I can remember it.
     image("/figures/lights-out/chase-1-press.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm), image("/figures/lights-out/chase-1-end.svg", height: 2.4cm),
     image("/figures/lights-out/chase-2-press.svg", height: 2.4cm), image("/figures/lights-out/arrow.svg", height: 2.4cm), image("/figures/lights-out/chase-2-end.svg", height: 2.4cm),
   ),
-  caption: [A picture accompanying @fact-lo-key.],
+  caption: [
+    A picture accompanying @fact-lo-key that you need to remember.
+    It tells you what happens if you apply @exer-lo-push to two specific starting patterns.
+  ],
 ) <fig-lo-chase>
 
 Here's what this figure means.
@@ -390,6 +395,9 @@ Here's what this figure means.
   2. Suppose you start from an empty board and press the second switch in the top row.
     Then applying @exer-lo-push yields exactly
     the first three lights on in the final row.
+
+  Note that these two items each have a mirror image
+  (if one presses either the last two switches, or only the second-to-last switch).
 ] <fact-lo-key>
 
 #exer[
@@ -403,4 +411,8 @@ with $FF_2$ linear algebra that you can now finish the rest yourself:
 #exerstar[
   Having memorized @fig-lo-chase, devise a winning strategy that
   you could actually carry out in front of a friend.
+  Try several random $5 times 5$ puzzles to make sure it works.
 ]
+
+There's also the question of how to solve a puzzle in the smallest number of moves possible.
+That's a bit more computationally involved and we don't address that here.
