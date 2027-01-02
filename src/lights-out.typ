@@ -58,10 +58,10 @@ we will be able to prove three theorems:
   The _Lights Out_ puzzle where every light is on initially is always solvable.
 ] <thm-lights-grobber>
 
-We'll be able to prove @thm-lights-num-solvable by the end of this chapter.
-Proving @thm-lights-num-solutions and @thm-lights-grobber
-will need to wait until the end of @ch-linmap,
-at which point we'll provide exercises to complete those proofs.
+We prove @thm-lights-num-solvable in @exer-lights-num-solvable
+and @thm-lights-num-solutions in @exer-lights-num-solutions.
+Proving @thm-lights-grobber will need to wait until the end of @ch-linmap,
+at which point we'll provide exercises to complete it.
 
 These are by no means the only results you can prove about Lights Out.
 But they give a starting point and a nice showcase of our general theory.
@@ -237,11 +237,17 @@ to writing the given puzzle as a linear combination of the move vectors $bf(m)_i
   $op("Span")(bf(m)_1, ..., bf(m)_(n^2))$.
 ] <prop-lights-span>
 
+/*
+#exer[
+  Prove that every possible $2 times 2$ Lights Out puzzle has a unique solution,
+  by showing that the $4$ move vectors form a basis.
+]
+*/
 
-At this point, the first advertised theorem, @thm-lights-num-solvable, is complete:
+At this point, the first advertised theorem, @thm-lights-num-solvable, is proved:
 #exer[
   Combine @prop-lights-span with @prop-2-to-the-dim to conclude @thm-lights-num-solvable.
-]
+] <exer-lights-num-solvable>
 
 == Every $3 times 3$ Lights Out puzzle has a unique solution
 
@@ -276,7 +282,58 @@ and then we're done.
   Finish the proof of @fact-lights-out-3-unique.
 ]
 
+== Not every $4 times 4$ grid is solvable
+
+For more practice with the linear algebra ideas, here is $n=4$.
+
+#exer[
+  For $n = 4$:
+
+  - Suppose all the lights are on. Find a way to turn them all off.
+  - Show that the solution you found is _not_ unique. (One way is to rotate or reflect.)
+  - Conclude that not every $4 times 4$ Lights Out puzzle can be solved.
+] <exer-lights-out-4x4>
+
+This is as good time as any to prove @thm-lights-num-solutions.
+While we outline this proof in an ad hoc way,
+if you are able to solve this exercise,
+you will basically be holding a proof of @propn-inhomog later.
+Conversely, if this exercise is too difficult now,
+come back after reaching @propn-inhomog and it may seem much easier.
+
+Let's agree to encode choices of moves as vectors $bf(c) = (c_1, ..., c_(n^2))$,
+where $c_i = 1$ means "press the $i$th light".
+We say $bf(c)$ solves a puzzle $bf(p)$ if the
+corresponding sequence of moves turns its lights off.
+In particular, $bf(c)$ solves the all-off board if pressing $bf(c)$ does nothing.
+
+#exer[
+  Use your work in @exer-lights-out-4x4 to find an example of a nonzero $bf(c)$
+  that solves the all-off $4 times 4$ board.
+]
+
+Okay, now for the main heart of the proof.
+
+#exerstar[
+  Let $bf(p)$ be some solvable puzzle, and fix one particular solution $bf(s)$.
+
+  - Show that if $bf(c)$ solves $bf(p)$, then $bf(c) + bf(s)$ solves the all-off board.
+  - Show that if $bf(c)$ solves the all-off board, then $bf(c) + bf(s)$ solves $bf(p)$.
+  - Conclude that the number of ways to solve $bf(p)$
+    is the same as the number of ways to solve the all-off board.
+
+] <exer-lights-num-solutions>
+
+From @exer-lights-num-solutions we conclude @thm-lights-num-solutions.
+
 == How to beat the 1995 video game (chasing lights)
+
+Finally we turn to $n=5$.
+Here, it turns out (we won't prove this, it's boring calculation):
+#fact[
+  For $n=5$, the subspace of winnable solutions is $23$-dimensional.
+] <fact-lights-out-quarter>
+That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
 
 This is all fine and well.
 But suppose you are telling you friend about the math you studied today,
@@ -284,17 +341,11 @@ so you show them _Lights Out_ on your phone
 (using either #url("https://blah.evanchen.cc/lo") or someone else's version).
 Your friend will probably be much more impressed if, you know,
 you can actually win the game (without having to look things up).
+Now, merely knowing the number of winnable configurations won't help you;
+the game should only give winnable starting pictures.
 
-For the $n=5$ case, it turns out (we won't prove this, it's a boring calculation) that:
-#fact[
-  The subspace of winnable solutions is $23$-dimensional.
-] <fact-lights-out-quarter>
-That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
-However, knowing this is unlikely to help you,
-because a non-terrible implementation should only give you boards that are solvable.
-
-So let's assume you're now facing a guaranteed-solvable grid with your friend eagerly awaiting.
-When you try to play the game, the first thing you might notice is the following low-hanging fruit:
+So let's assume you're now facing a guaranteed-solvable grid with your friend eagerly watching.
+The first thing you might notice is the following low-hanging fruit:
 #exer[
   Devise a simple strategy (i.e. one you could actually carry out in front your friend)
   that makes the first four rows completely off.
@@ -343,22 +394,10 @@ Here's what this figure means.
   Then memorize @fig-lights-out-chase.
 ]
 
+If you've made it all the way here, you've probably gained enough experience points
+with $FF_2$ linear algebra that you can now finish the rest yourself:
+
 #exerstar[
   Having memorized @fig-lights-out-chase, devise a winning strategy that
   you could actually carry out in front of a friend.
-]
-
-== Exercises
-
-#exer[
-  Prove that every possible $2 times 2$ Lights Out puzzle has a unique solution,
-  by showing that the $4$ move vectors form a basis.
-]
-
-#exer[
-  We will work on $4 times 4$ Lights Out puzzles.
-
-  - Show that if all the lights are on, they can all be turned off.
-  - Show that the solution you found is _not_ unique. (One way is to rotate or reflect.)
-  - Conclude that not every $4 times 4$ Lights Out puzzle can be solved.
 ]

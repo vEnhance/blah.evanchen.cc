@@ -157,7 +157,7 @@ Abstracting away the specific numbers, here's the general principle:
 
   In other words, _if_ there are any solutions at all,
   then the space of such solutions is almost like $ker M$, but *shifted by some offset*.
-]
+] <propn-inhomog>
 
 Written in this nicer abstract format, the proof is similarly compact.
 
