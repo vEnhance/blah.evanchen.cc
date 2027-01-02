@@ -17,8 +17,8 @@ Here's Wikipedia's description, except I replaced $5$ with $n$:
 ]
 
 You can see an image of the actual 1995 toy in @fig-vintage-lights-out.
-I think this game also has the distinction of being the
-#link("https://duckduckgo.com/?q=first+native+iphone+game")[first native iPhone game (2007)].
+I think this game also has the distinction of being ported as the
+#link("https://duckduckgo.com/?q=first+native+iphone+game")[first native iPhone game in 2007].
 
 #figure(
   image("/media/vintage-lights-out.jpg", width: auto),
@@ -294,14 +294,14 @@ For more practice with the linear algebra ideas, here is $n=4$.
   - Conclude that not every $4 times 4$ Lights Out puzzle can be solved.
 ] <exer-lights-out-4x4>
 
-This is as good time as any to prove @thm-lights-num-solutions.
+This is as good a time as any to prove @thm-lights-num-solutions.
 While we outline this proof in an ad hoc way,
 if you are able to solve this exercise,
 you will basically be holding a proof of @propn-inhomog later.
 Conversely, if this exercise is too difficult now,
 come back after reaching @propn-inhomog and it may seem much easier.
 
-Let's agree to encode choices of moves as vectors $bf(c) = (c_1, ..., c_(n^2))$,
+Let's agree to encode choices of moves as vectors $bf(c) = (c_1, ..., c_(n^2)) in FF_2^(n^2)$,
 where $c_i = 1$ means "press the $i$th light".
 We say $bf(c)$ solves a puzzle $bf(p)$ if the
 corresponding sequence of moves turns its lights off.
@@ -324,19 +324,22 @@ Okay, now for the main heart of the proof.
 
 ] <exer-lights-num-solutions>
 
-From @exer-lights-num-solutions we conclude @thm-lights-num-solutions.
+From @exer-lights-num-solutions we conclude @thm-lights-num-solutions:
+the number of ways to solve every solvable board is the same.
+Since there are $2^k$ solvable puzzles,
+and $2^(n^2)$ possible choices of moves $bf(c)$, the number is $2^(n-k^2)$.
 
 == How to beat the 1995 video game (chasing lights)
 
 Finally we turn to $n=5$.
-Here, it turns out (we won't prove this, it's boring calculation):
+Here, it turns out (we won't prove this, it's a boring calculation):
 #fact[
-  For $n=5$, the subspace of winnable solutions is $23$-dimensional.
+  For $n=5$, the subspace of winnable boards is $23$-dimensional.
 ] <fact-lights-out-quarter>
 That means of the $2^(25)$ possible starting boards, exactly $1/4$ are doable.
 
 This is all fine and well.
-But suppose you are telling you friend about the math you studied today,
+But suppose you are telling your friend about the math you studied today,
 so you show them _Lights Out_ on your phone
 (using either #url("https://blah.evanchen.cc/lo") or someone else's version).
 Your friend will probably be much more impressed if, you know,
@@ -347,14 +350,16 @@ the game should only give winnable starting pictures.
 So let's assume you're now facing a guaranteed-solvable grid with your friend eagerly watching.
 The first thing you might notice is the following low-hanging fruit:
 #exer[
-  Devise a simple strategy (i.e. one you could actually carry out in front your friend)
+  Devise a simple strategy (i.e. one you could actually carry out in front of your friend)
   that makes the first four rows completely off.
+  Do not press any buttons in the top row.
 ] <exer-lights-out-push>
 
 Hence, you can pretty quickly reach a situation where the remaining lights are all in the bottom row.
 #exer[
-  Assuming @fact-lights-out-quarter, show that there are exactly eight possible configurations
-  of empty lights remaining (including the all-winning configuration).
+  Assuming @fact-lights-out-quarter,
+  show that there are exactly eight possible configurations
+  of lights remaining in the bottom row (including the case they are all off).
 ]
 Since there are only eight possibilities here left,
 if you just memorize the solutions to all $8$, you can use that to win.
@@ -375,9 +380,7 @@ I have a comedically terrible memory, and even I can remember it.
     image("/figures/lights-out/lo-chase-1-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-1-end.svg", height: 2.4cm),
     image("/figures/lights-out/lo-chase-2-press.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-chase-2-end.svg", height: 2.4cm),
   ),
-  caption: [
-    A picture accompanying @fact-lights-out-key.
-  ],
+  caption: [A picture accompanying @fact-lights-out-key.],
 ) <fig-lights-out-chase>
 
 Here's what this figure means.
