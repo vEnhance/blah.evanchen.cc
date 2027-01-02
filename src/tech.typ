@@ -158,6 +158,13 @@ With the upgraded definition of "linear combination",
 the definition of basis can be extended to infinite sets.
 You can either use "every vector is a linear combination in exactly one way"
 or "linearly independent and spanning".
+In that case, the following result holds.
+
+#lem[
+  Every vector space has a basis, possibly infinite.
+]
+
+Then a vector space is said to be finite-dimensional if that basis is a finite set.
 
 However, with infinite-dimensional vector spaces,
 many of the previous theorems we stated no longer apply.
@@ -168,10 +175,10 @@ an infinite set can be linearly independent or spanning without being a basis.)
 So the finiteness of the dimension is actually doing something substantial,
 because it gives us results like @thm-50-off-basis that don't work otherwise.
 
-Anyway, if you are being super diligent,
+Because of this, if you are being super diligent,
 often the first thing you will want to do when you meet a vector space
 is make sure it's finite-dimensional so you can stop worrying about this.
-The usual way to do this is:
+One typical way to do this is:
 
 #lem[
   If a vector space $V$ has a spanning set which is finite,
@@ -183,6 +190,7 @@ The usual way to do this is:
 
 So when you run into a new vector space, you quickly check you can cover it _somehow_;
 doesn't matter how many vectors you need as long as it's finite.
+(Another way to do this is with @lem-subspace-smaller later.)
 Then you can forgot about all this scary infinite-dimensional stuff.
 
 == $star.filled$ Philosophy question: How many vector spaces are there?

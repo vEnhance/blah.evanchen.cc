@@ -12,7 +12,6 @@ In general, when a vector space lives inside a bigger one, we use the word "subs
   such that every element of $V'$ is also an element of $V$.
 ]
 
-
 Given a vector space, many other vector spaces live inside it.
 This short chapter will introduce the words we use to describe them,
 but otherwise be rather boring.
@@ -43,7 +42,38 @@ but otherwise be rather boring.
   Show that this subspace has dimension $n-1$.
 ]
 
-// #todo[illustrations from LAMV]
+== Basis of subspaces
+
+As you might have noticed, subspaces are smaller than their parent spaces.
+We state this precisely:
+
+#lem[
+  If $V$ is a finite-dimensional vector space and $V'$ is a subspace,
+  then $V'$ is finite-dimensional and $dim V' <= dim V$.
+] <lem-subspace-smaller>
+#proof[
+  Since $V'$ is itself a vector space, we can choose a basis for it.
+  Those basis elements are linearly independent in $V'$, and hence in $V$,
+  so there can be at most $dim V$ of them.
+]
+
+This is fine, but even more useful is the following result:
+if you start from a basis of $V'$, you can add some vectors to get a basis of $V$.
+
+#thm[Basis completion][
+  Let $V$ be an $n$-dimensional space.
+  Let $V'$ be a $k$-dimensional subspace of $V$, with basis $bf(v)_1$, ..., $bf(v)_k$.
+  Then we can choose $n-k$ additional vectors $bf(v)_(k+1)$, ..., $bf(v)_n$ in $V$
+  such that the $n$ vectors collectively form a basis of $V$.
+] <thm-basis-completion>
+
+#proof[
+  Let $bf(w)_1$, ..., $bf(w)_n$ be a basis of $V$.
+  Run the proof of the Steinitz exchange lemma (@thm-steinitz) on $bf(w)_i$ and $bf(v)_i$.
+  (Note the reversal of the letter roles relative to @thm-steinitz; sorry about that.)
+  The end result is a basis of $V$ using the $k$ basis vectors
+  and $n-k$ of the $bf(w)_i$'s.
+]
 
 == Spans
 
@@ -64,36 +94,15 @@ In particular, a set $S$ of vectors is _spanning_ if $op("span")(S) = V$ is the 
 So the span measures how much you can make out of $S$.
 
 The first thing you should know about spans is this:
-
 #propn[
   For any set $S$, $op("span")(S)$ is a subspace of $V$.
 ]
-
 #exer[Prove this.]
 
 Conversely, if $V'$ is a subspace of $V$, and $bf(v)_1$, ..., $bf(v)_k$ form a basis of $V'$,
 then it's also true that
 $ V' = op("span")(bf(v)_1, ..., bf(v)_k). $
 So spans and subspaces are two ways of expressing the same idea.
-
-#todo[provide examples]
-
-== Subspaces of $RR^3$
-
-== Completion of bases
-
-Subspaces behave nicely with respect to bases.
-
-#todo[prove that a subspace of an n-dimensional vector space has dimension at most n, by taking a maximal spanning set (which must have at most n elements)]
-
-#thm[Basis completion][
-  Let $V$ be an $n$-dimensional space.
-  Let $V'$ be a $k$-dimensional subspace of $V$, with basis $bf(v)_1$, ..., $bf(v)_k$.
-  Then we can choose $n-k$ additional vectors $bf(v)_(k+1)$, ..., $bf(v)_n$ in $V$
-  such that the $n$ vectors collectively form a basis of $V$.
-] <thm-basis-completion>
-
-#todo[prove this]
 
 == Direct sums
 
