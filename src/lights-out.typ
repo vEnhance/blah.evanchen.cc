@@ -363,7 +363,7 @@ Hence, you can pretty quickly reach a situation where the remaining lights are a
   Assuming @fact-lo-quarter,
   show that there are exactly eight possible configurations
   of lights remaining in the bottom row (including the case they are all off).
-]
+] <exer-lo-eight>
 Since there are only eight possibilities here left,
 if you just memorize the solutions to all eight, you're good.
 
@@ -413,7 +413,7 @@ with $FF_2$ linear algebra that you can now finish the rest yourself:
   Having memorized @fig-lo-chase, devise a winning strategy that
   you could actually carry out in front of a friend.
   Try several random $5 times 5$ puzzles to make sure it works.
-]
+] <exer-lo-final>
 
 There's also the question of how to solve a puzzle in the smallest number of moves possible.
 That's a bit more computationally involved and we don't address that here.

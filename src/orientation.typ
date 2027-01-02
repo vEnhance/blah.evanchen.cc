@@ -110,12 +110,11 @@ what you often already unconsciously know.#footnote[Linguistics
   instinctively knows things that you haven't consciously realized.
   Here are two examples that would make sense to native English speakers:
 
-  - Suppose you want to insert the expletive "fucking" into "Massachusetts".
+  - Suppose you want to insert the expletive "fucking" into "Massachusetts" or "unbelievable".
     Even though I'm sure your parents or teachers never taught you how to do this,
-    you still know the correct insertion is "Massa-fucking-chusetts",
-    rather than, say, "Ma-fucking-ssachusetts" or "Massachu-fucking-setts".
-    Similarly for "un-fucking-believable".
-    (This example is taken from MIT's _Introduction to Linguistics_ course, 24.900.)
+    you still know the correct insertions are "Massa-fucking-chusetts" and "un-fucking-believable",
+    rather than, say, "Massachu-fucking-setts" or "unb-fuckign-lievable".
+    (This example is taken from MIT's _Introduction to Linguistics_.)
 
   - Another example from #url("https://zompist.com/kitlong.html") on phonetic restrictions:
     "Every language has a series of constraints on what possible words can occur in the language.
@@ -130,6 +129,15 @@ with "has full rank" (@sec-rank), or reason in terms of dimensions (@sec-dim).
 But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.
+
+#figure(
+  image("/media/gerson-letter.png", width: 60%),
+  caption: [
+    Gerson to Susie in Chapter 4 of _Delta Rune_.
+    The same advice applies with learning linear algebra.
+  ],
+) <fig-gerson-letter>
+
 
 == Wishlist-based definitions <sec-wishlist>
 

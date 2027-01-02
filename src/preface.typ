@@ -7,10 +7,9 @@ aimed at students who would consider majoring in math.
 
 == Prerequisites
 
-== Notes to fellow instructors
+== $star.filled$ Notes to fellow instructors
 
-If you are using these notes for your own course,
-here are some points about what makes this book different.
+I made several opinionated pedagogical choices that may surprise others.
 
 === Matrices are supporting characters that encode linear maps
 
@@ -38,13 +37,12 @@ Developing the abstraction further,
 I consider arbitrary finite-dimensional vector spaces, not merely $RR^n$.
 This allows me to define "basis" and "dimension" in more natural ways.
 
-However, despite this, I chose to avoid introducing vector spaces as
-abstract objects via a list of axioms like is traditionally done in abstract algebra.
+However, despite this, I chose to postpone introducing vector spaces as
+abstract objects via a list of axioms (like is traditionally done in abstract algebra).
 Not only is this bewildering for normal undergraduates, nobody thinks this way in real life.
 When you encounter a new object and someone claims it's a vector space,
 do you actually go and run through the list of axioms:
 "Okay, I'll check the addition is commutative, associative, has an identity ..."?
-
 Of course not.
 Instead, what you really do is check that it's closed under addition and scaling.
 If you are using the symbol $+$ at all,
@@ -83,12 +81,44 @@ In fact, it seems so obvious that some students don't even realize it _needs_ to
 
 === Nouns before verbs: somewhat postponing the linear map
 
+Most textbooks are eager to introduce linear maps and matrices,
+often within the first few pages of the course.
+However, I think babies should learn to walk before they run.
+The concept of linear independence, spans, and so on are so important
+that I don't think linear maps should appear until those concepts click.
+Otherwise, why are we even here?
+
+This is why Phase I is dedicated entirely to single vector spaces, with no maps between them yet.
+
+Phase I ends with @ch-lights-out, which might look like it's inserted as one of those cheesy
+"make math fun" or "real-life applications" things you make up at professional development workshops.
+But I didn't write this chapter trying to be cute.
+To me the finale exercise @exer-lo-final is practically a litmus test for whether
+the student has internal mastery of vector addition, because it tests the student
+several times on the key concepts in Phase I:
+
+- The student first needs to have internalized @exer-lo-push, since it's used twice, not just once.
+- Next, she needs to recognize the candidate taps in the top row of @fig-lo-chase,
+  and the resulting lights in the bottom row, are both $FF_2$ vector spaces.
+- Next, she needs to do realize that @fig-lo-chase (and its reflection)
+  gives three linearly independent bottom row configurations,
+  so they must form a basis for the subspace of the $8$ possible bottom rows
+  (promised by @exer-lo-eight).
+  Moreover, she needs to actually calculate the combination in real life.
+- Finally, she needs to do vector addition _again_ with the clicks on the top row.
+
 === Linear before quadratic: really postponing dot products
 
 We don't start taking the dot product until Phase V.
 I intentionally want to stretch out the part of the class that doesn't depend on it,
 because I think it's easier to think about just addition and scaling
 before adding the dot product into the mix.
+
+Once the dot product is introduce,
+it might be more accurate to call your course "quadratic algebra" instead of "linear algebra",
+because that's really what is going on.
+We need to do that eventually, of course, but I don't want to rush to it.
+I'd rather make sure the students feel comfortable with degree $1$ before degree $2$.
 You can do a surprisingly large amount without the dot product.
 
 === Omitted topics
