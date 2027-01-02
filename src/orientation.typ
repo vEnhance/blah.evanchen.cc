@@ -2,14 +2,19 @@
 
 = Orientation <ch-orientation>
 
+These notes correspond to a first undergraduate semester of linear algebra,
+aimed at students who would consider majoring in math.
+It assumes only a mastery of precalculus as taught in school, not even calculus.
+It does not assume much proof experience (although this certainly would not hurt),
+but assumes you're willing to _try_ writing proofs, and is written accordingly.
+
 There are two things that I'd like every student to know
 before diving into the actual math.
 
 - @sec-instincts: Most of basic linear algebra is about making "common sense" precise.
 - @sec-wishlist: About wishlist-based definitions.
 
-In @sec-roadmap we give a high-level roadmap,
-and in @sec-notation we mention some conventions used in this book.
+In @sec-roadmap we give a high-level roadmap, and @sec-notation sets some conventions.
 
 == Develop instincts, then use them <sec-instincts>
 
@@ -17,7 +22,8 @@ My favorite quote from the preface of a math textbook
 comes from #link("https://arxiv.org/abs/1612.09375")[Tom Leinster's _Basic Category Theory_],
 which is a branch of math you might see later.
 Here's the quote (emphasis mine):
-#quote[
+
+#quotation[
   As for the exercises, I join every other textbook author in exhorting you to do them;
   but there is a further important point.
   In subjects such as number theory and combinatorics,
@@ -88,11 +94,11 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
 If you follow what you learned in high school algebra
 (or just ask a computer), you can find the answers.
 However, even before reaching for paper and pencil,
-you may already know what you _expect_ to happen:
+you may already know what to _expect_:
 
-1. There are more variables than equations, so _very likely_ there will be infinitely many solutions.
-2. The number of variables matches the number of equations, so _very likely_ there will be exactly one solution.
-3. There are fewer variables than equations, so _very likely_ there will be no solutions at all.
+1. There are $3$ variables and $2$ equations, so _very likely_ there will be infinitely many solutions.
+2. There are $3$ variables and $3$ equations, so _very likely_ there will be exactly one solution.
+3. There are $3$ variables and $4$ equations, so _very likely_ there will be no solutions at all.
 
 At the moment, you probably don't have a way to say exactly what "very likely" means,
 or exactly why you already have these suspicions.
@@ -106,36 +112,28 @@ We can thus summarize this section by saying:
 
 Linear algebra will give you a linguistic framework which will allow you to describe
 what you often already unconsciously know.#footnote[Linguistics
-  provides another example of a situation where your brain
-  instinctively knows things that you haven't consciously realized.
-  Here are two examples that would make sense to native English speakers:
-
-  - Suppose you want to insert the expletive "fucking" into "Massachusetts" or "unbelievable".
-    Even though I'm sure your parents or teachers never taught you how to do this,
-    you still know the correct insertions are "Massa-fucking-chusetts" and "un-fucking-believable",
-    rather than, say, "Massachu-fucking-setts" or "unb-fuckign-lievable".
-    (This example is taken from MIT's _Introduction to Linguistics_.)
-
-  - Another example from #url("https://zompist.com/kitlong.html") on phonetic restrictions:
-    "Every language has a series of constraints on what possible words can occur in the language.
-    For instance, as an English speaker you know somehow that _blick_ and _drass_ are possible words,
-    though they don't happen to exist, but _vlim_ and _mtar_ couldn't possibly be English."
-    This is despite the fact you were never taught what the English constraints are.
+  provides many examples of situations where your brain
+  instinctively knows things you haven't consciously realized.
+  Example for English:
+  Suppose you want to insert the expletive "fucking" into "Massachusetts" or "unbelievable".
+  Even though I'm sure your parents or teachers never taught you how to do this,
+  you still know the correct insertions are "Massa-fucking-chusetts" and "un-fucking-believable",
+  rather than, say, "Massachu-fucking-setts" or "unbelieva-fucking-ble".
+  (This example is taken from MIT's _Introduction to Linguistics_, 24.900.)
+  Another example from #url("https://zompist.com/kitlong.html") on phonetic restrictions.
 ]
 It does this by giving you a toolbox of new vocabulary and theorem statements
 that pin these instincts into place.
 For example, you will soon be able to replace the words "very likely"
 with "has full rank" (@sec-rank), or reason in terms of dimensions (@sec-dim).
+
 But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
-Develop instincts, then use them.
+Develop instincts, then use them. (See @fig-gerson-letter.)
 
 #figure(
-  image("/media/gerson-letter.png", width: 60%),
-  caption: [
-    Gerson to Susie in Chapter 4 of _Delta Rune_.
-    The same advice applies with learning linear algebra.
-  ],
+  image("/media/gerson-letter.png", width: 55%),
+  caption: [Gerson to Susie in Chapter 4 of _Delta Rune_.],
 ) <fig-gerson-letter>
 
 
@@ -210,6 +208,8 @@ This book is divided into five phases.
   by means of the wedge product.
   From our definition, the formula for a determinant,
   and properties like $det(T S) = det(T) det(S)$, will appear for free.
+
+- Phase III is dedicated to systems of equations and echelon form.
 
 - #todo[still deciding how to structure III and IV]
 

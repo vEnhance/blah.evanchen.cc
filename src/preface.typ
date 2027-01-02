@@ -1,17 +1,14 @@
 #import "@local/evan:1.0.0":*
 
-= Preface
+= Notes to the instructor
 
-These notes correspond to a first undergraduate semester of linear algebra,
-aimed at students who would consider majoring in math.
+I made several opinionated pedagogical choices that may surprise others
+and describe some of them here.
+While written for fellow instructors,
+curious students might glean some wisdom or foreshadowing from this.
+But students can also skip straight to Orientation (@ch-orientation).
 
-== Prerequisites
-
-== $star.filled$ Notes to fellow instructors
-
-I made several opinionated pedagogical choices that may surprise others.
-
-=== Matrices are supporting characters that encode linear maps
+== Matrices are supporting characters that encode linear maps
 
 The majority of undergraduate treatments of linear algebra are based mostly on matrices.
 This book instead postpones matrices for several chapters
@@ -31,7 +28,7 @@ And it worked.
 Thus, for a prospective-math-major book (which certainly should be pitched at a higher level),
 I insisted on taking this approach as well.
 
-=== We consider abstract vector spaces, but don't emphasize a list of axioms
+== We consider abstract vector spaces, but don't emphasize a list of axioms
 
 Developing the abstraction further,
 I consider arbitrary finite-dimensional vector spaces, not merely $RR^n$.
@@ -51,7 +48,7 @@ the addition operation is already understood to be commutative and associative, 
 So that's how I initially introduce it in @defn-provisional-vspace,
 and then include the "official" definition in @sec-full-def-vspace.
 
-=== Wedge products and determinants
+== Wedge products and determinants
 
 The determinant is a really thorny object.
 Sheldon Axler, the author of _Linear Algebra Done Right_,
@@ -79,7 +76,7 @@ I think students are convinced that @thm-wedge-basis _has_ to be true,
 even though they cannot prove it.
 In fact, it seems so obvious that some students don't even realize it _needs_ to be proved.
 
-=== Nouns before verbs: somewhat postponing the linear map
+== Nouns before verbs: somewhat postponing the linear map
 
 Most textbooks are eager to introduce linear maps and matrices,
 often within the first few pages of the course.
@@ -107,7 +104,7 @@ several times on the key concepts in Phase I:
   Moreover, she needs to actually calculate the combination in real life.
 - Finally, she needs to do vector addition _again_ with the clicks on the top row.
 
-=== Linear before quadratic: really postponing dot products
+== Linear before quadratic: really postponing dot products
 
 We don't start taking the dot product until Phase V.
 I intentionally want to stretch out the part of the class that doesn't depend on it,
@@ -121,7 +118,7 @@ We need to do that eventually, of course, but I don't want to rush to it.
 I'd rather make sure the students feel comfortable with degree $1$ before degree $2$.
 You can do a surprisingly large amount without the dot product.
 
-=== Omitted topics
+== Omitted topics
 
 Compared to my #link("https://web.evanchen.cc/napkin.html")[Napkin] textbook,
 this book is intended to be more accessible and undergraduate-friendly.
